@@ -10,7 +10,8 @@
 <style>
 :root{--mor:#5b2a86;--mor2:#3e1c5e;--fondo:#f3eff8;--tx:#111;--borde:#222;--ok:#1b7a34;--alerta:#c62828;--aviso:#e65100}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--fondo);color:var(--tx);font-family:Arial,Helvetica,sans-serif;font-size:18px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden;margin:0;background:var(--fondo);color:var(--tx);font-family:Arial,Helvetica,sans-serif;font-size:18px}
 header{background:var(--mor);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{font-size:20px;margin:0;flex:1}
 header select{font-size:17px;padding:6px;border-radius:8px;border:0}
@@ -30,6 +31,13 @@ p{line-height:1.45}
 input,select,textarea{font-size:18px;padding:10px;border:2px solid #555;border-radius:10px;font-family:inherit;color:#111;background:#fff}
 textarea{width:100%;min-height:80px}
 table{border-collapse:collapse;width:100%;background:#fff}
+.scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:8px}
+.scroll>table{margin:0}
+.tarjeta>:first-child{margin-top:0}
+#vista{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+img{max-width:100%}
+@media (max-width:600px){th,td{padding:6px;font-size:16px} th{font-size:15px;line-height:1.2} header h1{font-size:18px} .tarjeta{padding:12px}}
+@media print{.scroll{overflow:visible} html,body{overflow:visible}}
 th,td{border:1.5px solid var(--borde);padding:8px;text-align:left;vertical-align:middle}
 th{background:var(--mor);color:#fff}
 td.c,th.c{text-align:center}
@@ -218,6 +226,9 @@ function campoFolio(idCampo, alElegir, filtro = () => true, ayuda = 'Escriba o d
 }
 
 /* ---------- Vistas ---------- */
+// Toda tabla queda dentro de un recuadro que se desliza de lado: así la página nunca se hace más ancha que el celular.
+function envolverTablas(raiz) { raiz.querySelectorAll('table').forEach(t => { if (!t.parentElement.classList.contains('scroll')) { const d = document.createElement('div'); d.className = 'scroll'; t.before(d); d.appendChild(t); } }); }
+new MutationObserver(() => envolverTablas($('#vista'))).observe($('#vista'), {childList: true, subtree: true});
 const V = {};
 let vistaActual = 'inicio';
 function ir(v) { vistaActual = v; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.v === v)); $('#vista').innerHTML = ''; (V[v] || V.inicio)(); window.scrollTo(0, 0); }
@@ -288,7 +299,7 @@ V.plan = () => {
   <div class="rej">${lote.h2.map(id => tarjeta(id, 2)).join('')}</div>
   <div class="hoja-t">Registro de préstamo · ${esc(pg)}</div>
   <p>Se llena solo al registrar en «3 · Tendedero». El turno aparece después de usar «🎲 Sortear turnos».</p>
-  <div style="overflow-x:auto"><table class="reg" style="min-width:640px"><tr><th class="c">N.º</th><th>Alumno</th><th class="c">Turno</th><th>Código de registro</th><th>¿Por qué lo elegiste?</th><th>Firma</th></tr>
+  <div class="scroll"><table class="reg" style="min-width:600px"><tr><th class="c">N.º</th><th>Alumno</th><th class="c">Turno</th><th>Código de registro</th><th>¿Por qué lo elegiste?</th><th>Firma</th></tr>
   ${d.alumnos.map((a, i) => { const x = porAl[a[0]], t = turno.indexOf(a[0]);
     return `<tr><td class="c">${i + 1}</td><td>${esc(a[0])}</td><td class="c">${a[1] ? (t >= 0 ? t + 1 : '') : '—'}</td><td>${a[1] ? (x ? `<b>${x.id}</b> · ${esc(tit(x.id))}` : '<span style="white-space:nowrap">BV-____</span>') : 'Sin préstamo (acuerdo con la familia)'}</td><td>${x ? esc(x.porque || '') : ''}</td><td></td></tr>`; }).join('')}</table></div>
   <p class="noimp" style="margin-top:12px"><button class="btn sec" onclick="print()">Imprimir el plan de ${esc(pg)}</button></p>`;
