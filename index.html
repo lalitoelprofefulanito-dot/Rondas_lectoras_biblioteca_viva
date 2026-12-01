@@ -165,7 +165,7 @@ function aplicarAjustes() {
     for (const a of P.ajustes) {
       if (r.ajustes.includes(a.clave)) continue;
       for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
-        if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (x.st === 'anaquel' || x.st === 'caja')) delete r.items[k];
+        if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (a.solo || ['anaquel', 'caja']).includes(x.st)) delete r.items[k];
       if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { r.ajustes.push(a.clave); cambio = true; continue; }
       for (const id of a.entra) if (!Object.values(r.items).some(x => x.g === a.grupo && x.id === id))
         r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: a.hoja, st: 'anaquel'};

@@ -17,7 +17,8 @@
   "Todos son Libros del Rincón de las subseries del grado. Ninguno está en Biblioteca de Aula ni en préstamo, y el grupo no los leyó en las rondas 1 y 2.",
   "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió.",
   "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334).",
-  "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo."
+  "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo.",
+  "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia)."
  ],
  "lotes": {
   "1.° A": {
@@ -47,7 +48,7 @@
     "BV-0273",
     "BV-0664",
     "BV-0776",
-    "BV-1745",
+    "BV-0781",
     "BV-2160",
     "BV-0805"
    ],
@@ -61,7 +62,8 @@
     "BV-1641": "Música y arte",
     "BV-0273": "Ciencia",
     "BV-2160": "Familia y amistad",
-    "BV-0805": "Aventuras"
+    "BV-0805": "Aventuras",
+    "BV-0781": "Animales"
    }
   },
   "2.° A": {
@@ -107,7 +109,7 @@
     "BV-1143",
     "BV-1228",
     "BV-2227",
-    "BV-0446",
+    "BV-1313",
     "BV-1348",
     "BV-2220",
     "BV-1324",
@@ -128,7 +130,8 @@
     "BV-1228": "Aventuras",
     "BV-2227": "Música y arte",
     "BV-1324": "Humor",
-    "BV-0069": "Ciencia"
+    "BV-0069": "Ciencia",
+    "BV-1313": "Animales"
    }
   },
   "3.° A": {
@@ -174,13 +177,13 @@
     "BV-0208",
     "BV-0782",
     "BV-0238",
-    "BV-0417",
+    "BV-1003",
     "BV-0446",
-    "BV-1604",
+    "BV-2185",
     "BV-1642",
     "BV-0882",
     "BV-0090",
-    "BV-0600"
+    "BV-2285"
    ],
    "gusto": {
     "BV-1278": "Humor",
@@ -194,22 +197,21 @@
     "BV-1400": "Humor",
     "BV-1139": "Historia",
     "BV-0782": "Humor",
-    "BV-0417": "Historia",
     "BV-0446": "Historia",
-    "BV-1604": "Historia",
     "BV-1642": "Historia",
     "BV-0882": "Historia",
     "BV-0090": "Historia",
-    "BV-0600": "Historia",
     "BV-2165": "Animales",
     "BV-0238": "Animales",
     "BV-0247": "Animales",
-    "BV-0208": "Aventuras"
+    "BV-0208": "Aventuras",
+    "BV-1003": "Humor",
+    "BV-2185": "Humor",
+    "BV-2285": "Misterio"
    }
   },
   "4.° A": {
    "h1": [
-    "BV-0091",
     "BV-0132",
     "BV-0174",
     "BV-0348",
@@ -222,7 +224,6 @@
     "BV-0011",
     "BV-0013",
     "BV-0087",
-    "BV-0089",
     "BV-0130",
     "BV-0364",
     "BV-0379",
@@ -243,18 +244,20 @@
     "BV-2159",
     "BV-0365",
     "BV-1315",
-    "BV-1656",
+    "BV-1219",
     "BV-0123",
     "BV-1304",
     "BV-1636",
-    "BV-0574",
+    "BV-1067",
     "BV-1202",
-    "BV-0410",
-    "BV-0441",
+    "BV-1049",
+    "BV-1625",
     "BV-1103",
     "BV-2167",
     "BV-0022",
-    "BV-0095"
+    "BV-0095",
+    "BV-1601",
+    "BV-1375"
    ],
    "gusto": {
     "BV-1619": "Animales",
@@ -268,15 +271,19 @@
     "BV-0123": "Animales",
     "BV-1304": "Familia y amistad",
     "BV-1636": "Juegos",
-    "BV-0574": "Ciencia",
     "BV-1202": "Aventuras",
     "BV-0022": "Ciencia",
-    "BV-0095": "Ciencia"
+    "BV-0095": "Ciencia",
+    "BV-1067": "Misterio",
+    "BV-1049": "Misterio",
+    "BV-1625": "Juegos",
+    "BV-1219": "Humor",
+    "BV-1601": "Humor",
+    "BV-1375": "Misterio"
    }
   },
   "5.° A": {
    "h1": [
-    "BV-0348",
     "BV-0894",
     "BV-0926",
     "BV-0929",
@@ -309,8 +316,8 @@
     "BV-0677",
     "BV-0104",
     "BV-0395",
-    "BV-0673",
-    "BV-0944",
+    "BV-1203",
+    "BV-1391",
     "BV-1670",
     "BV-1575",
     "BV-0309",
@@ -319,17 +326,18 @@
     "BV-0632",
     "BV-1080",
     "BV-1614",
-    "BV-0402",
+    "BV-1285",
     "BV-0621",
-    "BV-0415",
+    "BV-0994",
     "BV-1092",
-    "BV-1673",
+    "BV-1303",
     "BV-1657",
     "BV-2229",
     "BV-1649",
     "BV-1662",
     "BV-1177",
-    "BV-1660"
+    "BV-1438",
+    "BV-1399"
    ],
    "gusto": {
     "BV-0914": "Aventuras",
@@ -337,8 +345,6 @@
     "BV-0677": "Historia",
     "BV-0104": "Retos",
     "BV-0395": "Historia",
-    "BV-0673": "Historia",
-    "BV-0944": "Historia",
     "BV-1670": "Historia",
     "BV-0309": "Historia",
     "BV-1632": "Emociones",
@@ -346,16 +352,20 @@
     "BV-0632": "Emociones",
     "BV-1080": "Misterio",
     "BV-1614": "Historia",
-    "BV-0402": "Historia",
     "BV-0621": "Historia",
-    "BV-0415": "Historia",
     "BV-1092": "Historia",
-    "BV-1673": "Historia",
     "BV-1657": "Historia",
     "BV-2229": "Animales",
     "BV-1649": "Misterio",
     "BV-1662": "Animales",
-    "BV-1177": "Historia"
+    "BV-1177": "Historia",
+    "BV-1203": "Misterio",
+    "BV-1391": "Misterio",
+    "BV-1285": "Historia",
+    "BV-0994": "Misterio",
+    "BV-1303": "Misterio",
+    "BV-1438": "Misterio",
+    "BV-1399": "Misterio"
    }
   },
   "6.° A": {
@@ -363,13 +373,12 @@
     "BV-0157",
     "BV-0844",
     "BV-0859",
-    "BV-0926",
+    "BV-1413",
     "BV-1466",
     "BV-1574",
     "BV-0082",
     "BV-0121",
     "BV-0191",
-    "BV-0365",
     "BV-0384",
     "BV-0388",
     "BV-0435",
@@ -390,8 +399,7 @@
     "BV-0806",
     "BV-0904",
     "BV-0889",
-    "BV-0435",
-    "BV-0365",
+    "BV-1450",
     "BV-0901",
     "BV-1575",
     "BV-1617",
@@ -401,12 +409,14 @@
     "BV-1202",
     "BV-1221",
     "BV-0621",
-    "BV-0413",
-    "BV-0446",
+    "BV-1435",
+    "BV-1459",
     "BV-1602",
     "BV-1658",
     "BV-2155",
-    "BV-2230"
+    "BV-2230",
+    "BV-2283",
+    "BV-1622"
    ],
    "gusto": {
     "BV-0841": "Ciencia",
@@ -414,7 +424,6 @@
     "BV-0806": "Ciencia",
     "BV-0904": "Ciencia",
     "BV-0889": "Familia y amistad",
-    "BV-0435": "Deportes",
     "BV-1617": "Animales",
     "BV-1623": "Juegos",
     "BV-1133": "Misterio",
@@ -424,7 +433,13 @@
     "BV-0621": "Música y arte",
     "BV-1658": "Animales",
     "BV-2155": "Animales",
-    "BV-2230": "Animales"
+    "BV-2230": "Animales",
+    "BV-1435": "Ciencia",
+    "BV-1459": "Juegos",
+    "BV-1450": "Aventuras",
+    "BV-1413": "Aventuras",
+    "BV-2283": "Aventuras",
+    "BV-1622": "Ciencia"
    }
   }
  },
@@ -457,6 +472,135 @@
    ],
    "entra": [],
    "nota": "01/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: se quita del tendedero el libro «Agua» (BV-0253, lote de 6.° A, hoja 2) y, si estuviera en alguna ronda, «El Agua» (BV-0217); ambos están en el Anaquel 1 / Entrepaño 4."
+  },
+  {
+   "clave": "recogidos-2026-12-01",
+   "grupo": "*",
+   "hoja": 0,
+   "solo": [
+    "anaquel"
+   ],
+   "sale": [
+    "BV-0365",
+    "BV-0348",
+    "BV-0091",
+    "BV-0089"
+   ],
+   "entra": [],
+   "nota": "01/12/2026 · El Prof. Eduardo ya recogió hasta el Anaquel 2 / Entrepaño 2. «La Revolución. Adaptación gráfica» (BV-0365) tiene 2 ejemplares, y «El juego de pelota mixteca» (BV-0348), «La pequeña bruja mide todo» (BV-0091) y «Dentro del cubo» (BV-0089), uno: se quitan solo los que quedaron pendientes de recoger; los que ya están en una caja se conservan."
+  },
+  {
+   "clave": "propuesta-1A-h2-2026-12-01",
+   "grupo": "1.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1745"
+   ],
+   "entra": [
+    "BV-0781"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-2A-h2-2026-12-01",
+   "grupo": "2.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0446"
+   ],
+   "entra": [
+    "BV-1313"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-3A-h2-2026-12-01",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0417",
+    "BV-1604",
+    "BV-0600"
+   ],
+   "entra": [
+    "BV-1003",
+    "BV-2185",
+    "BV-2285"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-4A-h2-2026-12-01",
+   "grupo": "4.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0574",
+    "BV-0410",
+    "BV-0441",
+    "BV-1656"
+   ],
+   "entra": [
+    "BV-1067",
+    "BV-1049",
+    "BV-1625",
+    "BV-1219",
+    "BV-1601",
+    "BV-1375"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-5A-h2-2026-12-01",
+   "grupo": "5.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0673",
+    "BV-0944",
+    "BV-0402",
+    "BV-0415",
+    "BV-1673",
+    "BV-1660"
+   ],
+   "entra": [
+    "BV-1203",
+    "BV-1391",
+    "BV-1285",
+    "BV-0994",
+    "BV-1303",
+    "BV-1438",
+    "BV-1399"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-6A-h1-2026-12-01",
+   "grupo": "6.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0926"
+   ],
+   "entra": [
+    "BV-1413"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "propuesta-6A-h2-2026-12-01",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0413",
+    "BV-0446",
+    "BV-0435"
+   ],
+   "entra": [
+    "BV-1435",
+    "BV-1459",
+    "BV-1450",
+    "BV-2283",
+    "BV-1622"
+   ],
+   "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
   }
  ]
 }
