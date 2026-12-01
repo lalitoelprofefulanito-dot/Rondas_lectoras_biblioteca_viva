@@ -19,7 +19,8 @@
   "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334).",
   "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo.",
   "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia).",
-  "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620)."
+  "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620).",
+  "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro."
  ],
  "lotes": {
   "1.° A": {
@@ -174,7 +175,7 @@
     "BV-2165",
     "BV-2213",
     "BV-1400",
-    "BV-1139",
+    "BV-1638",
     "BV-0208",
     "BV-0782",
     "BV-0238",
@@ -196,7 +197,6 @@
     "BV-0822": "Historia",
     "BV-1501": "Historia",
     "BV-1400": "Humor",
-    "BV-1139": "Historia",
     "BV-0782": "Humor",
     "BV-0446": "Historia",
     "BV-1642": "Historia",
@@ -208,7 +208,8 @@
     "BV-0208": "Aventuras",
     "BV-1003": "Humor",
     "BV-2185": "Humor",
-    "BV-2285": "Misterio"
+    "BV-2285": "Misterio",
+    "BV-1638": "Juegos"
    }
   },
   "4.° A": {
@@ -229,7 +230,7 @@
     "BV-0364",
     "BV-0379",
     "BV-0825",
-    "BV-0845",
+    "BV-1330",
     "BV-0872",
     "BV-0297",
     "BV-0357"
@@ -280,7 +281,8 @@
     "BV-1625": "Juegos",
     "BV-1219": "Humor",
     "BV-1601": "Humor",
-    "BV-1375": "Misterio"
+    "BV-1375": "Misterio",
+    "BV-1330": "Humor"
    }
   },
   "5.° A": {
@@ -405,9 +407,9 @@
     "BV-1575",
     "BV-1617",
     "BV-1623",
-    "BV-1133",
+    "BV-1428",
     "BV-0200",
-    "BV-1202",
+    "BV-1637",
     "BV-1221",
     "BV-1620",
     "BV-1435",
@@ -427,9 +429,7 @@
     "BV-0889": "Familia y amistad",
     "BV-1617": "Animales",
     "BV-1623": "Juegos",
-    "BV-1133": "Misterio",
     "BV-0200": "Animales",
-    "BV-1202": "Aventuras",
     "BV-1221": "Aventuras",
     "BV-1658": "Animales",
     "BV-2155": "Animales",
@@ -440,7 +440,9 @@
     "BV-1413": "Aventuras",
     "BV-2283": "Aventuras",
     "BV-1622": "Ciencia",
-    "BV-1620": "Música y arte"
+    "BV-1620": "Música y arte",
+    "BV-1428": "Ciencia",
+    "BV-1637": "Juegos"
    }
   }
  },
@@ -621,6 +623,82 @@
    "sale": [],
    "entra": [],
    "nota": "01/12/2026 · «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar (BV-0620 era el mismo libro registrado dos veces). Se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 5.° A; al otro grupo se le repone un libro."
+  },
+  {
+   "clave": "copias-BV-0845-2026-12-01",
+   "tipo": "copias",
+   "id": "BV-0845",
+   "copias": 1,
+   "preferir": [
+    "3.° A",
+    "4.° A"
+   ],
+   "reponer": {
+    "4.° A": "BV-1330",
+    "3.° A": "BV-1629"
+   },
+   "grupo": "*",
+   "hoja": 0,
+   "sale": [],
+   "entra": [],
+   "nota": "01/12/2026 · El Prof. Eduardo confirma que BV-0845 tiene un solo ejemplar: se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 3.° A; al otro grupo se le repone un libro."
+  },
+  {
+   "clave": "copias-BV-1133-2026-12-01",
+   "tipo": "copias",
+   "id": "BV-1133",
+   "copias": 1,
+   "preferir": [
+    "5.° A",
+    "6.° A"
+   ],
+   "reponer": {
+    "6.° A": "BV-1428",
+    "5.° A": "BV-1281"
+   },
+   "grupo": "*",
+   "hoja": 0,
+   "sale": [],
+   "entra": [],
+   "nota": "01/12/2026 · El Prof. Eduardo confirma que BV-1133 tiene un solo ejemplar: se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 5.° A; al otro grupo se le repone un libro."
+  },
+  {
+   "clave": "copias-BV-1139-2026-12-01",
+   "tipo": "copias",
+   "id": "BV-1139",
+   "copias": 1,
+   "preferir": [
+    "2.° A",
+    "3.° A"
+   ],
+   "reponer": {
+    "3.° A": "BV-1638",
+    "2.° A": "BV-1199"
+   },
+   "grupo": "*",
+   "hoja": 0,
+   "sale": [],
+   "entra": [],
+   "nota": "01/12/2026 · El Prof. Eduardo confirma que BV-1139 tiene un solo ejemplar: se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 2.° A; al otro grupo se le repone un libro."
+  },
+  {
+   "clave": "copias-BV-1202-2026-12-01",
+   "tipo": "copias",
+   "id": "BV-1202",
+   "copias": 1,
+   "preferir": [
+    "4.° A",
+    "6.° A"
+   ],
+   "reponer": {
+    "6.° A": "BV-1637",
+    "4.° A": "BV-1046"
+   },
+   "grupo": "*",
+   "hoja": 0,
+   "sale": [],
+   "entra": [],
+   "nota": "01/12/2026 · El Prof. Eduardo confirma que BV-1202 tiene un solo ejemplar: se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 4.° A; al otro grupo se le repone un libro."
   }
  ]
 }
