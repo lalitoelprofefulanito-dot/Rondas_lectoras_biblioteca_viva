@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rondas Lectoras · Biblioteca Viva</title>
+<meta name="theme-color" content="#5b2a86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--mor:#5b2a86;--mor2:#3e1c5e;--fondo:#f3eff8;--tx:#111;--borde:#222;--ok:#1b7a34;--alerta:#c62828;--aviso:#e65100}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--tx);font-family:Arial,Helvetica,sans-serif;font-size:18px}
+header{background:var(--mor);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;flex:1}
+header select{font-size:17px;padding:6px;border-radius:8px;border:0}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--mor2);padding:6px;position:sticky;top:52px;z-index:4}
+nav button{flex:1 0 auto;background:transparent;color:#fff;border:2px solid transparent;border-radius:10px;padding:10px 12px;font-size:16px;font-weight:bold;cursor:pointer;white-space:nowrap}
+nav button.act{background:#fff;color:var(--mor2)}
+main{padding:14px;max-width:1150px;margin:0 auto}
+h2{font-size:24px;margin:6px 0 12px}
+h3{font-size:20px;margin:16px 0 8px}
+p{line-height:1.45}
+.tarjeta{background:#fff;border:2px solid #d4c7e6;border-radius:14px;padding:14px;margin:0 0 14px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--mor);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:17px;font-weight:bold;cursor:pointer}
+.btn.sec{background:#fff;color:var(--mor);border:2px solid var(--mor)}
+.btn.rojo{background:var(--alerta)}.btn.verde{background:var(--ok)}
+.btn:disabled{opacity:.45}
+input,select,textarea{font-size:18px;padding:10px;border:2px solid #555;border-radius:10px;font-family:inherit;color:#111;background:#fff}
+textarea{width:100%;min-height:80px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1.5px solid var(--borde);padding:8px;text-align:left;vertical-align:middle}
+th{background:var(--mor);color:#fff}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;color:#fff;font-weight:bold;border-radius:8px;padding:4px 10px;font-size:16px;white-space:nowrap}
+.g1{background:#c62828}.g2{background:#e65100}.g3{background:#1b7a34}.g4{background:#0d47a1}.g5{background:#6a1b9a}.g6{background:#333}
+.mini{width:46px;height:62px;object-fit:contain;background:#eee;border:1px solid #999;border-radius:4px}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.libro{background:#fff;border:3px solid #333;border-radius:12px;padding:6px;text-align:center;cursor:pointer;position:relative}
+.libro img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee;border-radius:6px}
+.libro b{display:block;font-size:15px;margin-top:4px}
+.libro span{display:block;font-size:14px;line-height:1.2;max-height:2.4em;overflow:hidden}
+.libro.tomado{opacity:.25;cursor:default}
+.libro.tomado::after{content:"Prestado";position:absolute;top:40%;left:0;right:0;font-weight:bold;font-size:20px;color:#000}
+.num{font-size:34px;font-weight:bold}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.kpi div{background:#fff;border:2px solid #d4c7e6;border-radius:12px;padding:10px;text-align:center}
+.aviso{background:#fff3e0;border:2px solid var(--aviso);border-radius:12px;padding:12px;margin:10px 0}
+.exito{background:#e8f5e9;border:2px solid var(--ok);border-radius:12px;padding:14px;margin:10px 0;font-size:20px}
+.error{background:#ffebee;border:2px solid var(--alerta);border-radius:12px;padding:14px;margin:10px 0;font-size:20px}
+.mic{background:#fff;border:2px solid var(--mor);color:var(--mor);border-radius:50%;width:52px;height:52px;font-size:24px;cursor:pointer}
+.mic.on{background:var(--alerta);color:#fff;border-color:var(--alerta)}
+.sug{border:2px solid #555;border-radius:10px;background:#fff;max-height:340px;overflow:auto}
+.sug div{padding:8px 10px;border-bottom:1px solid #ccc;cursor:pointer;display:flex;gap:10px;align-items:center}
+.sug div:hover{background:#efe6fa}
+.chk{width:30px;height:30px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:14px}
+.modal .tarjeta{max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.entrep{background:#e2d7f0;font-weight:bold;font-size:19px}
+#candado{position:fixed;inset:0;background:var(--mor);display:flex;align-items:center;justify-content:center;z-index:50}
+#candado .tarjeta{text-align:center;max-width:380px}
+@media print{header,nav,.noimp{display:none!important} body{background:#fff}}
+</style>
+</head>
+<body>
+<div id="candado"><div class="tarjeta">
+  <img src="icons/192.png" alt="" width="96" height="96" style="border-radius:20px">
+  <h2>Rondas Lectoras</h2><p>Biblioteca Viva · Esc. Prim. Molino de Rosas</p>
+  <input id="clave" type="password" inputmode="numeric" placeholder="Contraseña" style="width:100%;text-align:center">
+  <p><button class="btn" id="entrar" style="width:100%">Entrar</button></p>
+  <p id="claveMal" class="error" hidden>Contraseña incorrecta. Es 0000.</p>
+</div></div>
+
+<header>
+  <h1>📚 Rondas Lectoras · Biblioteca Viva</h1>
+  <label>Ronda: <select id="selRonda"></select></label>
+</header>
+<nav id="menu">
+  <button data-v="inicio">Inicio</button>
+  <button data-v="armar">1 · Armar ronda</button>
+  <button data-v="recoger">2 · Recoger</button>
+  <button data-v="tendedero">3 · Tendedero</button>
+  <button data-v="devolver">4 · Devolver</button>
+  <button data-v="reacomodo">5 · Reacomodar</button>
+  <button data-v="respaldo">Respaldo</button>
+</nav>
+<main id="vista"></main>
+
+<script src="datos.js"></script>
+<script>
+'use strict';
+const D = window.DATOS, L = D.libros;           // L[id] = [título, autor, subserie, rincón, anaquel, entrepaño, orden, cantidad, exigencia, categoría, dónde está hoy, gustos]
+const GR = Object.keys(D.grupos).sort();
+const COLG = g => 'g' + (GR.indexOf(g) + 1);
+const CLAVE_ESTADO = 'rondasBV.v1';
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sinAc = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const hoy = () => new Date().toLocaleString('es-MX', {dateStyle:'short', timeStyle:'short'});
+const tit = id => L[id] ? L[id][0] : '(folio no está en el Registro)';
+const ubic = id => L[id] && L[id][4] ? `A${L[id][4]}·E${L[id][5]}` : 'sin ubicación';
+const ordenTxt = id => L[id] && L[id][6] !== 9999 ? `N.º ${L[id][6]}` : (L[id] && L[id][2] in D.ubicacionEspecial ? L[id][2] : '');
+const portada = id => `portadas/${id}.jpg`;
+const tagG = g => `<span class="tag ${COLG(g)}">${esc(g)}</span>`;
+const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo', prestado:'Prestado', devuelto:'Devuelto (por reacomodar)', coleccion:'Guardado en «Colección de rondas»', reacomodado:'Reacomodado en su anaquel'};
+
+/* ---------- Estado ---------- */
+// E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
+let E;
+try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
+if (!E || !E.rondas) {
+  E = {activa: null, rondas: {}};
+  if (D.rondaInicial) crearRonda(D.rondaInicial.nombre, Object.fromEntries(Object.entries(D.rondaInicial.lotes).map(([g, h]) => [g, [h.h1, h.h2]])), 'Lotes del tendedero preparados el 30/11/2026');
+}
+function guardar() { try { localStorage.setItem(CLAVE_ESTADO, JSON.stringify(E)) } catch (e) { alert('No se pudo guardar en este aparato: ' + e.message) } }
+function crearRonda(nombre, lotes, nota) {
+  const items = {}, cuenta = {};
+  for (const [g, hojas] of Object.entries(lotes)) hojas.forEach((ids, h) => ids.forEach(id => {
+    const k = `${g}|${id}`; cuenta[k] = (cuenta[k] || 0) + 1;
+    items[`${k}|${cuenta[k]}`] = {id, g, hoja: h + 1, st: 'anaquel'};
+  }));
+  E.rondas[nombre] = {creada: hoy(), nota: nota || '', items};
+  E.activa = nombre; guardar();
+}
+const R = () => E.rondas[E.activa];
+const items = (f = () => true) => R() ? Object.entries(R().items).filter(([k, x]) => f(x, k)) : [];
+const ordenEst = (a, b) => (L[a.id]?.[4] || 99) - (L[b.id]?.[4] || 99) || (L[a.id]?.[5] || 99) - (L[b.id]?.[5] || 99) || (L[a.id]?.[6] || 9999) - (L[b.id]?.[6] || 9999) || a.id.localeCompare(b.id);
+// Libros que están en uso en OTRA ronda abierta (no se deben repetir)
+function enUsoFuera() {
+  const s = new Set();
+  for (const [n, r] of Object.entries(E.rondas)) if (n !== E.activa && !r.cerrada)
+    for (const x of Object.values(r.items)) if (x.st !== 'reacomodado') s.add(x.id);
+  return s;
+}
+
+/* ---------- Voz y búsqueda de folios ---------- */
+const NUM = {cero:0,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9};
+function folioDeTexto(t) {
+  let s = sinAc(t).replace(/\b(be|b)\s*(uve|v|ve)\b/g, ' ');
+  s = s.replace(/\b(cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g, m => NUM[m]);
+  const d = s.replace(/[^0-9]/g, '');
+  return d.length >= 1 && d.length <= 4 ? 'BV-' + d.padStart(4, '0') : null;
+}
+function buscar(q, max = 60) {
+  const f = folioDeTexto(q); const out = [];
+  if (f && L[f]) out.push(f);
+  const t = sinAc(q).trim(); if (t.length < 2) return out;
+  const pal = t.split(/\s+/);
+  for (const id in L) {
+    if (id === f) continue;
+    const h = sinAc(L[id][0] + ' ' + L[id][1] + ' ' + id);
+    if (pal.every(p => h.includes(p))) { out.push(id); if (out.length >= max) break; }
+  }
+  return out;
+}
+let rec = null;
+function escuchar(boton, alTexto) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Este navegador no tiene reconocimiento de voz. Use Chrome en Android o escriba el folio.'); return; }
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = 'es-MX'; rec.interimResults = false; rec.maxAlternatives = 1;
+  boton.classList.add('on');
+  rec.onresult = e => alTexto(e.results[0][0].transcript);
+  rec.onerror = e => { if (e.error === 'network') alert('El dictado necesita internet en este aparato. Escriba el folio.'); };
+  rec.onend = () => { boton.classList.remove('on'); rec = null; };
+  rec.start();
+}
+// Campo de búsqueda con lista desplegable (todas las coincidencias)
+function campoFolio(idCampo, alElegir, filtro = () => true, ayuda = 'Escriba o dicte el folio (BV-0452) o parte del título') {
+  return {html: `<div class="fila"><input id="${idCampo}" style="flex:1;min-width:220px" placeholder="${esc(ayuda)}" autocomplete="off">
+    <button class="mic" id="${idCampo}Mic" title="Dictar">🎤</button></div><div id="${idCampo}Sug" class="sug" hidden></div>`,
+    activar() {
+      const inp = $('#' + idCampo), sug = $('#' + idCampo + 'Sug');
+      const pinta = () => {
+        const r = buscar(inp.value).filter(filtro);
+        sug.hidden = !r.length;
+        sug.innerHTML = r.map(id => `<div data-id="${id}"><img class="mini" src="${portada(id)}" onerror="this.style.visibility='hidden'"><span><b>${id}</b> · ${esc(tit(id))}<br><small>${ubic(id)} ${ordenTxt(id)}</small></span></div>`).join('');
+      };
+      inp.addEventListener('input', pinta);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = buscar(inp.value).filter(filtro); if (r.length === 1 || (r[0] && folioDeTexto(inp.value) === r[0])) { alElegir(r[0]); inp.value = ''; sug.hidden = true; } } });
+      sug.addEventListener('click', e => { const d = e.target.closest('[data-id]'); if (d) { alElegir(d.dataset.id); inp.value = ''; sug.hidden = true; } });
+      $('#' + idCampo + 'Mic').onclick = ev => escuchar(ev.currentTarget, t => {
+        inp.value = t; const f = folioDeTexto(t);
+        if (f && L[f] && filtro(f)) { alElegir(f); inp.value = ''; sug.hidden = true; } else pinta();
+      });
+      inp.focus();
+    }};
+}
+
+/* ---------- Vistas ---------- */
+const V = {};
+let vistaActual = 'inicio';
+function ir(v) { vistaActual = v; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.v === v)); $('#vista').innerHTML = ''; (V[v] || V.inicio)(); window.scrollTo(0, 0); }
+function pintarRondas() {
+  const s = $('#selRonda'); const n = Object.keys(E.rondas);
+  s.innerHTML = n.length ? n.map(x => `<option ${x === E.activa ? 'selected' : ''}>${esc(x)}</option>`).join('') : '<option>(sin rondas)</option>';
+}
+$('#selRonda').onchange = e => { E.activa = e.target.value; guardar(); ir(vistaActual); };
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
+
+V.inicio = () => {
+  const r = R();
+  if (!r) { $('#vista').innerHTML = `<div class="tarjeta"><h2>Aún no hay rondas</h2><p>Empiece en <b>1 · Armar ronda</b>.</p></div>`; return; }
+  const cnt = {}; for (const [, x] of items()) cnt[x.st] = (cnt[x.st] || 0) + 1;
+  let filas = '';
+  for (const g of GR) {
+    const al = D.grupos[g].alumnos.filter(a => a[1]).length;
+    const it = items(x => x.g === g).map(e => e[1]);
+    const c = s => it.filter(x => x.st === s).length;
+    filas += `<tr><td>${tagG(g)}</td><td class="c">${al}</td><td class="c">${it.length}</td><td class="c">${c('anaquel')}</td><td class="c">${c('caja')}</td><td class="c"><b>${c('prestado')}</b></td><td class="c">${c('devuelto')}</td><td class="c">${c('reacomodado') + c('coleccion')}</td></tr>`;
+  }
+  $('#vista').innerHTML = `
+  <h2>${esc(E.activa)}${r.cerrada ? ' · CERRADA' : ''}</h2>
+  <p>Creada: ${esc(r.creada)}${r.nota ? ' · ' + esc(r.nota) : ''}</p>
+  <div class="kpi">${Object.keys(ESTADOS).map(s => `<div><div class="num">${cnt[s] || 0}</div>${ESTADOS[s]}</div>`).join('')}</div>
+  <h3>Por grupo</h3>
+  <table><tr><th>Grupo</th><th class="c">Alumnos con préstamo</th><th class="c">Libros del lote</th><th class="c">Por recoger</th><th class="c">En caja</th><th class="c">Prestados</th><th class="c">Por reacomodar</th><th class="c">Ya guardados</th></tr>${filas}</table>
+  <div class="tarjeta" style="margin-top:14px"><h3>Cómo se usa</h3>
+  <p><b>1 · Armar ronda:</b> la app propone el lote de cada grupo con sus reglas. <b>2 · Recoger:</b> lista por anaquel y entrepaño; dicte cada folio y la app le dice a qué caja va. <b>3 · Tendedero:</b> el alumno toca su nombre y la portada que eligió. <b>4 · Devolver:</b> dicte el folio y la app dice si va a una caja o a su anaquel. <b>5 · Reacomodar:</b> lista ordenada de lo que regresa a los anaqueles. Los libros se quedan en las cajas durante toda la ronda: solo se acomodan una vez, al final.</p></div>`;
+};
+
+V.armar = () => {
+  $('#vista').innerHTML = `<h2>1 · Armar ronda</h2>
+  <div class="tarjeta"><div class="fila">
+    <label>Nombre de la ronda <input id="aNom" value="Ronda ${Object.keys(E.rondas).length + 3}"></label>
+    <label>Libros extra por grupo <input id="aExtra" type="number" min="0" value="5" style="width:90px"></label>
+    <label>Hojas de opciones <select id="aHojas"><option value="1">1 hoja</option><option value="2" selected>2 hojas (el doble)</option></select></label>
+  </div>
+  <p><label><input type="checkbox" id="aRincon" class="chk" checked> Solo Libros del Rincón</label>
+  &nbsp; <label><input type="checkbox" id="aGustos" class="chk" checked> Ordenar por gustos del Semáforo Lector</label></p>
+  <p>Reglas fijas: la subserie del grado (o el nivel de exigencia si el libro no tiene subserie), libros que el grupo no ha leído, que estén en el anaquel (no en Biblioteca de Aula ni prestados), que no estén en otra ronda abierta y sin repetir un título entre grupos salvo que haya ejemplares para todos.</p>
+  <button class="btn" id="aProp">Proponer lotes</button></div><div id="aRes"></div>`;
+  $('#aProp').onclick = () => {
+    const extra = +$('#aExtra').value || 0, hojas = +$('#aHojas').value, soloR = $('#aRincon').checked, gus = $('#aGustos').checked;
+    const lotes = proponer(extra, hojas, soloR, gus);
+    window._prop = lotes;
+    let h = `<div class="tarjeta"><h3>Propuesta</h3><table><tr><th>Grupo</th><th class="c">Alumnos</th>${Array.from({length: hojas}, (_, i) => `<th class="c">Hoja ${i + 1}</th>`).join('')}</tr>`;
+    for (const g of GR) h += `<tr><td>${tagG(g)}</td><td class="c">${D.grupos[g].alumnos.filter(a => a[1]).length}</td>${lotes[g].map(x => `<td class="c">${x.length}</td>`).join('')}</tr>`;
+    h += `</table><p class="fila" style="margin-top:12px"><button class="btn verde" id="aCrear">Crear «${esc($('#aNom').value)}» con estos lotes</button></p></div>`;
+    for (const g of GR) h += `<div class="tarjeta"><h3>${tagG(g)} ${esc(D.grupos[g].docente)}</h3>${lotes[g].map((ids, i) => `<p><b>Hoja ${i + 1}:</b></p><div class="rej">${ids.map(id => `<div class="libro"><img src="${portada(id)}" onerror="this.style.visibility='hidden'"><b>${id}</b><span>${esc(tit(id))}</span><span>${ubic(id)}</span></div>`).join('')}</div>`).join('')}</div>`;
+    $('#aRes').innerHTML = h;
+    $('#aCrear').onclick = () => {
+      const n = $('#aNom').value.trim() || 'Ronda nueva';
+      if (E.rondas[n] && !confirm(`Ya existe «${n}». ¿Sustituirla?`)) return;
+      crearRonda(n, lotes, `Lotes propuestos por la app (${hojas} hoja(s), ${extra} extra)`); pintarRondas(); ir('recoger');
+    };
+  };
+};
+const SUBS = {'1':['Al sol solito','Pasos de luna'],'2':['Pasos de luna','Al sol solito'],'3':['Pasos de luna','Astrolabio'],'4':['Astrolabio','Pasos de luna'],'5':['Astrolabio','Espejo de Urania'],'6':['Astrolabio','Espejo de Urania']};
+const EXTRA_SUB = {'1':[],'2':[],'3':['Al sol solito'],'4':[],'5':['Cometas convidados','Pasos de luna'],'6':['Cometas convidados','Pasos de luna']};
+const NIV = {'1':['Baja'],'2':['Baja','Media'],'3':['Baja','Media'],'4':['Media','Baja'],'5':['Media','Alta'],'6':['Media','Alta']};
+function proponer(extra, hojas, soloR, gus) {
+  const fuera = enUsoFuera(), usados = {}, res = {};
+  const disp = id => { const b = L[id]; return b && b[4] && (!soloR || b[3]) && (!b[10] || b[10].startsWith('En anaquel')) && !fuera.has(id); };
+  const cand = {}, meta = {};
+  for (const g of GR) {
+    const gr = g[0], d = D.grupos[g], leidos = new Set(d.leidos);
+    meta[g] = (d.alumnos.filter(a => a[1]).length + extra);
+    res[g] = Array.from({length: hojas}, () => []);
+    const nivel = id => { const s = L[id][2]; if (SUBS[gr].includes(s)) return 0; if (EXTRA_SUB[gr].includes(s)) return 2; if (!s && NIV[gr].includes(L[id][8])) return s ? 3 : (L[id][8] === NIV[gr][0] ? 1 : 2); return 9; };
+    const sc = id => gus ? (L[id][11] || []).reduce((a, k) => a + (d.gustos[k] || 0), 0) : 0;
+    cand[g] = Object.keys(L).filter(id => disp(id) && !leidos.has(id) && nivel(id) < 9).sort((a, b) => nivel(a) - nivel(b) || sc(b) - sc(a) || a.localeCompare(b));
+  }
+  for (let h = 0; h < hojas; h++)
+    for (let vuelta = 0; vuelta < 80; vuelta++) {
+      let avanza = false;
+      for (const g of GR) {
+        if (res[g][h].length >= meta[g]) continue;
+        const id = cand[g].find(i => (usados[i] || 0) < L[i][7] && !res[g].some(x => x.includes(i)));
+        if (id) { res[g][h].push(id); usados[id] = (usados[id] || 0) + 1; avanza = true; }
+      }
+      if (!avanza) break;
+    }
+  for (const g of GR) res[g] = res[g].map(ids => ids.sort((a, b) => ordenEst({id: a}, {id: b})));
+  return res;
+}
+
+V.recoger = () => {
+  if (!R()) return ir('armar');
+  const pend = items(x => x.st === 'anaquel').map(e => e[1]).sort(ordenEst);
+  const listos = items(x => x.st === 'caja').length;
+  const cf = campoFolio('rFol', id => marcarRecogido(id), id => items(x => x.id === id && x.st === 'anaquel').length > 0, 'Dicte o escriba el folio del libro que sacó');
+  let h = `<h2>2 · Recoger los libros</h2><div class="tarjeta"><p>Faltan <b>${pend.length}</b> · Ya en cajas: <b>${listos}</b>. Recorra los anaqueles en este orden. Al sacar un libro, dicte su folio o toque la casilla: la app le dice a qué caja va.</p>${cf.html}<div id="rMsg"></div></div>`;
+  let ult = '';
+  h += '<table><tr><th class="c noimp">✓</th><th>Portada</th><th>Folio</th><th>Título</th><th>Va a</th></tr>';
+  for (const x of pend) {
+    const e = ubic(x.id); if (e !== ult) { h += `<tr><td colspan="5" class="entrep">${e.replace('A', 'Anaquel ').replace('·E', ' · Entrepaño ')}</td></tr>`; ult = e; }
+    h += `<tr><td class="c noimp"><input type="checkbox" class="chk" data-id="${x.id}" data-g="${x.g}"></td><td><img class="mini" src="${portada(x.id)}" onerror="this.style.visibility='hidden'"></td><td><b>${x.id}</b><br><small>${ordenTxt(x.id)}</small></td><td>${esc(tit(x.id))}</td><td>${tagG(x.g)} hoja ${x.hoja}</td></tr>`;
+  }
+  $('#vista').innerHTML = h + '</table><p class="noimp"><button class="btn sec" onclick="print()">Imprimir esta lista</button></p>';
+  cf.activar();
+  document.querySelectorAll('input[data-id]').forEach(c => c.onchange = () => marcarRecogido(c.dataset.id, c.dataset.g));
+};
+function marcarRecogido(id, g) {
+  const e = items(x => x.id === id && x.st === 'anaquel' && (!g || x.g === g));
+  if (!e.length) { $('#rMsg').innerHTML = `<div class="error">${id} no está pendiente en esta ronda.</div>`; return; }
+  const [k, x] = e[0]; x.st = 'caja'; guardar();
+  const quedan = items(y => y.id === id && y.st === 'anaquel').length;
+  ir('recoger');
+  $('#rMsg').innerHTML = `<div class="exito">${id} · ${esc(tit(id))}<br>➜ Va a la caja de ${tagG(x.g)} (hoja ${x.hoja})${quedan ? `<br>Saque otro ejemplar: también va a ${items(y => y.id === id && y.st === 'anaquel').map(([, y]) => tagG(y.g)).join(' ')}` : ''}</div>`;
+}
+
+let tg = {grupo: GR[0], alumno: null, orden: null};
+V.tendedero = () => {
+  if (!R()) return ir('armar');
+  const g = tg.grupo, d = D.grupos[g];
+  const prestados = items(x => x.g === g && x.st === 'prestado').map(e => e[1]);
+  const yaTiene = new Set(prestados.map(x => x.alumno));
+  let alumnos = d.alumnos.filter(a => a[1]).map(a => a[0]);
+  if (tg.orden && tg.orden.g === g) alumnos = tg.orden.lista.filter(a => alumnos.includes(a));
+  const lote = items(x => x.g === g && ['anaquel', 'caja', 'prestado'].includes(x.st)).sort((a, b) => a[1].hoja - b[1].hoja || ordenEst(a[1], b[1]));
+  $('#vista').innerHTML = `<h2>3 · Tendedero · Selección autónoma de lectura</h2>
+  <div class="tarjeta"><div class="fila">${GR.map(x => `<button class="btn ${x === g ? '' : 'sec'}" data-g="${x}">${esc(x)}</button>`).join('')}</div></div>
+  <div class="tarjeta"><div class="fila"><h3 style="flex:1;margin:0">${tagG(g)} ${esc(d.docente)} · ${prestados.length} de ${alumnos.length} ya eligieron</h3>
+   <button class="btn sec" id="tSort">🎲 Sortear turnos</button></div>
+   <p>1) Toque el nombre del alumno. 2) Toque la portada que eligió. Los libros ya prestados se apagan.</p>
+   <div class="fila">${alumnos.map((a, i) => `<button class="btn ${yaTiene.has(a) ? 'verde' : (tg.alumno === a ? '' : 'sec')}" data-a="${esc(a)}" ${yaTiene.has(a) ? 'disabled' : ''}>${tg.orden && tg.orden.g === g ? (i + 1) + '. ' : ''}${esc(a)}</button>`).join('')}</div>
+   ${d.alumnos.filter(a => !a[1]).length ? `<p><small>Sin préstamo (acuerdo con la familia): ${d.alumnos.filter(a => !a[1]).map(a => esc(a[0])).join(', ')}</small></p>` : ''}
+  </div>
+  <div class="tarjeta"><h3>${tg.alumno ? 'Elige: <u>' + esc(tg.alumno) + '</u>' : 'Primero toque el nombre de un alumno'}</h3>
+  <div class="rej">${lote.map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div></div>
+  <h3>Ya eligieron</h3><table><tr><th>Alumno</th><th>Folio</th><th>Título</th><th>¿Por qué lo eligió?</th><th class="noimp"></th></tr>
+  ${prestados.map(x => `<tr><td>${esc(x.alumno)}</td><td><b>${x.id}</b></td><td>${esc(tit(x.id))}</td><td>${esc(x.porque || '')}</td><td class="noimp"><button class="btn sec" data-des="${x.id}|${esc(x.alumno)}">Deshacer</button></td></tr>`).join('')}</table>`;
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { tg = {grupo: b.dataset.g, alumno: null, orden: tg.orden}; ir('tendedero'); });
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { tg.alumno = b.dataset.a; ir('tendedero'); });
+  $('#tSort').onclick = () => { const l = d.alumnos.filter(a => a[1]).map(a => a[0]); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } tg.orden = {g, lista: l}; ir('tendedero'); };
+  document.querySelectorAll('.libro[data-k]').forEach(c => c.onclick = () => {
+    const x = R().items[c.dataset.k]; if (x.st === 'prestado') return;
+    if (!tg.alumno) { alert('Primero toque el nombre del alumno.'); return; }
+    modal(`<img src="${portada(x.id)}" style="width:160px;float:right;margin-left:10px" onerror="this.remove()"><h3>${esc(tg.alumno)}</h3><p>se lleva <b>${x.id}</b><br>${esc(tit(x.id))}</p>
+      <p>¿Por qué lo elegiste? (opcional)</p><textarea id="mPor"></textarea>
+      <p class="fila"><button class="btn verde" id="mOk">Registrar préstamo</button><button class="btn sec" id="mNo">Cancelar</button></p>`, () => {
+      $('#mOk').onclick = () => { x.st = 'prestado'; x.alumno = tg.alumno; x.porque = $('#mPor').value.trim(); x.fp = hoy(); guardar(); cerrarModal(); tg.alumno = null; ir('tendedero'); };
+      $('#mNo').onclick = cerrarModal;
+    });
+  });
+  document.querySelectorAll('[data-des]').forEach(b => b.onclick = () => {
+    const [id, al] = b.dataset.des.split('|'); const e = items(x => x.id === id && x.alumno === al && x.st === 'prestado')[0];
+    if (e && confirm(`¿Deshacer el préstamo de ${id} a ${al}?`)) { e[1].st = 'caja'; delete e[1].alumno; delete e[1].porque; delete e[1].fp; guardar(); ir('tendedero'); }
+  });
+};
+
+V.devolver = () => {
+  if (!R()) return ir('armar');
+  const pres = items(x => x.st === 'prestado').map(e => e[1]);
+  const cf = campoFolio('dFol', id => devolver(id), id => items(x => x.id === id && x.st === 'prestado').length > 0, 'Dicte o escriba el folio del libro que regresó');
+  $('#vista').innerHTML = `<h2>4 · Devolver</h2><div class="tarjeta"><p>Prestados ahora: <b>${pres.length}</b>.</p>
+   <p><label><input type="checkbox" class="chk" id="dCol" ${R().guardarEnColeccion ? 'checked' : ''}> Los libros devueltos se quedan en la «Colección de rondas» (no regresan a su anaquel todavía)</label></p>
+   ${cf.html}<div id="dMsg"></div></div>
+   <table><tr><th>Grupo</th><th>Alumno</th><th>Folio</th><th>Título</th><th>Prestado</th></tr>${pres.sort((a, b) => a.g.localeCompare(b.g) || a.alumno.localeCompare(b.alumno)).map(x => `<tr><td>${tagG(x.g)}</td><td>${esc(x.alumno)}</td><td><b>${x.id}</b></td><td>${esc(tit(x.id))}</td><td>${esc(x.fp)}</td></tr>`).join('')}</table>`;
+  $('#dCol').onchange = e => { R().guardarEnColeccion = e.target.checked; guardar(); };
+  cf.activar();
+};
+function devolver(id) {
+  const e = items(x => x.id === id && x.st === 'prestado');
+  if (!e.length) { $('#dMsg').innerHTML = `<div class="error">${id} no aparece prestado en esta ronda.</div>`; return; }
+  const elegir = ([k, x]) => {
+    const col = R().guardarEnColeccion;
+    x.st = col ? 'coleccion' : 'devuelto'; x.fd = hoy(); guardar(); ir('devolver');
+    $('#dMsg').innerHTML = `<div class="exito">Devuelto: <b>${id}</b> · ${esc(tit(id))}<br>Lo tenía: ${esc(x.alumno)} ${tagG(x.g)}<br>➜ ${col ? 'Póngalo en la <b>Colección de rondas</b>.' : `Déjelo en la pila de reacomodo. Su lugar: <b>${ubic(id)} ${ordenTxt(id)}</b>.`}</div>`;
+  };
+  if (e.length === 1) return elegir(e[0]);
+  modal(`<h3>${id} está prestado a varios alumnos</h3><p>¿Quién lo devolvió?</p>${e.map(([k, x], i) => `<p><button class="btn sec" data-i="${i}">${esc(x.alumno)} (${esc(x.g)})</button></p>`).join('')}`, () => {
+    document.querySelectorAll('.modal [data-i]').forEach(b => b.onclick = () => { cerrarModal(); elegir(e[+b.dataset.i]); });
+  });
+}
+
+V.reacomodo = () => {
+  if (!R()) return ir('armar');
+  const pend = items(x => x.st === 'devuelto' || (R().cerrada && x.st === 'caja') || x.st === 'coleccion').sort((a, b) => ordenEst(a[1], b[1]));
+  const sinElegir = items(x => x.st === 'caja');
+  const prest = items(x => x.st === 'prestado').length;
+  let h = `<h2>5 · Reacomodar</h2><div class="tarjeta">
+   <p>Por regresar a su anaquel: <b>${pend.length}</b> · Siguen en cajas sin elegirse: <b>${sinElegir.length}</b> · Siguen prestados: <b>${prest}</b></p>
+   <p class="fila noimp">${R().cerrada ? '<button class="btn sec" id="xAbrir">Reabrir la ronda</button>' : `<button class="btn rojo" id="xCerrar">Cerrar la ronda: los libros no elegidos también regresan</button>`}
+   <button class="btn sec" onclick="print()">Imprimir lista</button></p></div>`;
+  let ult = '';
+  h += '<table><tr><th class="c noimp">✓</th><th>Portada</th><th>Folio</th><th>Título</th><th>Estaba</th></tr>';
+  for (const [k, x] of pend) {
+    const e = ubic(x.id); if (e !== ult) { h += `<tr><td colspan="5" class="entrep">${e.replace('A', 'Anaquel ').replace('·E', ' · Entrepaño ')}</td></tr>`; ult = e; }
+    h += `<tr><td class="c noimp"><input type="checkbox" class="chk" data-k="${k}"></td><td><img class="mini" src="${portada(x.id)}" onerror="this.style.visibility='hidden'"></td><td><b>${x.id}</b><br><small>${ordenTxt(x.id)}</small></td><td>${esc(tit(x.id))}</td><td>${x.st === 'coleccion' ? 'Colección de rondas' : x.st === 'caja' ? 'Caja sin elegirse ' + tagG(x.g) : 'Devuelto ' + tagG(x.g)}</td></tr>`;
+  }
+  $('#vista').innerHTML = h + '</table>';
+  document.querySelectorAll('input[data-k]').forEach(c => c.onchange = () => { R().items[c.dataset.k].st = 'reacomodado'; guardar(); ir('reacomodo'); });
+  if ($('#xCerrar')) $('#xCerrar').onclick = () => { if (prest && !confirm(`Aún hay ${prest} libros prestados. Se quedan como prestados. ¿Cerrar la ronda?`)) return; R().cerrada = hoy(); guardar(); ir('reacomodo'); };
+  if ($('#xAbrir')) $('#xAbrir').onclick = () => { delete R().cerrada; guardar(); ir('reacomodo'); };
+};
+
+V.respaldo = () => {
+  $('#vista').innerHTML = `<h2>Respaldo</h2>
+  <div class="tarjeta"><p>Todo se guarda en este aparato. Descargue un respaldo al terminar cada día y mándemelo para pasar los préstamos al Registro del Acervo.</p>
+  <p class="fila"><button class="btn" id="bJson">Descargar respaldo (.json)</button><button class="btn sec" id="bCsv">Descargar préstamos para Excel (.csv)</button></p>
+  <p><label>Cargar un respaldo: <input type="file" id="bFile" accept=".json"></label></p></div>
+  <div class="tarjeta"><p>Datos del Registro: <b>${esc(D.fuente)}</b> (${esc(D.fecha)}) · ${Object.keys(L).length} libros.</p>
+  <p class="fila"><button class="btn rojo" id="bBorrar">Borrar la ronda «${esc(E.activa || '')}»</button></p></div>`;
+  const bajar = (nombre, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click(); };
+  const f = new Date().toISOString().slice(0, 10);
+  $('#bJson').onclick = () => bajar(`Rondas_Lectoras_respaldo_${f}.json`, JSON.stringify(E, null, 1), 'application/json');
+  $('#bCsv').onclick = () => {
+    const filas = [['Ronda', 'Grupo', 'Hoja', 'Folio', 'Título', 'Estado', 'Alumno', 'Por qué lo eligió', 'Fecha de préstamo', 'Fecha de devolución']];
+    for (const [n, r] of Object.entries(E.rondas)) for (const x of Object.values(r.items)) filas.push([n, x.g, x.hoja, x.id, tit(x.id), ESTADOS[x.st], x.alumno || '', x.porque || '', x.fp || '', x.fd || '']);
+    bajar(`Rondas_Lectoras_prestamos_${f}.csv`, '﻿' + filas.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv');
+  };
+  $('#bFile').onchange = e => { const r = new FileReader(); r.onload = () => { try { const n = JSON.parse(r.result); if (!n.rondas) throw 0; if (confirm('¿Sustituir los datos de este aparato por los del respaldo?')) { E = n; guardar(); pintarRondas(); ir('inicio'); } } catch (x) { alert('Ese archivo no es un respaldo de Rondas Lectoras.'); } }; r.readAsText(e.target.files[0]); };
+  $('#bBorrar').onclick = () => { if (!E.activa) return; const c = prompt('Para borrar escriba la contraseña (0000):'); if (c === '0000') { delete E.rondas[E.activa]; E.activa = Object.keys(E.rondas)[0] || null; guardar(); pintarRondas(); ir('inicio'); } };
+};
+
+/* ---------- Modal y candado ---------- */
+function modal(html, alAbrir) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="tarjeta">${html}</div>`; m.onclick = e => { if (e.target === m) cerrarModal(); }; document.body.appendChild(m); alAbrir && alAbrir(); }
+function cerrarModal() { document.querySelectorAll('.modal').forEach(m => m.remove()); }
+function entrar() { if ($('#clave').value === '0000') { sessionStorage.setItem('rondasDentro', '1'); $('#candado').remove(); } else $('#claveMal').hidden = false; }
+$('#entrar').onclick = entrar; $('#clave').onkeydown = e => { if (e.key === 'Enter') entrar(); };
+if (sessionStorage.getItem('rondasDentro')) $('#candado').remove();
+pintarRondas(); ir('inicio');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
