@@ -15,7 +15,8 @@
  "notas": [
   "Hoja 1: los libros que la ruta de la Ronda 3 tenía para el grupo, más unos 5 extra. Hoja 2: la misma cantidad de libros más, acordes a la edad del grado y a los gustos del grupo en el Semáforo Lector. Así cada alumno tiene el doble de opciones.",
   "Todos son Libros del Rincón de las subseries del grado. Ninguno está en Biblioteca de Aula ni en préstamo, y el grupo no los leyó en las rondas 1 y 2.",
-  "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió."
+  "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió.",
+  "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334)."
  ],
  "lotes": {
   "1.° A": {
@@ -164,14 +165,14 @@
     "BV-0365",
     "BV-0822",
     "BV-1501",
-    "BV-1656",
-    "BV-2221",
+    "BV-0247",
+    "BV-2165",
     "BV-2213",
     "BV-1400",
     "BV-1139",
-    "BV-0334",
+    "BV-0208",
     "BV-0782",
-    "BV-0581",
+    "BV-0238",
     "BV-0417",
     "BV-0446",
     "BV-1604",
@@ -189,20 +190,20 @@
     "BV-0365": "Historia",
     "BV-0822": "Historia",
     "BV-1501": "Historia",
-    "BV-1656": "Historia",
-    "BV-2221": "Historia",
     "BV-1400": "Humor",
     "BV-1139": "Historia",
-    "BV-0334": "Historia",
     "BV-0782": "Humor",
-    "BV-0581": "Historia",
     "BV-0417": "Historia",
     "BV-0446": "Historia",
     "BV-1604": "Historia",
     "BV-1642": "Historia",
     "BV-0882": "Historia",
     "BV-0090": "Historia",
-    "BV-0600": "Historia"
+    "BV-0600": "Historia",
+    "BV-2165": "Animales",
+    "BV-0238": "Animales",
+    "BV-0247": "Animales",
+    "BV-0208": "Aventuras"
    }
   },
   "4.° A": {
@@ -427,5 +428,25 @@
     "BV-2230": "Animales"
    }
   }
- }
+ },
+ "ajustes": [
+  {
+   "clave": "3A-2026-12-01",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-2221",
+    "BV-0581",
+    "BV-1656",
+    "BV-0334"
+   ],
+   "entra": [
+    "BV-2165",
+    "BV-0238",
+    "BV-0247",
+    "BV-0208"
+   ],
+   "nota": "01/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: 4 libros de dinosaurios y animales para 3.° A en lugar de 4 menos atractivos para el grado."
+  }
+ ]
 }

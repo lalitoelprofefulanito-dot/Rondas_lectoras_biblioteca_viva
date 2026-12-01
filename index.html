@@ -152,6 +152,26 @@ let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
 asegurarPlan();
+aplicarAjustes();
+// Ajustes posteriores a los lotes del plan (p. ej. libros que se cambian en un grupo).
+// Solo se quitan libros que siguen en el anaquel o en la caja; uno ya prestado se conserva.
+function aplicarAjustes() {
+  const P = D.rondaInicial; if (!P || !P.plan || !P.ajustes) return;
+  let cambio = false;
+  for (const r of Object.values(E.rondas)) {
+    if (r.plan !== P.plan) continue;
+    r.ajustes = r.ajustes || [];
+    for (const a of P.ajustes) {
+      if (r.ajustes.includes(a.clave)) continue;
+      for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
+        if (x.g === a.grupo && x.id === id && (x.st === 'anaquel' || x.st === 'caja')) delete r.items[k];
+      for (const id of a.entra) if (!Object.values(r.items).some(x => x.g === a.grupo && x.id === id))
+        r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: a.hoja, st: 'anaquel'};
+      r.ajustes.push(a.clave); cambio = true;
+    }
+  }
+  if (cambio) guardar();
+}
 // La ronda planificada (Ronda 3) siempre debe estar en el aparato, con su plan visible.
 function asegurarPlan() {
   const P = D.rondaInicial; if (!P || !P.plan) return;
