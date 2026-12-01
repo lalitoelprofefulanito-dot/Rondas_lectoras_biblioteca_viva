@@ -67,7 +67,15 @@ ol.pasos li{margin:0 0 8px;font-size:17px;line-height:1.4}
 .modal .tarjeta{max-width:560px;width:100%;max-height:92vh;overflow:auto}
 .entrep{background:#e2d7f0;font-weight:bold;font-size:19px}
 #candado{position:fixed;inset:0;background:var(--mor);display:flex;align-items:center;justify-content:center;z-index:50}
-#candado .tarjeta{text-align:center;max-width:380px}
+#candado .tarjeta{text-align:center;max-width:380px;width:92%}
+.nip-cajas{display:flex;justify-content:center;gap:12px;margin:12px 0}
+.nip-cajas span{width:52px;height:60px;border:3px solid var(--mor);border-radius:12px;font-size:34px;font-weight:bold;display:flex;align-items:center;justify-content:center;background:#fff}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.teclado button{font-size:28px;font-weight:bold;min-height:64px;border-radius:14px;border:2px solid var(--mor);background:#fff;color:var(--mor2);cursor:pointer}
+.teclado button:active{background:var(--mor);color:#fff}
+.enlace{background:none;border:0;color:var(--mor2);text-decoration:underline;font-size:16px;cursor:pointer;padding:8px}
+#bInstalar{background:#fff;color:var(--mor2);border:0;border-radius:10px;padding:8px 12px;font-size:16px;font-weight:bold;cursor:pointer;margin-left:8px}
+.nip-form input{font-size:24px;letter-spacing:8px;text-align:center;width:140px}
 @media print{header,nav,.noimp{display:none!important} body{background:#fff}}
 </style>
 </head>
@@ -75,14 +83,16 @@ ol.pasos li{margin:0 0 8px;font-size:17px;line-height:1.4}
 <div id="candado"><div class="tarjeta">
   <img src="icons/192.png" alt="" width="96" height="96" style="border-radius:20px">
   <h2>Rondas Lectoras</h2><p>Biblioteca Viva · Esc. Prim. Molino de Rosas</p>
-  <input id="clave" type="password" inputmode="numeric" placeholder="Contraseña" style="width:100%;text-align:center">
-  <p><button class="btn" id="entrar" style="width:100%">Entrar</button></p>
-  <p id="claveMal" class="error" hidden>Contraseña incorrecta. Es 0000.</p>
+  <p><b>Escriba su NIP de 4 dígitos</b></p>
+  <div class="nip-cajas" id="nipCajas"><span></span><span></span><span></span><span></span></div>
+  <div class="teclado" id="teclado"></div>
+  <p id="claveMal" class="error" hidden>NIP incorrecto. Intente de nuevo.</p>
+  <p><button class="enlace" id="olvide">¿Olvidó su NIP?</button></p>
 </div></div>
 
 <header>
   <h1>📚 Rondas Lectoras · Biblioteca Viva</h1>
-  <label>Ronda: <select id="selRonda"></select></label>
+  <label>Ronda: <select id="selRonda"></select></label><button id="bInstalar" title="Instalar en el celular">📲 Instalar</button>
 </header>
 <nav id="menu">
   <button data-v="inicio">Inicio</button>
@@ -458,7 +468,25 @@ V.respaldo = () => {
   <p class="fila"><button class="btn" id="bJson">Descargar respaldo (.json)</button><button class="btn sec" id="bCsv">Descargar préstamos para Excel (.csv)</button></p>
   <p><label>Cargar un respaldo: <input type="file" id="bFile" accept=".json"></label></p></div>
   <div class="tarjeta"><p>Datos del Registro: <b>${esc(D.fuente)}</b> (${esc(D.fecha)}) · ${Object.keys(L).length} libros.</p>
-  <p class="fila"><button class="btn rojo" id="bBorrar">Borrar la ronda «${esc(E.activa || '')}»</button></p></div>`;
+  <p class="fila"><button class="btn rojo" id="bBorrar">Borrar la ronda «${esc(E.activa || '')}»</button></p></div>
+  <div class="tarjeta nip-form"><h3>🔒 Cambiar el NIP de ingreso</h3>
+  <p>El NIP es de 4 números y se guarda solo en este aparato. Si lo olvida, en la pantalla de entrada toque «¿Olvidó su NIP?» para volver a 0000.</p>
+  <div class="fila"><label>NIP actual<br><input id="nAct" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <label>NIP nuevo<br><input id="nNue" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <label>Repita el nuevo<br><input id="nRep" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+  <p class="fila"><button class="btn" id="nGuardar">Guardar NIP nuevo</button></p><div id="nMsg"></div></div>
+  <div class="tarjeta"><h3>📲 Instalar en el celular</h3><p>${instalada() ? 'Esta app ya está instalada en este aparato.' : 'Toque el botón para dejarla con su ícono en la pantalla de inicio. Funciona sin internet.'}</p>
+  ${instalada() ? '' : '<p><button class="btn" id="bInst2">📲 Instalar Rondas Lectoras</button></p>'}</div>`;
+  if ($('#bInst2')) $('#bInst2').onclick = instalar;
+  $('#nGuardar').onclick = () => {
+    const a = $('#nAct').value, n = $('#nNue').value, r = $('#nRep').value, msg = t => $('#nMsg').innerHTML = t;
+    if (a !== nip()) return msg('<div class="error">El NIP actual no es correcto.</div>');
+    if (!/^[0-9]{4}$/.test(n)) return msg('<div class="error">El NIP nuevo debe tener exactamente 4 números.</div>');
+    if (n !== r) return msg('<div class="error">Los dos NIP nuevos no coinciden.</div>');
+    try { localStorage.setItem(CLAVE_NIP, n); } catch (e) { return msg('<div class="error">No se pudo guardar en este aparato.</div>'); }
+    ['#nAct', '#nNue', '#nRep'].forEach(x => $(x).value = '');
+    msg('<div class="exito">Listo: desde ahora el NIP de entrada es el nuevo.</div>');
+  };
   const bajar = (nombre, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], {type: tipo})); a.download = nombre; a.click(); };
   const f = new Date().toISOString().slice(0, 10);
   $('#bJson').onclick = () => bajar(`Rondas_Lectoras_respaldo_${f}.json`, JSON.stringify(E, null, 1), 'application/json');
@@ -468,15 +496,55 @@ V.respaldo = () => {
     bajar(`Rondas_Lectoras_prestamos_${f}.csv`, '﻿' + filas.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv');
   };
   $('#bFile').onchange = e => { const r = new FileReader(); r.onload = () => { try { const n = JSON.parse(r.result); if (!n.rondas) throw 0; if (confirm('¿Sustituir los datos de este aparato por los del respaldo?')) { E = n; guardar(); pintarRondas(); ir('inicio'); } } catch (x) { alert('Ese archivo no es un respaldo de Rondas Lectoras.'); } }; r.readAsText(e.target.files[0]); };
-  $('#bBorrar').onclick = () => { if (!E.activa) return; const c = prompt('Para borrar escriba la contraseña (0000):'); if (c === '0000') { delete E.rondas[E.activa]; E.activa = Object.keys(E.rondas)[0] || null; guardar(); pintarRondas(); ir('inicio'); } };
+  $('#bBorrar').onclick = () => { if (!E.activa) return; const c = prompt('Para borrar escriba su NIP de 4 dígitos:'); if (c === nip()) { delete E.rondas[E.activa]; E.activa = Object.keys(E.rondas)[0] || null; guardar(); pintarRondas(); ir('inicio'); } };
 };
 
 /* ---------- Modal y candado ---------- */
 function modal(html, alAbrir) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="tarjeta">${html}</div>`; m.onclick = e => { if (e.target === m) cerrarModal(); }; document.body.appendChild(m); alAbrir && alAbrir(); }
 function cerrarModal() { document.querySelectorAll('.modal').forEach(m => m.remove()); }
-function entrar() { if ($('#clave').value === '0000') { sessionStorage.setItem('rondasDentro', '1'); $('#candado').remove(); } else $('#claveMal').hidden = false; }
-$('#entrar').onclick = entrar; $('#clave').onkeydown = e => { if (e.key === 'Enter') entrar(); };
+// NIP de 4 dígitos: de fábrica es 0000; se cambia en «Respaldo» y se guarda en este aparato.
+const CLAVE_NIP = 'rondasBV.nip';
+const nip = () => { try { return localStorage.getItem(CLAVE_NIP) || '0000'; } catch (e) { return '0000'; } };
+let tecleado = '';
+function pintarNip() { document.querySelectorAll('#nipCajas span').forEach((c, i) => c.textContent = i < tecleado.length ? '●' : ''); }
+function tecla(t) {
+  if (t === '⌫') tecleado = tecleado.slice(0, -1);
+  else if (t === 'C') tecleado = '';
+  else if (tecleado.length < 4) tecleado += t;
+  $('#claveMal').hidden = true; pintarNip();
+  if (tecleado.length === 4) setTimeout(() => {
+    if (tecleado === nip()) { sessionStorage.setItem('rondasDentro', '1'); document.removeEventListener('keydown', teclaFisica); $('#candado').remove(); }
+    else { $('#claveMal').hidden = false; tecleado = ''; pintarNip(); }
+  }, 120);
+}
+const teclaFisica = e => { if (/^[0-9]$/.test(e.key)) tecla(e.key); else if (e.key === 'Backspace') tecla('⌫'); };
 if (sessionStorage.getItem('rondasDentro')) $('#candado').remove();
+else {
+  $('#teclado').innerHTML = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(t => `<button type="button" data-t="${t}" aria-label="${t === '⌫' ? 'Borrar' : t === 'C' ? 'Limpiar' : t}">${t}</button>`).join('');
+  $('#teclado').onclick = e => { const b = e.target.closest('[data-t]'); if (b) tecla(b.dataset.t); };
+  document.addEventListener('keydown', teclaFisica);
+  $('#olvide').onclick = () => {
+    const r = prompt('Para volver al NIP de fábrica (0000) escriba la palabra RESTABLECER. Sus rondas y préstamos no se borran.');
+    if (r && r.trim().toUpperCase() === 'RESTABLECER') { try { localStorage.removeItem(CLAVE_NIP); } catch (e) {} alert('Listo: el NIP volvió a ser 0000.'); }
+  };
+}
+
+/* ---------- Instalar en el celular ---------- */
+let avisoInstalar = null;
+const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); avisoInstalar = e; pintarInstalar(); });
+window.addEventListener('appinstalled', () => { avisoInstalar = null; pintarInstalar(); alert('Rondas Lectoras quedó instalada. Ábrala desde el ícono de su pantalla de inicio.'); });
+function pintarInstalar() { const b = $('#bInstalar'); if (b) b.hidden = instalada(); }
+async function instalar() {
+  if (avisoInstalar) { avisoInstalar.prompt(); const r = await avisoInstalar.userChoice; if (r.outcome === 'accepted') avisoInstalar = null; pintarInstalar(); return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  modal(`<h3>📲 Instalar Rondas Lectoras</h3>${location.protocol === 'file:' ? '<p class="error">Para instalarla, ábrala desde su dirección de internet (GitHub Pages), no como archivo.</p>' : ''}
+   ${ios ? `<ol class="pasos"><li>Ábrala en <b>Safari</b>.</li><li>Toque el botón <b>Compartir</b> (cuadro con flecha hacia arriba).</li><li>Elija <b>«Agregar a pantalla de inicio»</b> y toque <b>Agregar</b>.</li></ol>`
+         : `<ol class="pasos"><li>Ábrala en <b>Chrome</b>.</li><li>Toque el menú <b>⋮</b> (tres puntos, arriba a la derecha).</li><li>Elija <b>«Instalar app»</b> o <b>«Agregar a pantalla principal»</b> y confirme.</li></ol>`}
+   <p>Queda con su ícono en la pantalla de inicio, se abre a pantalla completa y funciona sin internet.</p>
+   <p><button class="btn" onclick="cerrarModal()">Entendido</button></p>`);
+}
+$('#bInstalar').onclick = instalar; pintarInstalar();
 pintarRondas(); ir(planDe() ? 'plan' : 'inicio');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
