@@ -1,5 +1,22 @@
 {
  "nombre": "Ronda 3",
+ "plan": "r3-2026-11-30",
+ "titulo": "Tendedero de libros · Selección autónoma de lectura",
+ "periodo": "23 de noviembre al 11 de diciembre de 2026 (prórroga al 18 de diciembre)",
+ "objetivo": "Que cada alumno elija el libro que le llame, sin etiquetas de nivel ni recomendaciones: solo la portada y su intuición. Cada grupo ve únicamente su lote, para que ningún título se cruce entre grupos.",
+ "pasos": [
+  "Antes: separe en una caja por grupo los libros de su lote (pestaña «2 · Recoger», en orden de anaquel y entrepaño). Los de Al sol solito están todos en el Anaquel 7, Entrepaño 3.",
+  "Al llegar el grupo: cuelgue solo su lote, con la portada al frente y sin ninguna etiqueta de nivel.",
+  "Sorteo: saque los nombres al azar para decidir el orden de paso (botón «🎲 Sortear turnos» del Tendedero).",
+  "Selección autónoma: los alumnos pasan de 4 en 4, miran las portadas y pueden hojear un libro un minuto antes de decidirse. Nadie les recomienda ni les cambia el libro.",
+  "Registro: cada alumno anota el código de registro de su libro (BV-…), escribe o dibuja en una frase por qué lo eligió, y firma.",
+  "Al salir el grupo: retire los libros que sobraron y cuelgue el lote del siguiente grupo. Un libro sobrante NO pasa a otro grupo."
+ ],
+ "notas": [
+  "Hoja 1: los libros que la ruta de la Ronda 3 tenía para el grupo, más unos 5 extra. Hoja 2: la misma cantidad de libros más, acordes a la edad del grado y a los gustos del grupo en el Semáforo Lector. Así cada alumno tiene el doble de opciones.",
+  "Todos son Libros del Rincón de las subseries del grado. Ninguno está en Biblioteca de Aula ni en préstamo, y el grupo no los leyó en las rondas 1 y 2.",
+  "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió."
+ ],
  "lotes": {
   "1.° A": {
    "h1": [
@@ -31,7 +48,19 @@
     "BV-1745",
     "BV-2160",
     "BV-0805"
-   ]
+   ],
+   "gusto": {
+    "BV-1559": "Aventuras",
+    "BV-0783": "Animales",
+    "BV-0270": "Animales",
+    "BV-1643": "Aventuras",
+    "BV-0271": "Ciencia",
+    "BV-1563": "Juegos",
+    "BV-1641": "Música y arte",
+    "BV-0273": "Ciencia",
+    "BV-2160": "Familia y amistad",
+    "BV-0805": "Aventuras"
+   }
   },
   "2.° A": {
    "h1": [
@@ -81,7 +110,24 @@
     "BV-2220",
     "BV-1324",
     "BV-0069"
-   ]
+   ],
+   "gusto": {
+    "BV-0001": "Adivinanzas",
+    "BV-0338": "Animales",
+    "BV-1563": "Adivinanzas",
+    "BV-0787": "Juegos",
+    "BV-0779": "Emociones",
+    "BV-0066": "Adivinanzas",
+    "BV-0777": "Humor",
+    "BV-0784": "Humor",
+    "BV-1561": "Adivinanzas",
+    "BV-1395": "Animales",
+    "BV-1143": "Familia y amistad",
+    "BV-1228": "Aventuras",
+    "BV-2227": "Música y arte",
+    "BV-1324": "Humor",
+    "BV-0069": "Ciencia"
+   }
   },
   "3.° A": {
    "h1": [
@@ -133,7 +179,31 @@
     "BV-0882",
     "BV-0090",
     "BV-0600"
-   ]
+   ],
+   "gusto": {
+    "BV-1278": "Humor",
+    "BV-0884": "Historia",
+    "BV-2208": "Historia",
+    "BV-2216": "Ciencia",
+    "BV-2207": "Historia",
+    "BV-0365": "Historia",
+    "BV-0822": "Historia",
+    "BV-1501": "Historia",
+    "BV-1656": "Historia",
+    "BV-2221": "Historia",
+    "BV-1400": "Humor",
+    "BV-1139": "Historia",
+    "BV-0334": "Historia",
+    "BV-0782": "Humor",
+    "BV-0581": "Historia",
+    "BV-0417": "Historia",
+    "BV-0446": "Historia",
+    "BV-1604": "Historia",
+    "BV-1642": "Historia",
+    "BV-0882": "Historia",
+    "BV-0090": "Historia",
+    "BV-0600": "Historia"
+   }
   },
   "4.° A": {
    "h1": [
@@ -183,7 +253,24 @@
     "BV-2167",
     "BV-0022",
     "BV-0095"
-   ]
+   ],
+   "gusto": {
+    "BV-1619": "Animales",
+    "BV-0884": "Aventuras",
+    "BV-0881": "Humor",
+    "BV-2156": "Misterio",
+    "BV-1300": "Familia y amistad",
+    "BV-1317": "Aventuras",
+    "BV-1336": "Familia y amistad",
+    "BV-2159": "Familia y amistad",
+    "BV-0123": "Animales",
+    "BV-1304": "Familia y amistad",
+    "BV-1636": "Juegos",
+    "BV-0574": "Ciencia",
+    "BV-1202": "Aventuras",
+    "BV-0022": "Ciencia",
+    "BV-0095": "Ciencia"
+   }
   },
   "5.° A": {
    "h1": [
@@ -241,7 +328,33 @@
     "BV-1662",
     "BV-1177",
     "BV-1660"
-   ]
+   ],
+   "gusto": {
+    "BV-0914": "Aventuras",
+    "BV-0193": "Animales",
+    "BV-0677": "Historia",
+    "BV-0104": "Retos",
+    "BV-0395": "Historia",
+    "BV-0673": "Historia",
+    "BV-0944": "Historia",
+    "BV-1670": "Historia",
+    "BV-0309": "Historia",
+    "BV-1632": "Emociones",
+    "BV-1133": "Misterio",
+    "BV-0632": "Emociones",
+    "BV-1080": "Misterio",
+    "BV-1614": "Historia",
+    "BV-0402": "Historia",
+    "BV-0621": "Historia",
+    "BV-0415": "Historia",
+    "BV-1092": "Historia",
+    "BV-1673": "Historia",
+    "BV-1657": "Historia",
+    "BV-2229": "Animales",
+    "BV-1649": "Misterio",
+    "BV-1662": "Animales",
+    "BV-1177": "Historia"
+   }
   },
   "6.° A": {
    "h1": [
@@ -293,7 +406,26 @@
     "BV-1658",
     "BV-2155",
     "BV-2230"
-   ]
+   ],
+   "gusto": {
+    "BV-0841": "Ciencia",
+    "BV-0914": "Misterio",
+    "BV-0806": "Ciencia",
+    "BV-0904": "Ciencia",
+    "BV-0889": "Familia y amistad",
+    "BV-0435": "Deportes",
+    "BV-1617": "Animales",
+    "BV-1623": "Juegos",
+    "BV-0253": "Animales",
+    "BV-1133": "Misterio",
+    "BV-0200": "Animales",
+    "BV-1202": "Aventuras",
+    "BV-1221": "Aventuras",
+    "BV-0621": "Música y arte",
+    "BV-1658": "Animales",
+    "BV-2155": "Animales",
+    "BV-2230": "Animales"
+   }
   }
  }
 }

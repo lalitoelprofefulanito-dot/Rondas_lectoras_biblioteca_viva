@@ -42,6 +42,14 @@ td.c,th.c{text-align:center}
 .libro b{display:block;font-size:15px;margin-top:4px}
 .libro span{display:block;font-size:14px;line-height:1.2;max-height:2.4em;overflow:hidden}
 .libro.tomado{opacity:.25;cursor:default}
+.libro .gusto{font-weight:bold;color:#4a148c;font-size:15px;max-height:none}
+.libro .est{font-size:13px;color:#333}
+.plan-aviso{background:#fff8e1;border:3px solid #e65100;border-radius:14px;padding:14px;margin:0 0 14px}
+.plan-aviso h3{margin-top:0}
+ol.pasos li{margin:0 0 8px;font-size:17px;line-height:1.4}
+.hoja-t{background:var(--mor2);color:#fff;border-radius:10px;padding:8px 12px;margin:16px 0 10px;font-size:18px}
+.reg td{height:44px}
+@media print{.rej{grid-template-columns:repeat(5,1fr)} .tarjeta{break-inside:avoid}}
 .libro.tomado::after{content:"Prestado";position:absolute;top:40%;left:0;right:0;font-weight:bold;font-size:20px;color:#000}
 .num{font-size:34px;font-weight:bold}
 .kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -78,6 +86,7 @@ td.c,th.c{text-align:center}
 </header>
 <nav id="menu">
   <button data-v="inicio">Inicio</button>
+  <button data-v="plan" id="navPlan" hidden>📋 Plan de la ronda</button>
   <button data-v="armar">1 · Armar ronda</button>
   <button data-v="recoger">2 · Recoger</button>
   <button data-v="tendedero">3 · Tendedero</button>
@@ -109,18 +118,28 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
-if (!E || !E.rondas) {
-  E = {activa: null, rondas: {}};
-  if (D.rondaInicial) crearRonda(D.rondaInicial.nombre, Object.fromEntries(Object.entries(D.rondaInicial.lotes).map(([g, h]) => [g, [h.h1, h.h2]])), 'Lotes del tendedero preparados el 30/11/2026');
+if (!E || !E.rondas) E = {activa: null, rondas: {}};
+asegurarPlan();
+// La ronda planificada (Ronda 3) siempre debe estar en el aparato, con su plan visible.
+function asegurarPlan() {
+  const P = D.rondaInicial; if (!P || !P.plan) return;
+  if (Object.values(E.rondas).some(r => r.plan === P.plan)) return;
+  const previa = E.rondas[P.nombre];
+  // Si ya estaba la Ronda 3 creada con estos lotes, solo se le marca su plan (se conserva lo avanzado).
+  if (previa && /tendedero preparados/.test(previa.nota || '')) { previa.plan = P.plan; guardar(); return; }
+  const activa = E.activa, nombre = previa ? P.nombre + ' · plan del tendedero' : P.nombre;
+  crearRonda(nombre, Object.fromEntries(Object.entries(P.lotes).map(([g, h]) => [g, [h.h1, h.h2]])), 'Lotes del tendedero preparados el 30/11/2026', P.plan);
+  if (activa && E.rondas[activa]) { E.activa = activa; guardar(); }
 }
 function guardar() { try { localStorage.setItem(CLAVE_ESTADO, JSON.stringify(E)) } catch (e) { alert('No se pudo guardar en este aparato: ' + e.message) } }
-function crearRonda(nombre, lotes, nota) {
+function crearRonda(nombre, lotes, nota, plan) {
   const items = {}, cuenta = {};
   for (const [g, hojas] of Object.entries(lotes)) hojas.forEach((ids, h) => ids.forEach(id => {
     const k = `${g}|${id}`; cuenta[k] = (cuenta[k] || 0) + 1;
     items[`${k}|${cuenta[k]}`] = {id, g, hoja: h + 1, st: 'anaquel'};
   }));
   E.rondas[nombre] = {creada: hoy(), nota: nota || '', items};
+  if (plan) E.rondas[nombre].plan = plan;
   E.activa = nombre; guardar();
 }
 const R = () => E.rondas[E.activa];
@@ -195,8 +214,10 @@ function ir(v) { vistaActual = v; document.querySelectorAll('nav button').forEac
 function pintarRondas() {
   const s = $('#selRonda'); const n = Object.keys(E.rondas);
   s.innerHTML = n.length ? n.map(x => `<option ${x === E.activa ? 'selected' : ''}>${esc(x)}</option>`).join('') : '<option>(sin rondas)</option>';
+  $('#navPlan').hidden = !planDe();
 }
-$('#selRonda').onchange = e => { E.activa = e.target.value; guardar(); ir(vistaActual); };
+const planDe = () => R() && R().plan && D.rondaInicial && D.rondaInicial.plan === R().plan ? D.rondaInicial : null;
+$('#selRonda').onchange = e => { E.activa = e.target.value; guardar(); pintarRondas(); ir(planDe() ? 'plan' : (vistaActual === 'plan' ? 'inicio' : vistaActual)); };
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => ir(b.dataset.v));
 
 V.inicio = () => {
@@ -213,11 +234,55 @@ V.inicio = () => {
   $('#vista').innerHTML = `
   <h2>${esc(E.activa)}${r.cerrada ? ' · CERRADA' : ''}</h2>
   <p>Creada: ${esc(r.creada)}${r.nota ? ' · ' + esc(r.nota) : ''}</p>
+  ${planDe() ? `<div class="plan-aviso"><h3>📋 ${esc(planDe().titulo)}</h3><p>${esc(planDe().periodo)}</p><p class="fila"><button class="btn" id="iPlan">Ver el plan de la ${esc(planDe().nombre)}</button></p></div>` : ''}
   <div class="kpi">${Object.keys(ESTADOS).map(s => `<div><div class="num">${cnt[s] || 0}</div>${ESTADOS[s]}</div>`).join('')}</div>
   <h3>Por grupo</h3>
   <table><tr><th>Grupo</th><th class="c">Alumnos con préstamo</th><th class="c">Libros del lote</th><th class="c">Por recoger</th><th class="c">En caja</th><th class="c">Prestados</th><th class="c">Por reacomodar</th><th class="c">Ya guardados</th></tr>${filas}</table>
   <div class="tarjeta" style="margin-top:14px"><h3>Cómo se usa</h3>
   <p><b>1 · Armar ronda:</b> la app propone el lote de cada grupo con sus reglas. <b>2 · Recoger:</b> lista por anaquel y entrepaño; dicte cada folio y la app le dice a qué caja va. <b>3 · Tendedero:</b> el alumno toca su nombre y la portada que eligió. <b>4 · Devolver:</b> dicte el folio y la app dice si va a una caja o a su anaquel. <b>5 · Reacomodar:</b> lista ordenada de lo que regresa a los anaqueles. Los libros se quedan en las cajas durante toda la ronda: solo se acomodan una vez, al final.</p></div>`;
+  if ($('#iPlan')) $('#iPlan').onclick = () => ir('plan');
+};
+
+/* ---------- Plan de la ronda (lo planificado para la Ronda 3) ---------- */
+let pg = GR[0];
+V.plan = () => {
+  const P = planDe(); if (!P) return ir('inicio');
+  const tot = g => (P.lotes[g] ? P.lotes[g].h1.length + P.lotes[g].h2.length : 0);
+  let filas = '';
+  for (const g of GR) {
+    const al = D.grupos[g].alumnos.filter(a => a[1]).length, sin = D.grupos[g].alumnos.length - al;
+    const pr = items(x => x.g === g && x.st === 'prestado').length;
+    filas += `<tr><td>${tagG(g)}</td><td>${esc(D.grupos[g].docente)}</td><td class="c">${al}${sin ? ` <small>(+${sin} sin préstamo)</small>` : ''}</td><td class="c">${P.lotes[g]?.h1.length || 0}</td><td class="c">${P.lotes[g]?.h2.length || 0}</td><td class="c"><b>${tot(g)}</b></td><td class="c">${pr}</td></tr>`;
+  }
+  const lote = P.lotes[pg] || {h1: [], h2: [], gusto: {}};
+  const estadoDe = (id, h) => { const e = items(x => x.g === pg && x.id === id && x.hoja === h)[0]; return e ? e[1] : null; };
+  const tarjeta = (id, h) => { const x = estadoDe(id, h); const g = h === 2 && lote.gusto[id];
+    return `<div class="libro${x && x.st === 'prestado' ? ' tomado' : ''}" style="cursor:default"><img src="${portada(id)}" onerror="this.style.visibility='hidden'"><b>${id}</b><span>${esc(tit(id))}</span>${g ? `<span class="gusto">${esc(g)}</span>` : ''}<span class="est">${esc(ubic(id))}${x ? ' · ' + esc(ESTADOS[x.st].split(' (')[0]) : ''}</span></div>`; };
+  const d = D.grupos[pg], prest = items(x => x.g === pg && x.st === 'prestado').map(e => e[1]);
+  const porAl = Object.fromEntries(prest.map(x => [x.alumno, x]));
+  const turno = tg.orden && tg.orden.g === pg ? tg.orden.lista : [];
+  $('#vista').innerHTML = `<h2>📋 Plan de la ${esc(P.nombre)} · ${esc(P.titulo)}</h2>
+  <div class="tarjeta"><p><b>Periodo:</b> ${esc(P.periodo)}</p><p><b>Objetivo:</b> ${esc(P.objetivo)}</p>
+   <h3>Pasos</h3><ol class="pasos">${P.pasos.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+   <h3>Qué se cuelga</h3>${P.notas.map(t => `<p>${esc(t)}</p>`).join('')}
+   <p class="fila noimp"><button class="btn" onclick="ir('recoger')">2 · Qué sacar de cada anaquel</button><button class="btn" onclick="ir('tendedero')">3 · Ir al tendedero</button></p></div>
+  <h3>Resumen por grupo</h3>
+  <table><tr><th>Grupo</th><th>Docente</th><th class="c">Alumnos con préstamo</th><th class="c">Hoja 1</th><th class="c">Hoja 2</th><th class="c">Se cuelgan</th><th class="c">Ya eligieron</th></tr>${filas}
+  <tr><td colspan="5"><b>Total</b></td><td class="c"><b>${GR.reduce((a, g) => a + tot(g), 0)}</b></td><td class="c">${items(x => x.st === 'prestado').length}</td></tr></table>
+  <div class="tarjeta noimp" style="margin-top:14px"><div class="fila">${GR.map(x => `<button class="btn ${x === pg ? '' : 'sec'}" data-pg="${x}">${esc(x)}</button>`).join('')}</div></div>
+  <h3>${tagG(pg)} Lote de ${esc(pg)} · ${esc(d.docente)}</h3>
+  <div class="hoja-t">Hoja 1 de 2 · ${lote.h1.length} libros (ruta de la Ronda 3 y extras)</div>
+  <div class="rej">${lote.h1.map(id => tarjeta(id, 1)).join('')}</div>
+  <div class="hoja-t">Hoja 2 de 2 · ${lote.h2.length} opciones más, acordes a su edad y a sus gustos</div>
+  <p>Debajo de cada portada, en negritas, el gusto del Semáforo Lector del grupo por el que se eligió.</p>
+  <div class="rej">${lote.h2.map(id => tarjeta(id, 2)).join('')}</div>
+  <div class="hoja-t">Registro de préstamo · ${esc(pg)}</div>
+  <p>Se llena solo al registrar en «3 · Tendedero». El turno aparece después de usar «🎲 Sortear turnos».</p>
+  <div style="overflow-x:auto"><table class="reg" style="min-width:640px"><tr><th class="c">N.º</th><th>Alumno</th><th class="c">Turno</th><th>Código de registro</th><th>¿Por qué lo elegiste?</th><th>Firma</th></tr>
+  ${d.alumnos.map((a, i) => { const x = porAl[a[0]], t = turno.indexOf(a[0]);
+    return `<tr><td class="c">${i + 1}</td><td>${esc(a[0])}</td><td class="c">${a[1] ? (t >= 0 ? t + 1 : '') : '—'}</td><td>${a[1] ? (x ? `<b>${x.id}</b> · ${esc(tit(x.id))}` : '<span style="white-space:nowrap">BV-____</span>') : 'Sin préstamo (acuerdo con la familia)'}</td><td>${x ? esc(x.porque || '') : ''}</td><td></td></tr>`; }).join('')}</table></div>
+  <p class="noimp" style="margin-top:12px"><button class="btn sec" onclick="print()">Imprimir el plan de ${esc(pg)}</button></p>`;
+  document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { pg = b.dataset.pg; ir('plan'); });
 };
 
 V.armar = () => {
@@ -319,7 +384,7 @@ V.tendedero = () => {
    ${d.alumnos.filter(a => !a[1]).length ? `<p><small>Sin préstamo (acuerdo con la familia): ${d.alumnos.filter(a => !a[1]).map(a => esc(a[0])).join(', ')}</small></p>` : ''}
   </div>
   <div class="tarjeta"><h3>${tg.alumno ? 'Elige: <u>' + esc(tg.alumno) + '</u>' : 'Primero toque el nombre de un alumno'}</h3>
-  <div class="rej">${lote.map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div></div>
+  ${[...new Set(lote.map(e => e[1].hoja))].map(h => `${lote.some(e => e[1].hoja !== h) ? `<div class="hoja-t">Hoja ${h}</div>` : ''}<div class="rej">${lote.filter(e => e[1].hoja === h).map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div>`).join('')}</div>
   <h3>Ya eligieron</h3><table><tr><th>Alumno</th><th>Folio</th><th>Título</th><th>¿Por qué lo eligió?</th><th class="noimp"></th></tr>
   ${prestados.map(x => `<tr><td>${esc(x.alumno)}</td><td><b>${x.id}</b></td><td>${esc(tit(x.id))}</td><td>${esc(x.porque || '')}</td><td class="noimp"><button class="btn sec" data-des="${x.id}|${esc(x.alumno)}">Deshacer</button></td></tr>`).join('')}</table>`;
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { tg = {grupo: b.dataset.g, alumno: null, orden: tg.orden}; ir('tendedero'); });
@@ -412,7 +477,7 @@ function cerrarModal() { document.querySelectorAll('.modal').forEach(m => m.remo
 function entrar() { if ($('#clave').value === '0000') { sessionStorage.setItem('rondasDentro', '1'); $('#candado').remove(); } else $('#claveMal').hidden = false; }
 $('#entrar').onclick = entrar; $('#clave').onkeydown = e => { if (e.key === 'Enter') entrar(); };
 if (sessionStorage.getItem('rondasDentro')) $('#candado').remove();
-pintarRondas(); ir('inicio');
+pintarRondas(); ir(planDe() ? 'plan' : 'inicio');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
