@@ -18,7 +18,8 @@
   "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió.",
   "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334).",
   "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo.",
-  "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia)."
+  "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia).",
+  "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620)."
  ],
  "lotes": {
   "1.° A": {
@@ -408,7 +409,7 @@
     "BV-0200",
     "BV-1202",
     "BV-1221",
-    "BV-0621",
+    "BV-1620",
     "BV-1435",
     "BV-1459",
     "BV-1602",
@@ -430,7 +431,6 @@
     "BV-0200": "Animales",
     "BV-1202": "Aventuras",
     "BV-1221": "Aventuras",
-    "BV-0621": "Música y arte",
     "BV-1658": "Animales",
     "BV-2155": "Animales",
     "BV-2230": "Animales",
@@ -439,7 +439,8 @@
     "BV-1450": "Aventuras",
     "BV-1413": "Aventuras",
     "BV-2283": "Aventuras",
-    "BV-1622": "Ciencia"
+    "BV-1622": "Ciencia",
+    "BV-1620": "Música y arte"
    }
   }
  },
@@ -601,6 +602,25 @@
     "BV-1622"
    ],
    "nota": "01/12/2026 · Libros más llamativos según los gustos del grupo (Semáforo Lector), del Anaquel 2 / Entrepaño 3 en adelante."
+  },
+  {
+   "clave": "tamayo-2026-12-01",
+   "tipo": "copias",
+   "id": "BV-0621",
+   "copias": 1,
+   "preferir": [
+    "5.° A",
+    "6.° A"
+   ],
+   "reponer": {
+    "6.° A": "BV-1620",
+    "5.° A": "BV-0631"
+   },
+   "grupo": "*",
+   "hoja": 2,
+   "sale": [],
+   "entra": [],
+   "nota": "01/12/2026 · «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar (BV-0620 era el mismo libro registrado dos veces). Se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 5.° A; al otro grupo se le repone un libro."
   }
  ]
 }

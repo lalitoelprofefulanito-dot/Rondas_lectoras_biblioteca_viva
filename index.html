@@ -164,6 +164,18 @@ function aplicarAjustes() {
     r.ajustes = r.ajustes || [];
     for (const a of P.ajustes) {
       if (r.ajustes.includes(a.clave)) continue;
+      if (a.tipo === 'copias') {   // el libro tiene menos ejemplares: se respeta lo ya recogido o prestado
+        const its = Object.entries(r.items).filter(([, x]) => x.id === a.id);
+        let libres = a.copias - its.filter(([, x]) => x.st !== 'anaquel').length;
+        const pend = its.filter(([, x]) => x.st === 'anaquel').sort((p, q) => a.preferir.indexOf(p[1].g) - a.preferir.indexOf(q[1].g));
+        for (const [k, x] of pend) {
+          if (libres > 0) { libres--; continue; }
+          delete r.items[k];
+          const rep = a.reponer && a.reponer[x.g];
+          if (rep && !Object.values(r.items).some(y => y.g === x.g && y.id === rep)) r.items[`${x.g}|${rep}|1`] = {id: rep, g: x.g, hoja: x.hoja, st: 'anaquel'};
+        }
+        r.ajustes.push(a.clave); cambio = true; continue;
+      }
       for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
         if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (a.solo || ['anaquel', 'caja']).includes(x.st)) delete r.items[k];
       if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { r.ajustes.push(a.clave); cambio = true; continue; }
