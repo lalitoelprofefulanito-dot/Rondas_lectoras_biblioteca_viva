@@ -34,7 +34,9 @@ table{border-collapse:collapse;width:100%;background:#fff}
 .scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:8px}
 .scroll>table{margin:0}
 .tarjeta>:first-child{margin-top:0}
-#vista{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#vista{max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+td b{white-space:nowrap}
+.mini{max-width:none}
 img{max-width:100%}
 @media (max-width:600px){th,td{padding:6px;font-size:16px} th{font-size:15px;line-height:1.2} header h1{font-size:18px} .tarjeta{padding:12px}}
 @media print{.scroll{overflow:visible} html,body{overflow:visible}}
@@ -74,6 +76,18 @@ ol.pasos li{margin:0 0 8px;font-size:17px;line-height:1.4}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:14px}
 .modal .tarjeta{max-width:560px;width:100%;max-height:92vh;overflow:auto}
 .entrep{background:#e2d7f0;font-weight:bold;font-size:19px}
+.lector{border:3px solid var(--mor);background:#fff}
+.lector .fila .btn{min-height:52px}
+.lector input[type=range]{flex:1;min-width:160px;height:36px;accent-color:var(--mor)}
+.lector .ahora{font-size:19px;font-weight:bold;margin:10px 0 0;min-height:1.4em}
+#lBarra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--mor2);color:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.3)}
+#lBarra .t{font-weight:bold;font-size:17px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lBarra .fila{gap:8px;flex-wrap:nowrap}
+#lBarra button{background:#fff;color:var(--mor2);border:0;border-radius:10px;font-size:22px;font-weight:bold;min-width:52px;min-height:48px;cursor:pointer}
+#lBarra input{flex:1;min-width:60px;accent-color:#fff}
+#lBarra b{min-width:3.2em;text-align:right}
+body.leyendo-on{padding-bottom:120px}
+tr.leyendo td{background:#fff3c4!important;outline:3px solid #e65100;outline-offset:-3px}
 #candado{position:fixed;inset:0;background:var(--mor);display:flex;align-items:center;justify-content:center;z-index:50}
 #candado .tarjeta{text-align:center;max-width:380px;width:92%}
 .nip-cajas{display:flex;justify-content:center;gap:12px;margin:12px 0}
@@ -231,7 +245,7 @@ function envolverTablas(raiz) { raiz.querySelectorAll('table').forEach(t => { if
 new MutationObserver(() => envolverTablas($('#vista'))).observe($('#vista'), {childList: true, subtree: true});
 const V = {};
 let vistaActual = 'inicio';
-function ir(v) { vistaActual = v; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.v === v)); $('#vista').innerHTML = ''; (V[v] || V.inicio)(); window.scrollTo(0, 0); }
+function ir(v) { if (v !== 'recoger' && typeof detenerLector === 'function' && LEC.activo) detenerLector(); vistaActual = v; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.v === v)); $('#vista').innerHTML = ''; (V[v] || V.inicio)(); window.scrollTo(0, 0); }
 function pintarRondas() {
   const s = $('#selRonda'); const n = Object.keys(E.rondas);
   s.innerHTML = n.length ? n.map(x => `<option ${x === E.activa ? 'selected' : ''}>${esc(x)}</option>`).join('') : '<option>(sin rondas)</option>';
@@ -362,19 +376,106 @@ function proponer(extra, hojas, soloR, gus) {
   return res;
 }
 
+/* ---------- Lectura en voz alta de los libros por sacar ---------- */
+const LEC = {activo: false, pausa: false, turno: 0, i: 0, partes: [], texto: '', vel: 1, grupo: false};
+try { const g = JSON.parse(localStorage.getItem('rondasBV.lector') || '{}'); if (g.vel) LEC.vel = +g.vel; LEC.grupo = !!g.grupo; } catch (e) {}
+const guardarLector = () => { try { localStorage.setItem('rondasBV.lector', JSON.stringify({vel: LEC.vel, grupo: LEC.grupo})); } catch (e) {} };
+// El código se dice letra por letra y número por número: «B V, 0 0 0 4».
+const codigoVoz = id => 'código ' + id.replace('BV-', 'B V, ').replace(/\d/g, d => d + ' ').trim();
+const grupoVoz = g => (['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto'][+g[0]] || g[0]) + ' ' + g.slice(-1);
+const tituloVoz = t => String(t).replace(/[«»"“”]/g, '').replace(/\s*[:;·]\s*/g, ', ');
+function partesLectura(pend) {
+  const out = []; let ult = '', n = 0;
+  const porEntrep = {}; pend.forEach(x => { const k = ubic(x.id); porEntrep[k] = (porEntrep[k] || 0) + 1; });
+  pend.forEach(x => {
+    const k = ubic(x.id), b = L[x.id];
+    if (k !== ult) {
+      ult = k; const c = porEntrep[k];
+      out.push({fila: null, texto: b && b[4] ? `Anaquel ${b[4]}, entrepaño ${b[5]}. ${c} ${c === 1 ? 'libro' : 'libros'}.` : `Libros sin ubicación. ${c}.`});
+    }
+    n++;
+    out.push({fila: `${x.id}|${x.g}`, texto: `${tituloVoz(tit(x.id)).replace(/[.?!¡¿]*$/, m => m || '.')} ${codigoVoz(x.id)}.${LEC.grupo ? ' Va a ' + grupoVoz(x.g) + '.' : ''}`});
+  });
+  out.push({fila: null, texto: n ? 'Terminó la lista de libros por sacar.' : 'No quedan libros por sacar.'});
+  return out;
+}
+let vozEs = null;
+function elegirVoz() { const v = speechSynthesis.getVoices(); vozEs = v.find(x => /es[-_]MX/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
+function pintarBarra() {
+  let b = $('#lBarra');
+  if (!LEC.activo || vistaActual !== 'recoger') { if (b) b.remove(); document.body.classList.remove('leyendo-on'); return; }
+  if (!b) {
+    b = document.createElement('div'); b.id = 'lBarra'; b.className = 'noimp';
+    b.innerHTML = `<p class="t" id="lbT"></p><div class="fila"><button id="lbP" aria-label="Pausar o continuar"></button><button id="lbA" aria-label="Anterior">⏮</button><button id="lbS" aria-label="Siguiente">⏭</button><button id="lbX" aria-label="Detener">⏹</button><input type="range" id="lbV" min="0.5" max="1.6" step="0.05" aria-label="Velocidad"><b id="lbVt"></b></div>`;
+    document.body.appendChild(b); document.body.classList.add('leyendo-on');
+    $('#lbP').onclick = () => $('#lLeer') && $('#lLeer').click();
+    $('#lbA').onclick = () => $('#lAnt') && $('#lAnt').click();
+    $('#lbS').onclick = () => $('#lSig') && $('#lSig').click();
+    $('#lbX').onclick = () => $('#lAlto') && $('#lAlto').click();
+    $('#lbV').oninput = e => { LEC.vel = +e.target.value; guardarLector(); $('#lbVt').textContent = LEC.vel.toFixed(2) + '×'; if ($('#lVel')) { $('#lVel').value = LEC.vel; $('#lVelTxt').textContent = $('#lbVt').textContent; } };
+    $('#lbV').onchange = () => { if (LEC.activo && !LEC.pausa) decir(); };
+  }
+  $('#lbP').textContent = LEC.pausa ? '▶' : '⏸';
+  $('#lbV').value = LEC.vel; $('#lbVt').textContent = LEC.vel.toFixed(2) + '×';
+  $('#lbT').textContent = LEC.texto || '';
+}
+function marcarFila() {
+  document.querySelectorAll('tr.leyendo').forEach(t => t.classList.remove('leyendo'));
+  const p = LEC.partes[LEC.i]; if ($('#lAhora')) $('#lAhora').textContent = LEC.texto = p ? p.texto : '';
+  if (p && p.fila) { const t = document.querySelector(`tr[data-fila="${CSS.escape(p.fila)}"]`); if (t) { t.classList.add('leyendo'); t.scrollIntoView({block: 'center', behavior: 'smooth'}); } }
+  pintarBarra();
+}
+function decir() {
+  speechSynthesis.cancel();
+  if (!LEC.activo || LEC.pausa) return;
+  if (LEC.i >= LEC.partes.length) { detenerLector(); return; }
+  const p = LEC.partes[LEC.i], u = new SpeechSynthesisUtterance(p.texto), yo = ++LEC.turno;
+  u.lang = 'es-MX'; if (vozEs) u.voice = vozEs; u.rate = LEC.vel;
+  u.onend = () => { if (yo !== LEC.turno || !LEC.activo || LEC.pausa) return; LEC.i++; marcarFila(); setTimeout(decir, p.fila ? 350 : 700); };
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled' && yo === LEC.turno) { LEC.i++; setTimeout(decir, 300); } };
+  marcarFila(); speechSynthesis.speak(u);
+}
+function detenerLector() { LEC.activo = false; LEC.pausa = false; LEC.turno = (LEC.turno || 0) + 1; if ('speechSynthesis' in window) speechSynthesis.cancel(); document.querySelectorAll('tr.leyendo').forEach(t => t.classList.remove('leyendo')); if ($('#lLeer')) $('#lLeer').textContent = '▶ Leer libros sugeridos'; pintarBarra(); }
+function activarLector(pend) {
+  if (!('speechSynthesis' in window)) { $('#lLeer').disabled = true; $('#lAhora').textContent = 'Este navegador no puede leer en voz alta. Use Chrome.'; return; }
+  const boton = () => { $('#lLeer').textContent = LEC.activo ? (LEC.pausa ? '▶ Continuar' : '⏸ Pausar') : '▶ Leer libros sugeridos'; pintarBarra(); };
+  $('#lLeer').onclick = () => {
+    if (!LEC.activo) { LEC.partes = partesLectura(pend); LEC.i = 0; LEC.activo = true; LEC.pausa = false; }
+    else LEC.pausa = !LEC.pausa;
+    boton(); LEC.pausa ? (LEC.turno++, speechSynthesis.cancel()) : decir();
+  };
+  const mover = d => { if (!LEC.activo) return; LEC.i = Math.max(0, Math.min(LEC.partes.length - 1, LEC.i + d)); LEC.pausa = false; boton(); decir(); };
+  $('#lAnt').onclick = () => mover(-1); $('#lSig').onclick = () => mover(1); $('#lRep').onclick = () => mover(0);
+  $('#lAlto').onclick = () => { detenerLector(); $('#lAhora').textContent = LEC.texto = ''; };
+  $('#lVel').oninput = e => { LEC.vel = +e.target.value; $('#lVelTxt').textContent = LEC.vel.toFixed(2) + '×'; guardarLector(); };
+  $('#lVel').onchange = () => { if (LEC.activo && !LEC.pausa) decir(); };   // aplica la velocidad nueva desde el libro actual
+  $('#lGrupo').onchange = e => { LEC.grupo = e.target.checked; guardarLector(); if (LEC.activo) { const f = LEC.partes[LEC.i]; LEC.partes = partesLectura(pend); const j = f ? LEC.partes.findIndex(p => p.texto.split('.')[0] === f.texto.split('.')[0]) : 0; LEC.i = Math.max(0, j); } };
+  if (LEC.activo) marcarFila();
+}
+
 V.recoger = () => {
   if (!R()) return ir('armar');
   const pend = items(x => x.st === 'anaquel').map(e => e[1]).sort(ordenEst);
   const listos = items(x => x.st === 'caja').length;
   const cf = campoFolio('rFol', id => marcarRecogido(id), id => items(x => x.id === id && x.st === 'anaquel').length > 0, 'Dicte o escriba el folio del libro que sacó');
-  let h = `<h2>2 · Recoger los libros</h2><div class="tarjeta"><p>Faltan <b>${pend.length}</b> · Ya en cajas: <b>${listos}</b>. Recorra los anaqueles en este orden. Al sacar un libro, dicte su folio o toque la casilla: la app le dice a qué caja va.</p>${cf.html}<div id="rMsg"></div></div>`;
+  let h = `<h2>2 · Recoger los libros</h2>
+  <div class="tarjeta lector noimp"><h3 style="margin-top:0">🔊 Lectura de los libros por sacar</h3>
+   <p>La app dice «Anaquel 1, entrepaño 1» y luego cada libro de ese entrepaño (título y código), hasta terminar todos. Ajuste la velocidad para ir sacándolos al mismo tiempo.</p>
+   <div class="fila"><button class="btn" id="lLeer">${LEC.activo ? (LEC.pausa ? '▶ Continuar' : '⏸ Pausar') : '▶ Leer libros sugeridos'}</button>
+    <button class="btn sec" id="lAnt">⏮ Anterior</button><button class="btn sec" id="lSig">⏭ Siguiente</button><button class="btn sec" id="lRep">↻ Repetir</button><button class="btn rojo" id="lAlto">⏹ Detener</button></div>
+   <div class="fila" style="margin-top:10px"><label for="lVel"><b>Velocidad</b></label><input type="range" id="lVel" min="0.5" max="1.6" step="0.05" value="${LEC.vel}"><b id="lVelTxt">${LEC.vel.toFixed(2)}×</b></div>
+   <p><label><input type="checkbox" class="chk" id="lGrupo" ${LEC.grupo ? 'checked' : ''}> Decir también a qué grupo va cada libro</label></p>
+   <p class="ahora" id="lAhora" aria-live="polite">${esc(LEC.texto || '')}</p></div>
+  <div class="tarjeta"><p>Faltan <b>${pend.length}</b> · Ya en cajas: <b>${listos}</b>. Recorra los anaqueles en este orden. Al sacar un libro, dicte su folio o toque la casilla: la app le dice a qué caja va.</p>${cf.html}<div id="rMsg"></div></div>`;
   let ult = '';
-  h += '<table><tr><th class="c noimp">✓</th><th>Portada</th><th>Folio</th><th>Título</th><th>Va a</th></tr>';
+  h += '<table><tr><th class="c noimp">✓</th><th>Portada</th><th>Folio</th><th>Título · va a</th></tr>';
   for (const x of pend) {
-    const e = ubic(x.id); if (e !== ult) { h += `<tr><td colspan="5" class="entrep">${e.replace('A', 'Anaquel ').replace('·E', ' · Entrepaño ')}</td></tr>`; ult = e; }
-    h += `<tr><td class="c noimp"><input type="checkbox" class="chk" data-id="${x.id}" data-g="${x.g}"></td><td><img class="mini" src="${portada(x.id)}" onerror="this.style.visibility='hidden'"></td><td><b>${x.id}</b><br><small>${ordenTxt(x.id)}</small></td><td>${esc(tit(x.id))}</td><td>${tagG(x.g)} hoja ${x.hoja}</td></tr>`;
+    const e = ubic(x.id); if (e !== ult) { h += `<tr><td colspan="4" class="entrep">${e.replace('A', 'Anaquel ').replace('·E', ' · Entrepaño ')}</td></tr>`; ult = e; }
+    h += `<tr data-fila="${x.id}|${x.g}"><td class="c noimp"><input type="checkbox" class="chk" data-id="${x.id}" data-g="${x.g}"></td><td><img class="mini" src="${portada(x.id)}" onerror="this.style.visibility='hidden'"></td><td><b>${x.id}</b><br><small>${ordenTxt(x.id)}</small></td><td>${esc(tit(x.id))}<br><span style="display:inline-block;margin-top:4px">${tagG(x.g)} hoja ${x.hoja}</span></td></tr>`;
   }
   $('#vista').innerHTML = h + '</table><p class="noimp"><button class="btn sec" onclick="print()">Imprimir esta lista</button></p>';
+  activarLector(pend);
   cf.activar();
   document.querySelectorAll('input[data-id]').forEach(c => c.onchange = () => marcarRecogido(c.dataset.id, c.dataset.g));
 };
