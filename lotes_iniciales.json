@@ -16,7 +16,8 @@
   "Hoja 1: los libros que la ruta de la Ronda 3 tenía para el grupo, más unos 5 extra. Hoja 2: la misma cantidad de libros más, acordes a la edad del grado y a los gustos del grupo en el Semáforo Lector. Así cada alumno tiene el doble de opciones.",
   "Todos son Libros del Rincón de las subseries del grado. Ninguno está en Biblioteca de Aula ni en préstamo, y el grupo no los leyó en las rondas 1 y 2.",
   "La frase «¿Por qué lo elegiste?» le servirá para conocer mejor los gustos de cada alumno. A partir de la Ronda 4 ya no hay ruta: cada alumno lleva el libro que eligió.",
-  "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334)."
+  "Ajuste del 01/12/2026 (3.° A, hoja 2): entran «Dinosaurios fascinantes» (BV-2165), «Dinosaurios» de Alberto Rivas (BV-0238), «Los animales» de La edad de los porqués (BV-0247) y «Groar» (BV-0208); salen «'Bepu di hokma haihu. Cómo obtener mejores cosechas» (BV-2221), «Textos y dibujos de niñas y niños…» (BV-0581), «Los títeres» (BV-1656) y «Mi Ciudad Hoy» (BV-0334).",
+  "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo."
  ],
  "lotes": {
   "1.° A": {
@@ -395,7 +396,6 @@
     "BV-1575",
     "BV-1617",
     "BV-1623",
-    "BV-0253",
     "BV-1133",
     "BV-0200",
     "BV-1202",
@@ -417,7 +417,6 @@
     "BV-0435": "Deportes",
     "BV-1617": "Animales",
     "BV-1623": "Juegos",
-    "BV-0253": "Animales",
     "BV-1133": "Misterio",
     "BV-0200": "Animales",
     "BV-1202": "Aventuras",
@@ -447,6 +446,17 @@
     "BV-0208"
    ],
    "nota": "01/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: 4 libros de dinosaurios y animales para 3.° A en lugar de 4 menos atractivos para el grado."
+  },
+  {
+   "clave": "agua-2026-12-01",
+   "grupo": "*",
+   "hoja": 0,
+   "sale": [
+    "BV-0253",
+    "BV-0217"
+   ],
+   "entra": [],
+   "nota": "01/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: se quita del tendedero el libro «Agua» (BV-0253, lote de 6.° A, hoja 2) y, si estuviera en alguna ronda, «El Agua» (BV-0217); ambos están en el Anaquel 1 / Entrepaño 4."
   }
  ]
 }

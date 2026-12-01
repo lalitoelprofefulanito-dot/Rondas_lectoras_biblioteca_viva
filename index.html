@@ -158,13 +158,15 @@ aplicarAjustes();
 function aplicarAjustes() {
   const P = D.rondaInicial; if (!P || !P.plan || !P.ajustes) return;
   let cambio = false;
-  for (const r of Object.values(E.rondas)) {
-    if (r.plan !== P.plan) continue;
+  // Se aplica a la ronda del plan y a cualquier otra «Ronda 3» que siga abierta en este aparato.
+  for (const [nombre, r] of Object.entries(E.rondas)) {
+    if (r.plan !== P.plan && (r.cerrada || !nombre.startsWith(P.nombre))) continue;
     r.ajustes = r.ajustes || [];
     for (const a of P.ajustes) {
       if (r.ajustes.includes(a.clave)) continue;
       for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
-        if (x.g === a.grupo && x.id === id && (x.st === 'anaquel' || x.st === 'caja')) delete r.items[k];
+        if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (x.st === 'anaquel' || x.st === 'caja')) delete r.items[k];
+      if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { r.ajustes.push(a.clave); cambio = true; continue; }
       for (const id of a.entra) if (!Object.values(r.items).some(x => x.g === a.grupo && x.id === id))
         r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: a.hoja, st: 'anaquel'};
       r.ajustes.push(a.clave); cambio = true;
