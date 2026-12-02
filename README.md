@@ -23,7 +23,7 @@ pip install openpyxl pillow
 python generar_datos.py Registro_Acervo_BibliotecaViva_AAAA-MM-DD.xlsx
 ```
 
-Regenera `datos.js` (libros, ubicaciones, grupos, alumnos, libros leídos y gustos), las portadas de `portadas/` y la versión de caché de `sw.js`. Los sobrantes de **Al sol solito** se ubican en el Anaquel 7, Entrepaño 3 (constante `UBICACION_POR_SUBSERIE`).
+Regenera `datos.js` (libros, ubicaciones, grupos, alumnos, libros leídos y gustos), las portadas de `portadas/` y la versión de caché de `sw.js`. Los libros de **Al sol solito** van en su anaquel original del Registro, igual que en Tandas de acomodo (`UBICACION_POR_SUBSERIE` vacío desde el 01/12/2026).
 
 `lotes_iniciales.json` trae los lotes de la Ronda 3 (tendederos del 30/11/2026), que la app carga la primera vez que se abre.
 
