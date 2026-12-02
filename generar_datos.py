@@ -28,8 +28,9 @@ from PIL import Image
 
 AQUI = Path(__file__).resolve().parent
 LADO, CALIDAD = 420, 72
-# Ubicación especial: los sobrantes de Al sol solito están juntos en este espacio.
-UBICACION_POR_SUBSERIE = {"Al sol solito": (7, 3)}
+# Ubicación especial por subserie. Vacío: «Al sol solito» va en su anaquel original del Registro,
+# igual que en Tandas de acomodo (decisión de Eduardo, 01/12/2026).
+UBICACION_POR_SUBSERIE = {}
 DOCENTES = {"1.° A": "Rocío Maya Morones", "2.° A": "Paola Ittzel Ayala López", "3.° A": "Julieta Romero López",
             "4.° A": "Pedro Rumbo Layna", "5.° A": "Ruth Adriana Díaz Badillo", "6.° A": "Martha Alicia Sánchez Garduño"}
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
