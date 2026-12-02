@@ -24,7 +24,7 @@ R8. Letra grande y legible, sin colores pastel ni gris claro.
 - Editar `tests/casos.md` ni borrar pruebas (solo Eduardo, con la marca `[pruebas-aprobadas]`).
 - Dejar `catch` vacíos en operaciones que guardan datos: si no se guardó, la app lo dice.
 - Datos de alumnos reales en el repositorio (es público).
-- Cambios de más de 400 líneas en un solo paso; un cambio por petición.
+- Cambios de más de 400 líneas en un solo paso; un cambio por petición. Excepción: Eduardo puede aprobar un cambio grande (p. ej. una actualización del motor de voz) con la marca `[cambio-grande-aprobado]` en el título al integrarlo; la IA nunca escribe esa marca.
 
 ## Trabajo con varias IA
 Antes de empezar, leer esta ficha y `TRASPASO.md`. Al terminar, actualizar `TRASPASO.md`.
