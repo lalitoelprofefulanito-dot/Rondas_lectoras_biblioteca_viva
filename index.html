@@ -148,7 +148,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 09:30 · sale «El metal» de 2.° A';
+const VERSION_APP = '03/12/2026 · 09:35 · 2.° A: «Mi papá es un héroe» en lugar de «El metal»';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};

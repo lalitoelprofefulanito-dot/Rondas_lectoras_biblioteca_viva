@@ -114,7 +114,7 @@
     "BV-1348",
     "BV-2220",
     "BV-1324",
-    "BV-1567"
+    "BV-0794"
    ],
    "gusto": {
     "BV-0001": "Adivinanzas",
@@ -132,7 +132,7 @@
     "BV-1324": "Humor",
     "BV-1313": "Animales",
     "BV-1447": "Humor",
-    "BV-1567": "Juegos"
+    "BV-0794": "Emociones"
    }
   },
   "3.° A": {
@@ -745,13 +745,14 @@
    "grupo": "2.° A",
    "hoja": 2,
    "sale": [
-    "BV-0069"
-   ],
-   "entra": [
+    "BV-0069",
     "BV-1567"
    ],
+   "entra": [
+    "BV-0794"
+   ],
    "siempre": true,
-   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: sale «El metal» (BV-0069) de la Ronda 3 de 2.° A. Entra «¡A jugar! Lírica popular» (BV-1567, Pasos de luna, Anaquel 7 / Entrepaño 1): subserie del grado, gusto del grupo (juegos), el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en las rutas. Si «El metal» ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: sale «El metal» (BV-0069) de la Ronda 3 de 2.° A. A las 09:30 el profesor eligió «Mi papá es un héroe» (BV-0794, Pasos de luna, Anaquel 4 / Entrepaño 1) en lugar de «¡A jugar! Lírica popular» (BV-1567), que se había puesto a las 09:25 y también sale. Subserie del grado; el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en las rutas. Si alguno de los libros que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
   }
  ]
 }
