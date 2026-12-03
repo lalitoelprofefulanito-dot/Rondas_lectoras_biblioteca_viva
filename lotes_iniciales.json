@@ -154,7 +154,6 @@
     "BV-0098",
     "BV-0824",
     "BV-0850",
-    "BV-0897",
     "BV-1577",
     "BV-1579",
     "BV-0089",
@@ -427,7 +426,8 @@
     "BV-2230",
     "BV-2283",
     "BV-1622",
-    "BV-0155"
+    "BV-0155",
+    "BV-0897"
    ],
    "gusto": {
     "BV-0841": "Ciencia",
@@ -1092,6 +1092,56 @@
     }
    ],
    "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
+  },
+  {
+   "clave": "0897-3A-h1-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0897"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (16:10) · «Geronimo Stilton: la carrera más loca del mundo» (BV-0897, 1 ejemplar, A4·E3 N.º 15) lo eligió el alumno de 6.° A González Huerta Axel: pasa del lote de 3.° A (hoja 1) al de 6.° A, hoja 2."
+  },
+  {
+   "clave": "0897-6A-h2-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-0897"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (16:10) · «Geronimo Stilton: la carrera más loca del mundo» (BV-0897, 1 ejemplar, A4·E3 N.º 15) lo eligió el alumno de 6.° A González Huerta Axel: pasa del lote de 3.° A (hoja 1) al de 6.° A, hoja 2."
+  },
+  {
+   "clave": "prestamos-6A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "6.° A",
+   "prestamos": [
+    {
+     "alumno": "González Huerta Axel",
+     "id": "BV-0897",
+     "fp": "3/12/26, 16:10",
+     "porque": "El motivo está en el Registro del acervo"
+    }
+   ],
+   "nota": "03/12/2026 (16:10) · «Geronimo Stilton: la carrera más loca del mundo» (BV-0897, 1 ejemplar, A4·E3 N.º 15) lo eligió el alumno de 6.° A González Huerta Axel: pasa del lote de 3.° A (hoja 1) al de 6.° A, hoja 2."
+  },
+  {
+   "clave": "prestamos-3A-2026-12-03-b",
+   "tipo": "prestamo",
+   "grupo": "3.° A",
+   "prestamos": [
+    {
+     "alumno": "Moreno Hidalgo Ian Manuel",
+     "id": "BV-0845",
+     "fp": "3/12/26, 16:10",
+     "porque": "El motivo está en el Registro del acervo"
+    }
+   ],
+   "nota": "03/12/2026 (16:10) · «Plan para desenmascarar brujas» (BV-0845, A4·E2 N.º 35, ya en el lote de 3.° A, hoja 1) lo eligió el alumno de 3.° A Moreno Hidalgo Ian Manuel."
   }
  ]
 }
