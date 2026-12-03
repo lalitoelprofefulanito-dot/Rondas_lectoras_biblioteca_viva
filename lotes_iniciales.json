@@ -76,7 +76,8 @@
     "BV-0066",
     "BV-0732",
     "BV-1416",
-    "BV-1563"
+    "BV-1563",
+    "BV-2331"
    ]
   },
   "2.° A": {
@@ -940,10 +941,11 @@
     "BV-0066",
     "BV-0732",
     "BV-1416",
-    "BV-1563"
+    "BV-1563",
+    "BV-2331"
    ],
    "siempre": true,
-   "nota": "03/12/2026 (12:50) · Libros comodín de 1.° A que el Prof. Eduardo Kantún Martínez dejó en la cuarta mesa: a la medida del nivel de comprensión lectora y de acercamiento a los libros del grupo, para elegir si ningún libro va con su gusto. «No sólo las alas sirven para volar» y «Adivinanzas en mixteco» pasan de la hoja 2 a comodín."
+   "nota": "03/12/2026 (12:50) · Libros comodín de 1.° A que el Prof. Eduardo Kantún Martínez dejó en la cuarta mesa: a la medida del nivel de comprensión lectora y de acercamiento a los libros del grupo, para elegir si ningún libro va con su gusto. «No sólo las alas sirven para volar» y «Adivinanzas en mixteco» pasan de la hoja 2 a comodín. (14:50) Se agrega «La rotación» (BV-2331), dada de alta sin foto."
   },
   {
    "clave": "0782-3A-h2-2026-12-03",
@@ -1010,6 +1012,20 @@
     }
    ],
    "nota": "03/12/2026 · Préstamos del tendedero de 1.° A que dictó el Prof. Eduardo Kantún Martínez. Se registran una sola vez; si el alumno ya tenía préstamo en el aparato, se respeta. Falta Helena (turno 7): «La rotación» aún no tiene folio."
+  },
+  {
+   "clave": "prestamos-1A-2026-12-03-b",
+   "tipo": "prestamo",
+   "grupo": "1.° A",
+   "prestamos": [
+    {
+     "alumno": "Vega Maceda Helena Yohanna",
+     "id": "BV-2331",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 7 de 7 (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "03/12/2026 (14:50) · Préstamo de la alumna del turno 7, con el folio BV-2331 recién dado de alta."
   }
  ]
 }
