@@ -178,7 +178,6 @@
     "BV-2208",
     "BV-2216",
     "BV-2207",
-    "BV-0365",
     "BV-0822",
     "BV-1501",
     "BV-0247",
@@ -203,7 +202,6 @@
     "BV-2208": "Historia",
     "BV-2216": "Ciencia",
     "BV-2207": "Historia",
-    "BV-0365": "Historia",
     "BV-0822": "Historia",
     "BV-1501": "Historia",
     "BV-1400": "Humor",
@@ -253,7 +251,6 @@
     "BV-1317",
     "BV-1336",
     "BV-2159",
-    "BV-0365",
     "BV-1315",
     "BV-1219",
     "BV-0123",
@@ -400,24 +397,18 @@
     "BV-0939"
    ],
    "h2": [
-    "BV-0841",
     "BV-0914",
     "BV-0806",
     "BV-0904",
     "BV-0889",
-    "BV-0860",
     "BV-0901",
     "BV-1580",
     "BV-1617",
     "BV-1623",
-    "BV-0610",
     "BV-0200",
-    "BV-1637",
-    "BV-1221",
     "BV-1620",
     "BV-0375",
     "BV-1459",
-    "BV-0943",
     "BV-1658",
     "BV-2155",
     "BV-2230",
@@ -427,10 +418,10 @@
     "BV-0897",
     "BV-0592",
     "BV-1614",
-    "BV-1408"
+    "BV-1408",
+    "BV-0365"
    ],
    "gusto": {
-    "BV-0841": "Ciencia",
     "BV-0914": "Misterio",
     "BV-0806": "Ciencia",
     "BV-0904": "Ciencia",
@@ -438,7 +429,6 @@
     "BV-1617": "Animales",
     "BV-1623": "Juegos",
     "BV-0200": "Animales",
-    "BV-1221": "Aventuras",
     "BV-1658": "Animales",
     "BV-2155": "Animales",
     "BV-2230": "Animales",
@@ -447,12 +437,8 @@
     "BV-2283": "Aventuras",
     "BV-1622": "Ciencia",
     "BV-1620": "Música y arte",
-    "BV-1637": "Juegos",
-    "BV-0610": "Aventuras",
     "BV-0375": "Ciencia",
-    "BV-0860": "Aventuras",
     "BV-1580": "Música y arte",
-    "BV-0943": "Animales",
     "BV-0155": "Animales"
    }
   }
@@ -846,14 +832,11 @@
     "BV-1602"
    ],
    "entra": [
-    "BV-0610",
     "BV-0375",
-    "BV-0860",
-    "BV-1580",
-    "BV-0943"
+    "BV-1580"
    ],
    "siempre": true,
-   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1428, entra BV-0610; sale BV-1435, entra BV-0375; sale BV-1450, entra BV-0860; sale BV-1575, entra BV-1580; sale BV-1602, entra BV-0943. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar (en la biblioteca escolar) y se queda en 5.° A."
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1428, entra BV-0610; sale BV-1435, entra BV-0375; sale BV-1450, entra BV-0860; sale BV-1575, entra BV-1580; sale BV-1602, entra BV-0943. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar (en la biblioteca escolar) y se queda en 5.° A. (17:05) Ya no mete los libros que el Prof. tachó."
   },
   {
    "clave": "lobo-1A-h1-2026-12-03",
@@ -1212,6 +1195,46 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 (16:55) · Indicación del Prof. Eduardo Kantún Martínez: «El extraño caso del Dr. Jekyll y Mr. Hyde» (BV-1408, 2 ejemplares, A6·E3 N.º 3) queda disponible para 6.° A."
+  },
+  {
+   "clave": "tachados-6A-h2-2026-12-03-b",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0610",
+    "BV-0841",
+    "BV-0860",
+    "BV-0943",
+    "BV-1221",
+    "BV-1637"
+   ],
+   "entra": [
+    "BV-0365"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (17:05) · Indicación del Prof. Eduardo Kantún Martínez (captura con libros tachados de 6.° A): salen BV-0610, BV-0841, BV-0860, BV-0943, BV-1221 y BV-1637; entra BV-0365 «La Revolución. Adaptación gráfica…». BV-0825 ya estaba en 6.° A (hoja 1)."
+  },
+  {
+   "clave": "0365-3A-h2-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0365"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (17:05) · Indicación del Prof. Eduardo Kantún Martínez (captura con libros tachados de 6.° A): BV-0365 no fue elegido en 3.° A: sale de su lote y queda disponible para 6.° A."
+  },
+  {
+   "clave": "0365-4A-h2-2026-12-03",
+   "grupo": "4.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0365"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (17:05) · Indicación del Prof. Eduardo Kantún Martínez (captura con libros tachados de 6.° A): BV-0365 no fue elegido en 4.° A: sale de su lote y queda disponible para 6.° A."
   }
  ]
 }
