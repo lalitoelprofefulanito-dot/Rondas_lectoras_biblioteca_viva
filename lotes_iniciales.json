@@ -44,8 +44,8 @@
     "BV-0783",
     "BV-0270",
     "BV-1643",
-    "BV-0271",
-    "BV-1563",
+    "BV-0773",
+    "BV-0146",
     "BV-1641",
     "BV-0273",
     "BV-0664",
@@ -59,13 +59,12 @@
     "BV-0783": "Animales",
     "BV-0270": "Animales",
     "BV-1643": "Aventuras",
-    "BV-0271": "Ciencia",
-    "BV-1563": "Juegos",
     "BV-1641": "Música y arte",
     "BV-0273": "Ciencia",
     "BV-2160": "Familia y amistad",
     "BV-0805": "Aventuras",
-    "BV-0781": "Animales"
+    "BV-0781": "Animales",
+    "BV-0146": "Ciencia"
    }
   },
   "2.° A": {
@@ -725,6 +724,21 @@
    ],
    "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: se cambia «Juguemos a contar» (BV-0066) por otro Libro del Rincón ya acomodado: «De cómo Fabián acabó con la guerra» (BV-1447, Pasos de luna, Anaquel 6 / Entrepaño 3). Subserie del grado, el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en préstamo.",
    "siempre": true
+  },
+  {
+   "clave": "1A-h2-2026-12-03",
+   "grupo": "1.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1563",
+    "BV-0271"
+   ],
+   "entra": [
+    "BV-0146",
+    "BV-0773"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: en 1.° A (hoja 2) salen «Adivinanzas en mixteco» (BV-1563) y «La Tierra» (BV-0271); entran «Las señales del cuerpo» (BV-0146; hay un segundo ejemplar fuera de la Biblioteca de Aula) y «No sólo las alas sirven para volar» (BV-0773; ya devuelto de la ronda 1)."
   }
  ]
 }
