@@ -160,7 +160,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 17:05 · 6.° A: salen 6 libros tachados y entra «La Revolución» (BV-0365)';
+const VERSION_APP = '03/12/2026 · 17:15 · Tendedero: tocar el nombre en verde edita la elección (motivo, cambio de libro o deshacer)';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -643,7 +643,7 @@ function marcarRecogido(id, g) {
   $('#rMsg').innerHTML = `<div class="exito">${id} · ${esc(tit(id))}<br>➜ Va a la caja de ${tagG(x.g)} (${h1Txt(x.hoja)})${quedan ? `<br>Saque otro ejemplar: también va a ${items(y => y.id === id && y.st === 'anaquel').map(([, y]) => tagG(y.g)).join(' ')}` : ''}</div>`;
 }
 
-let tg = {grupo: GR[0], alumno: null, orden: null};
+let tg = {grupo: GR[0], alumno: null, orden: null, cambiar: null};   // cambiar: clave del préstamo que se está cambiando de libro
 V.tendedero = () => {
   if (!R()) return ir('armar');
   const g = tg.grupo, d = D.grupos[g];
@@ -656,11 +656,11 @@ V.tendedero = () => {
   <div class="tarjeta noimp"><div class="fila">${GR.map(x => `<button class="btn ${x === g ? '' : 'sec'}" data-g="${x}">${esc(x)}</button>`).join('')}</div></div>
   <div class="tarjeta noimp"><div class="fila"><h3 style="flex:1;margin:0">${tagG(g)} ${esc(d.docente)} · ${prestados.length} de ${alumnos.length} ya eligieron</h3>
    <button class="btn sec" id="tSort">🎲 Sortear turnos</button></div>
-   <p>1) Toque el nombre del alumno. 2) Toque la portada que eligió. Los libros ya prestados se apagan.</p>
-   <div class="fila">${alumnos.map((a, i) => `<button class="btn ${yaTiene.has(a) ? 'verde' : (tg.alumno === a ? '' : 'sec')}" data-a="${esc(a)}" ${yaTiene.has(a) ? 'disabled' : ''}>${tg.orden && tg.orden.g === g ? (i + 1) + '. ' : ''}${esc(a)}</button>`).join('')}</div>
+   <p>1) Toque el nombre del alumno. 2) Toque la portada que eligió. Los libros ya prestados se apagan. Para <b>editar</b> una elección, toque el nombre en verde.</p>
+   <div class="fila">${alumnos.map((a, i) => `<button class="btn ${yaTiene.has(a) ? 'verde' : (tg.alumno === a ? '' : 'sec')}" data-a="${esc(a)}" title="${yaTiene.has(a) ? 'Editar su elección' : 'Elegir libro'}">${yaTiene.has(a) ? '✏️ ' : ''}${tg.orden && tg.orden.g === g ? (i + 1) + '. ' : ''}${esc(a)}</button>`).join('')}</div>
    ${d.alumnos.filter(a => !a[1]).length ? `<p><small>Sin préstamo (acuerdo con la familia): ${d.alumnos.filter(a => !a[1]).map(a => esc(a[0])).join(', ')}</small></p>` : ''}
   </div>
-  <div class="tarjeta noimp"><h3>${tg.alumno ? 'Elige: <u>' + esc(tg.alumno) + '</u>' : 'Primero toque el nombre de un alumno'}</h3>
+  <div class="tarjeta noimp"><h3>${tg.alumno ? (tg.cambiar ? 'Nuevo libro para: <u>' + esc(tg.alumno) + '</u> <button class="btn sec" id="tNoCambio">Cancelar el cambio</button>' : 'Elige: <u>' + esc(tg.alumno) + '</u>') : 'Primero toque el nombre de un alumno'}</h3>
   ${[...new Set(lote.map(e => e[1].hoja))].map(h => `${lote.some(e => e[1].hoja !== h) ? `<div class="hoja-t">${nomHoja(h)}${h === HOJA_COMODIN ? ' · cuarta mesa (si ningún libro va con su gusto)' : ''}</div>` : ''}<div class="rej">${lote.filter(e => e[1].hoja === h).map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div>`).join('')}</div>
   <h3 class="solo-papel">${tagG(g)} ${esc(d.docente)} · ${prestados.length} de ${alumnos.length} ya eligieron</h3>
   <h3>Ya eligieron</h3>${tablaEligieron(prestados, {porque: true, deshacer: true})}
@@ -671,15 +671,25 @@ V.tendedero = () => {
     return l.length ? `<p>${l.length} de ${D.grupos[gg].alumnos.filter(a => a[1]).length} ya eligieron.</p>` + tablaEligieron(l, {porque: true}) : '';
   });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { tg = {grupo: b.dataset.g, alumno: null, orden: tg.orden}; ir('tendedero'); });
-  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { tg.alumno = b.dataset.a; ir('tendedero'); });
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a, e = items(x => x.g === g && x.st === 'prestado' && x.alumno === a)[0];
+    if (!e) { tg.alumno = a; tg.cambiar = null; ir('tendedero'); return; }
+    editarEleccion(e[0], e[1]);
+  });
+  if ($('#tNoCambio')) $('#tNoCambio').onclick = () => { tg.alumno = null; tg.cambiar = null; ir('tendedero'); };
   $('#tSort').onclick = () => { const l = d.alumnos.filter(a => a[1]).map(a => a[0]); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } tg.orden = {g, lista: l}; ir('tendedero'); };
   document.querySelectorAll('.libro[data-k]').forEach(c => c.onclick = () => {
     const x = R().items[c.dataset.k]; if (x.st === 'prestado') return;
     if (!tg.alumno) { alert('Primero toque el nombre del alumno.'); return; }
     modal(`<img src="${portada(x.id)}" style="width:160px;float:right;margin-left:10px" onerror="this.remove()"><h3>${esc(tg.alumno)}</h3><p>se lleva <b>${x.id}</b><br>${esc(tit(x.id))}</p>
-      <p>¿Por qué lo elegiste? (opcional)</p><textarea id="mPor"></textarea>
-      <p class="fila"><button class="btn verde" id="mOk">Registrar préstamo</button><button class="btn sec" id="mNo">Cancelar</button></p>`, () => {
-      $('#mOk').onclick = () => { x.st = 'prestado'; x.alumno = tg.alumno; x.porque = $('#mPor').value.trim(); x.fp = hoy(); guardar(); cerrarModal(); tg.alumno = null; ir('tendedero'); };
+      ${tg.cambiar && R().items[tg.cambiar] ? `<p>En lugar de <b>${R().items[tg.cambiar].id}</b> · ${esc(tit(R().items[tg.cambiar].id))} (regresa al tendedero).</p>` : ''}
+      <p>¿Por qué lo elegiste? (opcional)</p><textarea id="mPor">${tg.cambiar && R().items[tg.cambiar] ? esc(R().items[tg.cambiar].porque || '') : ''}</textarea>
+      <p class="fila"><button class="btn verde" id="mOk">${tg.cambiar ? 'Cambiar el libro' : 'Registrar préstamo'}</button><button class="btn sec" id="mNo">Cancelar</button></p>`, () => {
+      $('#mOk').onclick = () => {
+        const ant = tg.cambiar && R().items[tg.cambiar];
+        if (ant && ant.st === 'prestado' && ant.alumno === tg.alumno) { ant.st = 'caja'; delete ant.alumno; delete ant.porque; delete ant.fp; }   // el libro anterior regresa al tendedero
+        x.st = 'prestado'; x.alumno = tg.alumno; x.porque = $('#mPor').value.trim(); x.fp = hoy(); guardar(); cerrarModal(); tg.alumno = null; tg.cambiar = null; ir('tendedero');
+      };
       $('#mNo').onclick = cerrarModal;
     });
   });
@@ -688,6 +698,20 @@ V.tendedero = () => {
     if (e && confirm(`¿Deshacer el préstamo de ${id} a ${al}?`)) { e[1].st = 'caja'; delete e[1].alumno; delete e[1].porque; delete e[1].fp; guardar(); ir('tendedero'); }
   });
 };
+
+// Editar la elección de un alumno: corregir el motivo, cambiar de libro o deshacer el préstamo.
+function editarEleccion(k, x) {
+  modal(`<img src="${portada(x.id)}" style="width:150px;float:right;margin-left:10px" onerror="this.remove()"><h3>✏️ ${esc(x.alumno)}</h3>
+    <p>Eligió <b>${x.id}</b><br>${esc(tit(x.id))}<br><small>${esc(x.fp || '')}</small></p>
+    <p>¿Por qué lo eligió?</p><textarea id="ePor">${esc(x.porque || '')}</textarea>
+    <p class="fila"><button class="btn verde" id="eGuardar">Guardar el motivo</button><button class="btn" id="eCambiar">Cambiar de libro</button>
+    <button class="btn rojo" id="eDeshacer">Deshacer el préstamo</button><button class="btn sec" id="eNo">Cancelar</button></p>`, () => {
+    $('#eGuardar').onclick = () => { x.porque = $('#ePor').value.trim(); guardar(); cerrarModal(); ir('tendedero'); };
+    $('#eCambiar').onclick = () => { x.porque = $('#ePor').value.trim(); guardar(); cerrarModal(); tg.alumno = x.alumno; tg.cambiar = k; ir('tendedero'); };
+    $('#eDeshacer').onclick = () => { if (!confirm(`¿Deshacer el préstamo de ${x.id} a ${x.alumno}? El libro regresa al tendedero.`)) return; x.st = 'caja'; delete x.alumno; delete x.porque; delete x.fp; guardar(); cerrarModal(); ir('tendedero'); };
+    $('#eNo').onclick = cerrarModal;
+  });
+}
 
 const tablaPrestados = (lista, conGrupo) => tablaEligieron(lista, {grupo: conGrupo, fecha: true});
 V.devolver = () => {
