@@ -127,8 +127,7 @@
     "BV-1348",
     "BV-2220",
     "BV-1324",
-    "BV-0794",
-    "BV-0115"
+    "BV-0794"
    ],
    "gusto": {
     "BV-0001": "Adivinanzas",
@@ -197,7 +196,8 @@
     "BV-1642",
     "BV-0882",
     "BV-0090",
-    "BV-0887"
+    "BV-0887",
+    "BV-1581"
    ],
    "gusto": {
     "BV-1278": "Humor",
@@ -303,7 +303,6 @@
     "BV-0868",
     "BV-1416",
     "BV-1572",
-    "BV-1581",
     "BV-1582",
     "BV-0021",
     "BV-0025",
@@ -1029,29 +1028,70 @@
    "nota": "03/12/2026 (14:50) · Préstamo de la alumna del turno 7, con el folio BV-2331 recién dado de alta."
   },
   {
-   "clave": "0115-2A-h2-2026-12-03",
+   "clave": "0115-fuera-2A-2026-12-03",
    "grupo": "2.° A",
    "hoja": 2,
-   "sale": [],
-   "entra": [
+   "sale": [
     "BV-0115"
    ],
+   "solo": [
+    "anaquel",
+    "caja",
+    "prestado"
+   ],
+   "entra": [],
    "siempre": true,
-   "nota": "03/12/2026 (15:50) · El Prof. Eduardo Kantún Martínez indicó que «El azúcar» (BV-0115, A1·E2 N.º 46) le tocó a la alumna de 2.° A Mora Gutiérrez Shirley: entra al lote de 2.° A, hoja 2, y queda prestado."
+   "nota": "03/12/2026 (16:00) · Corrección del Prof. Eduardo Kantún Martínez: a la alumna de 2.° A Mora Gutiérrez Shirley le tocó «La brujita encantadora y su secreto admirador, Gregorio» (BV-2218), no «El azúcar» (BV-0115). BV-0115 sale de 2.° A (también si ya aparecía prestado) y regresa a A1·E2 N.º 46."
   },
   {
-   "clave": "prestamos-2A-2026-12-03",
+   "clave": "prestamos-2A-2026-12-03-b",
    "tipo": "prestamo",
    "grupo": "2.° A",
    "prestamos": [
     {
      "alumno": "Mora Gutiérrez Shirley",
-     "id": "BV-0115",
-     "fp": "3/12/26, 15:50",
+     "id": "BV-2218",
+     "fp": "3/12/26, 16:00",
      "porque": "El motivo está en el Registro del acervo"
     }
    ],
-   "nota": "03/12/2026 (15:50) · El Prof. Eduardo Kantún Martínez indicó que «El azúcar» (BV-0115, A1·E2 N.º 46) le tocó a la alumna de 2.° A Mora Gutiérrez Shirley: entra al lote de 2.° A, hoja 2, y queda prestado."
+   "nota": "03/12/2026 (16:00) · Corrección del Prof. Eduardo Kantún Martínez: a la alumna de 2.° A Mora Gutiérrez Shirley le tocó «La brujita encantadora y su secreto admirador, Gregorio» (BV-2218), no «El azúcar» (BV-0115). BV-0115 sale de 2.° A (también si ya aparecía prestado) y regresa a A1·E2 N.º 46."
+  },
+  {
+   "clave": "1581-5A-h1-2026-12-03",
+   "grupo": "5.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-1581"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
+  },
+  {
+   "clave": "1581-3A-h2-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-1581"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
+  },
+  {
+   "clave": "prestamos-3A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "3.° A",
+   "prestamos": [
+    {
+     "alumno": "Velázquez González Camila",
+     "id": "BV-1581",
+     "fp": "3/12/26, 16:00",
+     "porque": ""
+    }
+   ],
+   "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
   }
  ]
 }
