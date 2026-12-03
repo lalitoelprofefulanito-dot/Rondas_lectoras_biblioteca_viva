@@ -148,6 +148,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
+const VERSION_APP = '03/12/2026 · cambios BV-0088 y BV-0066';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -160,10 +161,12 @@ function aplicarAjustes() {
   let cambio = false; const regresar = [];
   // Se aplica a la ronda del plan y a otra «Ronda 3» abierta (p. ej. «Ronda 3 · copia»), nunca a «Ronda 30» (regla R3).
   for (const [nombre, r] of Object.entries(E.rondas)) {
-    if (r.plan !== P.plan && (r.cerrada || !(nombre === P.nombre || nombre.startsWith(P.nombre + ' ')))) continue;
+    // «Ronda 3», «Ronda 3 · …», «Ronda 3 (…)», «Ronda 3-…»; nunca «Ronda 30» (regla R3).
+    if (r.plan !== P.plan && (r.cerrada || !new RegExp('^' + P.nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![0-9])').test(nombre.trim()))) continue;
     r.ajustes = r.ajustes || [];
     for (const a of P.ajustes) {
-      if (r.ajustes.includes(a.clave)) continue;
+      // Un ajuste «siempre» se vuelve a revisar cada vez que abre la app (p. ej. si un respaldo regresó el libro).
+      if (r.ajustes.includes(a.clave) && !a.siempre) continue;
       if (a.tipo === 'copias') {   // el libro tiene menos ejemplares: se respeta lo ya recogido o prestado
         const its = Object.entries(r.items).filter(([, x]) => x.id === a.id);
         let libres = a.copias - its.filter(([, x]) => x.st !== 'anaquel').length;
@@ -176,12 +179,14 @@ function aplicarAjustes() {
         }
         r.ajustes.push(a.clave); cambio = true; continue;
       }
+      const antes = JSON.stringify(r.items);
       for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
         if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (a.solo || ['anaquel', 'caja']).includes(x.st)) { if (x.st === 'caja') regresar.push(`${id} · ${tit(id)} (caja de ${x.g})`); delete r.items[k]; }
-      if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { r.ajustes.push(a.clave); cambio = true; continue; }
+      if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { if (!r.ajustes.includes(a.clave)) { r.ajustes.push(a.clave); cambio = true; } continue; }
       for (const id of a.entra) if (!Object.values(r.items).some(x => x.g === a.grupo && x.id === id))
         r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: a.hoja, st: 'anaquel'};
-      r.ajustes.push(a.clave); cambio = true;
+      if (!r.ajustes.includes(a.clave)) { r.ajustes.push(a.clave); cambio = true; }
+      if (JSON.stringify(r.items) !== antes) cambio = true;
     }
   }
   if (cambio) guardar();
@@ -615,7 +620,7 @@ V.respaldo = () => {
   <div class="tarjeta"><p>Todo se guarda en este aparato. Descargue un respaldo al terminar cada día y mándemelo para pasar los préstamos al Registro del Acervo.</p>
   <p class="fila"><button class="btn" id="bJson">Descargar respaldo (.json)</button><button class="btn sec" id="bCsv">Descargar préstamos para Excel (.csv)</button></p>
   <p><label>Cargar un respaldo: <input type="file" id="bFile" accept=".json"></label></p></div>
-  <div class="tarjeta"><p>Datos del Registro: <b>${esc(D.fuente)}</b> (${esc(D.fecha)}) · ${Object.keys(L).length} libros.</p>
+  <div class="tarjeta"><p>Versión de la app: <b>${esc(VERSION_APP)}</b></p><p>Datos del Registro: <b>${esc(D.fuente)}</b> (${esc(D.fecha)}) · ${Object.keys(L).length} libros.</p>
   <p class="fila"><button class="btn rojo" id="bBorrar">Borrar la ronda «${esc(E.activa || '')}»</button></p></div>
   <div class="tarjeta nip-form"><h3>🔒 Cambiar el NIP de ingreso</h3>
   <p>El NIP es de 4 números y se guarda solo en este aparato. Si lo olvida, en la pantalla de entrada toque «¿Olvidó su NIP?» para volver a 0000.</p>
@@ -643,7 +648,7 @@ V.respaldo = () => {
     for (const [n, r] of Object.entries(E.rondas)) for (const x of Object.values(r.items)) filas.push([n, x.g, x.hoja, x.id, tit(x.id), ESTADOS[x.st], x.alumno || '', x.porque || '', x.fp || '', x.fd || '']);
     bajar(`Rondas_Lectoras_prestamos_${f}.csv`, '﻿' + filas.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv');
   };
-  $('#bFile').onchange = e => { const r = new FileReader(); r.onload = () => { try { const n = JSON.parse(r.result); if (!n.rondas) throw 0; if (confirm('¿Sustituir los datos de este aparato por los del respaldo?')) { E = n; guardar(); pintarRondas(); ir('inicio'); } } catch (x) { alert('Ese archivo no es un respaldo de Rondas Lectoras.'); } }; r.readAsText(e.target.files[0]); };
+  $('#bFile').onchange = e => { const r = new FileReader(); r.onload = () => { try { const n = JSON.parse(r.result); if (!n.rondas) throw 0; if (confirm('¿Sustituir los datos de este aparato por los del respaldo?')) { E = n; aplicarAjustes(); guardar(); pintarRondas(); ir('inicio'); } } catch (x) { alert('Ese archivo no es un respaldo de Rondas Lectoras.'); } }; r.readAsText(e.target.files[0]); };
   $('#bBorrar').onclick = () => { if (!E.activa) return; const c = prompt('Para borrar escriba su NIP de 4 dígitos:'); if (c === nip()) { delete E.rondas[E.activa]; E.activa = Object.keys(E.rondas)[0] || null; guardar(); pintarRondas(); ir('inicio'); } };
 };
 

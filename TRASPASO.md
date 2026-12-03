@@ -10,6 +10,7 @@
   - datos.js: solo se reemplazó rondaInicial por lotes_iniciales.json (lo mismo que hace generar_datos.py). Los libros no cambiaron.
   - aplicarAjustes(): ya no alcanza a «Ronda 30» (antes bastaba con que el nombre empezara con «Ronda 3»; caso 5 de tests/casos.md). Si un libro que sale ya estaba en una caja, la app avisa para regresarlo a su anaquel.
 - Lotes vigentes de la Ronda 3: 251 libros (lotes + 17 ajustes). Antes y después, solo cambian esos 2 libros.
+- 2.º paso (03/12): Eduardo seguía viendo los libros. Los ajustes «rincon-…» llevan «siempre»: se revisan en cada apertura y al cargar un respaldo (no solo una vez). Se reconocen también nombres como «Ronda 3 (…)» o «Ronda 3-…», nunca «Ronda 30». Respaldo muestra «Versión de la app» (VERSION_APP).
 - Pendiente: decidir la regla R2; anotar este cambio en la pestaña «Actualizaciones» del Registro vigente (se le pidió el Excel a Eduardo).
 - Qué NO tocar: datos.js a mano.
 - Pruebas: ESLint 0 errores; aparato con la ronda guardada recibe el cambio (BV-0088 en caja → aviso para regresarlo; BV-0066 prestado → se conserva); «Ronda 30» intacta.
