@@ -140,6 +140,10 @@ const COLG = g => 'g' + (GR.indexOf(g) + 1);
 const CLAVE_ESTADO = 'rondasBV.v1';
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Hoja 3 = «Libros comodín»: cuarta mesa con libros a la medida del nivel de lectura del grupo, por si ningún libro va con su gusto.
+const HOJA_COMODIN = 3;
+const h1Txt = h => h === HOJA_COMODIN ? 'libros comodín' : 'hoja ' + h;
+const nomHoja = h => h === HOJA_COMODIN ? 'Libros comodín' : 'Hoja ' + h;
 const sinAc = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const hoy = () => new Date().toLocaleString('es-MX', {dateStyle:'short', timeStyle:'short'});
 const tit = id => L[id] ? L[id][0] : '(folio no está en el Registro)';
@@ -151,7 +155,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 12:40 · Lote de 1.° A igual a la lista del profesor';
+const VERSION_APP = '03/12/2026 · 12:50 · Libros comodín (cuarta mesa) de 1.° A';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -170,6 +174,17 @@ function aplicarAjustes() {
     for (const a of P.ajustes) {
       // Un ajuste «siempre» se vuelve a revisar cada vez que abre la app (p. ej. si un respaldo regresó el libro).
       if (r.ajustes.includes(a.clave) && !a.siempre) continue;
+      if (a.tipo === 'comodin') {   // pasa a «Libros comodín» sin perder su estado (si ya estaba en la caja o prestado, se respeta)
+        const antes = JSON.stringify(r.items);
+        for (const id of a.ids) {
+          const its = Object.values(r.items).filter(x => x.g === a.grupo && x.id === id && x.st !== 'reacomodado');
+          if (its.length) its.forEach(x => { x.hoja = HOJA_COMODIN; });
+          else r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: HOJA_COMODIN, st: 'anaquel'};
+        }
+        if (!r.ajustes.includes(a.clave)) r.ajustes.push(a.clave);
+        if (JSON.stringify(r.items) !== antes) cambio = true;
+        continue;
+      }
       if (a.tipo === 'copias') {   // el libro tiene menos ejemplares: se respeta lo ya recogido o prestado
         const its = Object.entries(r.items).filter(([, x]) => x.id === a.id);
         let libres = a.copias - its.filter(([, x]) => x.st !== 'anaquel').length;
@@ -204,7 +219,7 @@ function asegurarPlan() {
   // Si ya estaba la Ronda 3 creada con estos lotes, solo se le marca su plan (se conserva lo avanzado).
   if (previa && /tendedero preparados/.test(previa.nota || '')) { previa.plan = P.plan; guardar(); return; }
   const activa = E.activa, nombre = previa ? P.nombre + ' · plan del tendedero' : P.nombre;
-  crearRonda(nombre, Object.fromEntries(Object.entries(P.lotes).map(([g, h]) => [g, [h.h1, h.h2]])), 'Lotes del tendedero preparados el 30/11/2026', P.plan);
+  crearRonda(nombre, Object.fromEntries(Object.entries(P.lotes).map(([g, h]) => [g, [h.h1, h.h2, h.comodin || []]])), 'Lotes del tendedero preparados el 30/11/2026', P.plan);
   if (activa && E.rondas[activa]) { E.activa = activa; guardar(); }
 }
 function guardar() { try { localStorage.setItem(CLAVE_ESTADO, JSON.stringify(E)) } catch (e) { alert('No se pudo guardar en este aparato: ' + e.message) } }
@@ -335,12 +350,12 @@ V.inicio = () => {
 let pg = GR[0];
 V.plan = () => {
   const P = planDe(); if (!P) return ir('inicio');
-  const tot = g => (P.lotes[g] ? P.lotes[g].h1.length + P.lotes[g].h2.length : 0);
+  const tot = g => (P.lotes[g] ? P.lotes[g].h1.length + P.lotes[g].h2.length + (P.lotes[g].comodin || []).length : 0);
   let filas = '';
   for (const g of GR) {
     const al = D.grupos[g].alumnos.filter(a => a[1]).length, sin = D.grupos[g].alumnos.length - al;
     const pr = items(x => x.g === g && x.st === 'prestado').length;
-    filas += `<tr><td>${tagG(g)}</td><td>${esc(D.grupos[g].docente)}</td><td class="c">${al}${sin ? ` <small>(+${sin} sin préstamo)</small>` : ''}</td><td class="c">${P.lotes[g]?.h1.length || 0}</td><td class="c">${P.lotes[g]?.h2.length || 0}</td><td class="c"><b>${tot(g)}</b></td><td class="c">${pr}</td></tr>`;
+    filas += `<tr><td>${tagG(g)}</td><td>${esc(D.grupos[g].docente)}</td><td class="c">${al}${sin ? ` <small>(+${sin} sin préstamo)</small>` : ''}</td><td class="c">${P.lotes[g]?.h1.length || 0}</td><td class="c">${P.lotes[g]?.h2.length || 0}</td><td class="c">${(P.lotes[g]?.comodin || []).length}</td><td class="c"><b>${tot(g)}</b></td><td class="c">${pr}</td></tr>`;
   }
   const lote = P.lotes[pg] || {h1: [], h2: [], gusto: {}};
   const estadoDe = (id, h) => { const e = items(x => x.g === pg && x.id === id && x.hoja === h)[0]; return e ? e[1] : null; };
@@ -355,8 +370,8 @@ V.plan = () => {
    <h3>Qué se cuelga</h3>${P.notas.map(t => `<p>${esc(t)}</p>`).join('')}
    <p class="fila noimp"><button class="btn" onclick="ir('recoger')">2 · Qué sacar de cada anaquel</button><button class="btn" onclick="ir('tendedero')">3 · Ir al tendedero</button></p></div>
   <h3>Resumen por grupo</h3>
-  <table><tr><th>Grupo</th><th>Docente</th><th class="c">Alumnos con préstamo</th><th class="c">Hoja 1</th><th class="c">Hoja 2</th><th class="c">Se cuelgan</th><th class="c">Ya eligieron</th></tr>${filas}
-  <tr><td colspan="5"><b>Total</b></td><td class="c"><b>${GR.reduce((a, g) => a + tot(g), 0)}</b></td><td class="c">${items(x => x.st === 'prestado').length}</td></tr></table>
+  <table><tr><th>Grupo</th><th>Docente</th><th class="c">Alumnos con préstamo</th><th class="c">Hoja 1</th><th class="c">Hoja 2</th><th class="c">Comodín</th><th class="c">Se cuelgan</th><th class="c">Ya eligieron</th></tr>${filas}
+  <tr><td colspan="6"><b>Total</b></td><td class="c"><b>${GR.reduce((a, g) => a + tot(g), 0)}</b></td><td class="c">${items(x => x.st === 'prestado').length}</td></tr></table>
   <div class="tarjeta noimp" style="margin-top:14px"><div class="fila">${GR.map(x => `<button class="btn ${x === pg ? '' : 'sec'}" data-pg="${x}">${esc(x)}</button>`).join('')}</div></div>
   <h3>${tagG(pg)} Lote de ${esc(pg)} · ${esc(d.docente)}</h3>
   <div class="hoja-t">Hoja 1 de 2 · ${lote.h1.length} libros (ruta de la Ronda 3 y extras)</div>
@@ -364,6 +379,9 @@ V.plan = () => {
   <div class="hoja-t">Hoja 2 de 2 · ${lote.h2.length} opciones más, acordes a su edad y a sus gustos</div>
   <p>Debajo de cada portada, en negritas, el gusto del Semáforo Lector del grupo por el que se eligió.</p>
   <div class="rej">${lote.h2.map(id => tarjeta(id, 2)).join('')}</div>
+  ${(lote.comodin || []).length ? `<div class="hoja-t">Libros comodín · ${lote.comodin.length} libros en la cuarta mesa</div>
+  <p>Libros a la medida del nivel de comprensión lectora y de acercamiento a los libros del grupo. Se ofrecen si ningún libro de las hojas 1 y 2 va con el gusto del alumno.</p>
+  <div class="rej">${lote.comodin.map(id => tarjeta(id, HOJA_COMODIN)).join('')}</div>` : ''}
   <div class="hoja-t">Registro de préstamo · ${esc(pg)}</div>
   <p>Se llena solo al registrar en «3 · Tendedero». El turno aparece después de usar «🎲 Sortear turnos».</p>
   <div class="scroll"><table class="reg" style="min-width:600px"><tr><th class="c">N.º</th><th>Alumno</th><th class="c">Turno</th><th>Código de registro</th><th>¿Por qué lo elegiste?</th><th>Firma</th></tr>
@@ -584,7 +602,7 @@ function marcarRecogido(id, g) {
   const [k, x] = e[0]; x.st = 'caja'; guardar();
   const quedan = items(y => y.id === id && y.st === 'anaquel').length;
   ir('recoger');
-  $('#rMsg').innerHTML = `<div class="exito">${id} · ${esc(tit(id))}<br>➜ Va a la caja de ${tagG(x.g)} (hoja ${x.hoja})${quedan ? `<br>Saque otro ejemplar: también va a ${items(y => y.id === id && y.st === 'anaquel').map(([, y]) => tagG(y.g)).join(' ')}` : ''}</div>`;
+  $('#rMsg').innerHTML = `<div class="exito">${id} · ${esc(tit(id))}<br>➜ Va a la caja de ${tagG(x.g)} (${h1Txt(x.hoja)})${quedan ? `<br>Saque otro ejemplar: también va a ${items(y => y.id === id && y.st === 'anaquel').map(([, y]) => tagG(y.g)).join(' ')}` : ''}</div>`;
 }
 
 let tg = {grupo: GR[0], alumno: null, orden: null};
@@ -605,7 +623,7 @@ V.tendedero = () => {
    ${d.alumnos.filter(a => !a[1]).length ? `<p><small>Sin préstamo (acuerdo con la familia): ${d.alumnos.filter(a => !a[1]).map(a => esc(a[0])).join(', ')}</small></p>` : ''}
   </div>
   <div class="tarjeta"><h3>${tg.alumno ? 'Elige: <u>' + esc(tg.alumno) + '</u>' : 'Primero toque el nombre de un alumno'}</h3>
-  ${[...new Set(lote.map(e => e[1].hoja))].map(h => `${lote.some(e => e[1].hoja !== h) ? `<div class="hoja-t">Hoja ${h}</div>` : ''}<div class="rej">${lote.filter(e => e[1].hoja === h).map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div>`).join('')}</div>
+  ${[...new Set(lote.map(e => e[1].hoja))].map(h => `${lote.some(e => e[1].hoja !== h) ? `<div class="hoja-t">${nomHoja(h)}${h === HOJA_COMODIN ? ' · cuarta mesa (si ningún libro va con su gusto)' : ''}</div>` : ''}<div class="rej">${lote.filter(e => e[1].hoja === h).map(([k, x]) => `<div class="libro ${x.st === 'prestado' ? 'tomado' : ''}" data-k="${k}"><img src="${portada(x.id)}" onerror="this.style.visibility='hidden'"><b>${x.id}</b><span>${esc(tit(x.id))}</span></div>`).join('')}</div>`).join('')}</div>
   <h3>Ya eligieron</h3><table><tr><th>Alumno</th><th>Folio</th><th>Título</th><th>¿Por qué lo eligió?</th><th class="noimp"></th></tr>
   ${prestados.map(x => `<tr><td>${esc(x.alumno)}</td><td><b>${x.id}</b></td><td>${esc(tit(x.id))}</td><td>${esc(x.porque || '')}</td><td class="noimp"><button class="btn sec" data-des="${x.id}|${esc(x.alumno)}">Deshacer</button></td></tr>`).join('')}</table>
   <p class="fila noimp"><button class="btn sec" id="tPdf">🖨 Imprimir o guardar PDF de ${esc(g)}</button></p>`;

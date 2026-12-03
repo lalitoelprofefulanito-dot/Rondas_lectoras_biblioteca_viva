@@ -22,7 +22,8 @@
   "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620).",
   "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro.",
   "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar y se queda solo en 5.° A.",
-  "Ajuste del 03/12/2026 (12:40): el lote de 1.° A quedó igual a la lista que dictó el Prof. Eduardo (26 libros). «Sr. Minino» y «Cuentos de engaños» tienen un solo ejemplar: salieron de 6.° A y 5.° A. Lotes vigentes: 256 libros."
+  "Ajuste del 03/12/2026 (12:40): el lote de 1.° A quedó igual a la lista que dictó el Prof. Eduardo (26 libros). «Sr. Minino» y «Cuentos de engaños» tienen un solo ejemplar: salieron de 6.° A y 5.° A. Lotes vigentes: 256 libros.",
+  "Libros comodín (03/12/2026, 12:50): cuarta mesa por grupo con libros a la medida del nivel de comprensión lectora y de acercamiento a los libros (1.° y 2.°: Al sol solito y Pasos de luna). 1.° A: 8 libros; faltan por identificar «La rotación» y «Sentidos»."
  ],
  "lotes": {
   "1.° A": {
@@ -46,13 +47,11 @@
     "BV-0783",
     "BV-0270",
     "BV-1643",
-    "BV-0773",
     "BV-0146",
     "BV-1641",
     "BV-0273",
     "BV-0664",
     "BV-0776",
-    "BV-1563",
     "BV-2160",
     "BV-0805"
    ],
@@ -66,7 +65,17 @@
     "BV-2160": "Familia y amistad",
     "BV-0805": "Aventuras",
     "BV-0146": "Ciencia"
-   }
+   },
+   "comodin": [
+    "BV-0730",
+    "BV-0067",
+    "BV-0773",
+    "BV-0587",
+    "BV-0066",
+    "BV-0732",
+    "BV-1416",
+    "BV-1563"
+   ]
   },
   "2.° A": {
    "h1": [
@@ -918,6 +927,23 @@
    "entra": [],
    "siempre": true,
    "nota": "03/12/2026 (12:40) · Lista que el Prof. Eduardo Kantún Martínez dispuso para el tendedero de 1.° A (26 libros). «Sr. Minino» (1 ejemplar) pasa a 1.° A; sale del lote de 6.° A."
+  },
+  {
+   "clave": "comodin-1A-2026-12-03",
+   "tipo": "comodin",
+   "grupo": "1.° A",
+   "ids": [
+    "BV-0730",
+    "BV-0067",
+    "BV-0773",
+    "BV-0587",
+    "BV-0066",
+    "BV-0732",
+    "BV-1416",
+    "BV-1563"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (12:50) · Libros comodín de 1.° A que el Prof. Eduardo Kantún Martínez dejó en la cuarta mesa: a la medida del nivel de comprensión lectora y de acercamiento a los libros del grupo, para elegir si ningún libro va con su gusto. «No sólo las alas sirven para volar» y «Adivinanzas en mixteco» pasan de la hoja 2 a comodín."
   }
  ]
 }
