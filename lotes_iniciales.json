@@ -114,7 +114,7 @@
     "BV-1348",
     "BV-2220",
     "BV-1324",
-    "BV-0069"
+    "BV-1567"
    ],
    "gusto": {
     "BV-0001": "Adivinanzas",
@@ -130,9 +130,9 @@
     "BV-1228": "Aventuras",
     "BV-2227": "Música y arte",
     "BV-1324": "Humor",
-    "BV-0069": "Ciencia",
     "BV-1313": "Animales",
-    "BV-1447": "Humor"
+    "BV-1447": "Humor",
+    "BV-1567": "Juegos"
    }
   },
   "3.° A": {
@@ -739,6 +739,19 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: en 1.° A (hoja 2) salen «Adivinanzas en mixteco» (BV-1563) y «La Tierra» (BV-0271); entran «Las señales del cuerpo» (BV-0146; hay un segundo ejemplar fuera de la Biblioteca de Aula) y «No sólo las alas sirven para volar» (BV-0773; ya devuelto de la ronda 1)."
+  },
+  {
+   "clave": "2A-h2-metal-2026-12-03",
+   "grupo": "2.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0069"
+   ],
+   "entra": [
+    "BV-1567"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: sale «El metal» (BV-0069) de la Ronda 3 de 2.° A. Entra «¡A jugar! Lírica popular» (BV-1567, Pasos de luna, Anaquel 7 / Entrepaño 1): subserie del grado, gusto del grupo (juegos), el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en las rutas. Si «El metal» ya estaba en la caja, la app avisa para regresarlo a su anaquel."
   }
  ]
 }
