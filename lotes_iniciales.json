@@ -334,7 +334,6 @@
     "BV-1133",
     "BV-0632",
     "BV-1080",
-    "BV-1614",
     "BV-1285",
     "BV-0621",
     "BV-0994",
@@ -360,7 +359,6 @@
     "BV-1133": "Misterio",
     "BV-0632": "Emociones",
     "BV-1080": "Misterio",
-    "BV-1614": "Historia",
     "BV-0621": "Historia",
     "BV-1092": "Historia",
     "BV-1657": "Historia",
@@ -427,7 +425,8 @@
     "BV-1622",
     "BV-0155",
     "BV-0897",
-    "BV-0592"
+    "BV-0592",
+    "BV-1614"
    ],
    "gusto": {
     "BV-0841": "Ciencia",
@@ -1179,6 +1178,28 @@
     "BV-0247"
    ],
    "nota": "03/12/2026 (16:30) · El Prof. Eduardo Kantún Martínez ya sacó estos 11 libros del anaquel: quedan en la caja de 3.° A, listos para elegirse."
+  },
+  {
+   "clave": "1614-5A-h2-2026-12-03",
+   "grupo": "5.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1614"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (16:40) · Indicación del Prof. Eduardo Kantún Martínez: «Las palabras que se lleva el viento» (BV-1614, 1 ejemplar, A7·E2 N.º 17) se ofrece a 6.° A y no a 5.° A. Sin reemplazo en 5.° A por ahora."
+  },
+  {
+   "clave": "1614-6A-h2-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-1614"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (16:40) · Indicación del Prof. Eduardo Kantún Martínez: «Las palabras que se lleva el viento» (BV-1614, 1 ejemplar, A7·E2 N.º 17) se ofrece a 6.° A y no a 5.° A. Sin reemplazo en 5.° A por ahora."
   }
  ]
 }
