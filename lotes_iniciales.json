@@ -155,7 +155,6 @@
     "BV-0850",
     "BV-1577",
     "BV-1579",
-    "BV-0089",
     "BV-0172",
     "BV-0190",
     "BV-0295",
@@ -419,7 +418,8 @@
     "BV-0592",
     "BV-1614",
     "BV-1408",
-    "BV-0365"
+    "BV-0365",
+    "BV-0089"
    ],
    "gusto": {
     "BV-0914": "Misterio",
@@ -1235,6 +1235,28 @@
    "entra": [],
    "siempre": true,
    "nota": "03/12/2026 (17:05) · Indicación del Prof. Eduardo Kantún Martínez (captura con libros tachados de 6.° A): BV-0365 no fue elegido en 4.° A: sale de su lote y queda disponible para 6.° A."
+  },
+  {
+   "clave": "0089-3A-h1-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0089"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (17:15) · Indicación del Prof. Eduardo Kantún Martínez: «Dentro del cubo» (BV-0089, 1 ejemplar, Astrolabio, A1·E2 N.º 19) queda disponible para 6.° A; sale del lote de 3.° A (hoja 1)."
+  },
+  {
+   "clave": "0089-6A-h2-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-0089"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (17:15) · Indicación del Prof. Eduardo Kantún Martínez: «Dentro del cubo» (BV-0089, 1 ejemplar, Astrolabio, A1·E2 N.º 19) queda disponible para 6.° A; sale del lote de 3.° A (hoja 1)."
   }
  ]
 }
