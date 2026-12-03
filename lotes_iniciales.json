@@ -966,6 +966,50 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 (13:00) · «El ladrón de gallinas» (BV-0782, 1 ejemplar) estaba en la mesa de 1.° A y lo eligió un alumno de 1.° A: pasa del lote de 3.° A al de 1.° A, hoja 2. Sin reemplazo en 3.° A por ahora."
+  },
+  {
+   "clave": "prestamos-1A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "1.° A",
+   "prestamos": [
+    {
+     "alumno": "Pineda Esteban Iker Kalet",
+     "id": "BV-1349",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 1 de 7 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Velázquez González Ximena",
+     "id": "BV-1466",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 2 de 7 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Hernández Sánchez Carlos Mateo",
+     "id": "BV-0761",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 3 de 7 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Bravo Lujano Liam Gael",
+     "id": "BV-0008",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 4 de 7 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Hernández Jiménez Emilio Alejandro",
+     "id": "BV-0782",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 5 de 7 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Sánchez Romero Enid",
+     "id": "BV-0066",
+     "fp": "3/12/26, 12:55",
+     "porque": "Turno 6 de 7 (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "03/12/2026 · Préstamos del tendedero de 1.° A que dictó el Prof. Eduardo Kantún Martínez. Se registran una sola vez; si el alumno ya tenía préstamo en el aparato, se respeta. Falta Helena (turno 7): «La rotación» aún no tiene folio."
   }
  ]
 }
