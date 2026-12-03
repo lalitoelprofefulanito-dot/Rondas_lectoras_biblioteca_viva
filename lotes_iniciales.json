@@ -20,7 +20,8 @@
   "Ajuste del 01/12/2026: se quitó «Agua» (BV-0253) del lote de 6.° A, hoja 2, por indicación del Prof. Eduardo.",
   "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia).",
   "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620).",
-  "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro."
+  "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro.",
+  "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) se queda solo en 5.° A: según el profesor, uno de sus 2 ejemplares está en una Biblioteca de Aula."
  ],
  "lotes": {
   "1.° A": {
@@ -105,10 +106,10 @@
     "BV-0771",
     "BV-1560",
     "BV-1562",
-    "BV-1139",
-    "BV-1395",
+    "BV-0557",
+    "BV-0028",
     "BV-1143",
-    "BV-1228",
+    "BV-2315",
     "BV-2227",
     "BV-1313",
     "BV-1348",
@@ -125,14 +126,14 @@
     "BV-0777": "Humor",
     "BV-0784": "Humor",
     "BV-1561": "Adivinanzas",
-    "BV-1395": "Animales",
     "BV-1143": "Familia y amistad",
-    "BV-1228": "Aventuras",
     "BV-2227": "Música y arte",
     "BV-1324": "Humor",
     "BV-1313": "Animales",
     "BV-1447": "Humor",
-    "BV-0794": "Emociones"
+    "BV-0794": "Emociones",
+    "BV-2315": "Animales",
+    "BV-0028": "Animales"
    }
   },
   "3.° A": {
@@ -184,7 +185,7 @@
     "BV-1642",
     "BV-0882",
     "BV-0090",
-    "BV-2285"
+    "BV-0887"
    ],
    "gusto": {
     "BV-1278": "Humor",
@@ -207,8 +208,8 @@
     "BV-0208": "Aventuras",
     "BV-1003": "Humor",
     "BV-2185": "Humor",
-    "BV-2285": "Misterio",
-    "BV-1638": "Juegos"
+    "BV-1638": "Juegos",
+    "BV-0887": "Humor"
    }
   },
   "4.° A": {
@@ -229,7 +230,7 @@
     "BV-0364",
     "BV-0379",
     "BV-0825",
-    "BV-1330",
+    "BV-0846",
     "BV-0872",
     "BV-0297",
     "BV-0357"
@@ -280,8 +281,7 @@
     "BV-1625": "Juegos",
     "BV-1219": "Humor",
     "BV-1601": "Humor",
-    "BV-1375": "Misterio",
-    "BV-1330": "Humor"
+    "BV-1375": "Misterio"
    }
   },
   "5.° A": {
@@ -289,7 +289,7 @@
     "BV-0894",
     "BV-0926",
     "BV-0929",
-    "BV-0953",
+    "BV-0868",
     "BV-1416",
     "BV-1572",
     "BV-1581",
@@ -339,7 +339,7 @@
     "BV-1662",
     "BV-1177",
     "BV-1438",
-    "BV-1399"
+    "BV-0896"
    ],
    "gusto": {
     "BV-0914": "Aventuras",
@@ -367,7 +367,7 @@
     "BV-0994": "Misterio",
     "BV-1303": "Misterio",
     "BV-1438": "Misterio",
-    "BV-1399": "Misterio"
+    "BV-0896": "Misterio"
    }
   },
   "6.° A": {
@@ -401,19 +401,19 @@
     "BV-0806",
     "BV-0904",
     "BV-0889",
-    "BV-1450",
+    "BV-0860",
     "BV-0901",
-    "BV-1575",
+    "BV-1580",
     "BV-1617",
     "BV-1623",
-    "BV-1428",
+    "BV-0610",
     "BV-0200",
     "BV-1637",
     "BV-1221",
     "BV-1620",
-    "BV-1435",
+    "BV-0375",
     "BV-1459",
-    "BV-1602",
+    "BV-0943",
     "BV-1658",
     "BV-2155",
     "BV-2230",
@@ -433,15 +433,17 @@
     "BV-1658": "Animales",
     "BV-2155": "Animales",
     "BV-2230": "Animales",
-    "BV-1435": "Ciencia",
     "BV-1459": "Juegos",
-    "BV-1450": "Aventuras",
     "BV-1413": "Aventuras",
     "BV-2283": "Aventuras",
     "BV-1622": "Ciencia",
     "BV-1620": "Música y arte",
-    "BV-1428": "Ciencia",
-    "BV-1637": "Juegos"
+    "BV-1637": "Juegos",
+    "BV-0610": "Aventuras",
+    "BV-0375": "Ciencia",
+    "BV-0860": "Aventuras",
+    "BV-1580": "Música y arte",
+    "BV-0943": "Animales"
    }
   }
  },
@@ -753,6 +755,96 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: sale «El metal» (BV-0069) de la Ronda 3 de 2.° A. A las 09:30 el profesor eligió «Mi papá es un héroe» (BV-0794, Pasos de luna, Anaquel 4 / Entrepaño 1) en lugar de «¡A jugar! Lírica popular» (BV-1567), que se había puesto a las 09:25 y también sale. Subserie del grado; el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en las rutas. Si alguno de los libros que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-2A-h2-2026-12-03",
+   "grupo": "2.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1139",
+    "BV-1228",
+    "BV-1395"
+   ],
+   "entra": [
+    "BV-0557",
+    "BV-2315",
+    "BV-0028"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1139, entra BV-0557; sale BV-1228, entra BV-2315; sale BV-1395, entra BV-0028. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-3A-h2-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-2285"
+   ],
+   "entra": [
+    "BV-0887"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-2285, entra BV-0887. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-4A-h1-2026-12-03",
+   "grupo": "4.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-1330"
+   ],
+   "entra": [
+    "BV-0846"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1330, entra BV-0846. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-5A-h1-2026-12-03",
+   "grupo": "5.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0953"
+   ],
+   "entra": [
+    "BV-0868"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-0953, entra BV-0868. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-5A-h2-2026-12-03",
+   "grupo": "5.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1399"
+   ],
+   "entra": [
+    "BV-0896"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1399, entra BV-0896. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+  },
+  {
+   "clave": "tachados-6A-h2-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-1428",
+    "BV-1435",
+    "BV-1450",
+    "BV-1575",
+    "BV-1602"
+   ],
+   "entra": [
+    "BV-0610",
+    "BV-0375",
+    "BV-0860",
+    "BV-1580",
+    "BV-0943"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1428, entra BV-0610; sale BV-1435, entra BV-0375; sale BV-1450, entra BV-0860; sale BV-1575, entra BV-1580; sale BV-1602, entra BV-0943. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
   }
  ]
 }
