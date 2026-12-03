@@ -160,7 +160,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 16:10 · BV-0897 a 6.° A (Axel) · BV-0845 a Ian (3.° A)';
+const VERSION_APP = '03/12/2026 · 16:20 · Libros de Shirley, Camila, Axel e Ian disponibles para registrarlos a mano';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -185,6 +185,14 @@ function aplicarAjustes() {
           if (Object.values(r.items).some(x => x.st === 'prestado' && x.alumno === p.alumno)) continue;   // el alumno ya tiene libro
           const x = Object.values(r.items).find(y => y.g === a.grupo && y.id === p.id && ['anaquel', 'caja'].includes(y.st));
           if (x) { x.st = 'prestado'; x.alumno = p.alumno; x.porque = p.porque || ''; x.fp = p.fp; }
+        }
+        r.ajustes.push(a.clave); cambio = true; continue;
+      }
+      if (a.tipo === 'deshacer') {   // quita un préstamo que se registró desde el plan: el libro vuelve a la caja del grupo para elegirse en el aparato
+        if (r.ajustes.includes(a.clave)) continue;
+        for (const p of a.prestamos) {
+          const x = Object.values(r.items).find(y => y.g === a.grupo && y.id === p.id && y.st === 'prestado' && y.alumno === p.alumno && y.fp === p.fp);
+          if (x) { x.st = 'caja'; delete x.alumno; delete x.porque; delete x.fp; }
         }
         r.ajustes.push(a.clave); cambio = true; continue;
       }

@@ -1044,20 +1044,6 @@
    "nota": "03/12/2026 (16:00) · Corrección del Prof. Eduardo Kantún Martínez: a la alumna de 2.° A Mora Gutiérrez Shirley le tocó «La brujita encantadora y su secreto admirador, Gregorio» (BV-2218), no «El azúcar» (BV-0115). BV-0115 sale de 2.° A (también si ya aparecía prestado) y regresa a A1·E2 N.º 46."
   },
   {
-   "clave": "prestamos-2A-2026-12-03-b",
-   "tipo": "prestamo",
-   "grupo": "2.° A",
-   "prestamos": [
-    {
-     "alumno": "Mora Gutiérrez Shirley",
-     "id": "BV-2218",
-     "fp": "3/12/26, 16:00",
-     "porque": "El motivo está en el Registro del acervo"
-    }
-   ],
-   "nota": "03/12/2026 (16:00) · Corrección del Prof. Eduardo Kantún Martínez: a la alumna de 2.° A Mora Gutiérrez Shirley le tocó «La brujita encantadora y su secreto admirador, Gregorio» (BV-2218), no «El azúcar» (BV-0115). BV-0115 sale de 2.° A (también si ya aparecía prestado) y regresa a A1·E2 N.º 46."
-  },
-  {
    "clave": "1581-5A-h1-2026-12-03",
    "grupo": "5.° A",
    "hoja": 1,
@@ -1077,20 +1063,6 @@
     "BV-1581"
    ],
    "siempre": true,
-   "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
-  },
-  {
-   "clave": "prestamos-3A-2026-12-03",
-   "tipo": "prestamo",
-   "grupo": "3.° A",
-   "prestamos": [
-    {
-     "alumno": "Velázquez González Camila",
-     "id": "BV-1581",
-     "fp": "3/12/26, 16:00",
-     "porque": ""
-    }
-   ],
    "nota": "03/12/2026 (16:00) · «El jardín de los pájaros» (BV-1581, 1 ejemplar, A7·E1 N.º 49) lo eligió la alumna de 3.° A Velázquez González Camila: pasa del lote de 5.° A al de 3.° A, hoja 2. Sin reemplazo en 5.° A por ahora."
   },
   {
@@ -1116,32 +1088,56 @@
    "nota": "03/12/2026 (16:10) · «Geronimo Stilton: la carrera más loca del mundo» (BV-0897, 1 ejemplar, A4·E3 N.º 15) lo eligió el alumno de 6.° A González Huerta Axel: pasa del lote de 3.° A (hoja 1) al de 6.° A, hoja 2."
   },
   {
-   "clave": "prestamos-6A-2026-12-03",
-   "tipo": "prestamo",
+   "clave": "deshacer-prestamos-2A-2026-12-03-b",
+   "tipo": "deshacer",
+   "grupo": "2.° A",
+   "prestamos": [
+    {
+     "alumno": "Mora Gutiérrez Shirley",
+     "id": "BV-2218",
+     "fp": "3/12/26, 16:00"
+    }
+   ],
+   "nota": "03/12/2026 (16:20) · El Prof. Eduardo Kantún Martínez registrará este préstamo a mano en el Tendedero (con el motivo del alumno). Si el aparato ya lo tenía registrado desde el plan, se deshace una sola vez y el libro queda en la caja del grupo."
+  },
+  {
+   "clave": "deshacer-prestamos-3A-2026-12-03",
+   "tipo": "deshacer",
+   "grupo": "3.° A",
+   "prestamos": [
+    {
+     "alumno": "Velázquez González Camila",
+     "id": "BV-1581",
+     "fp": "3/12/26, 16:00"
+    }
+   ],
+   "nota": "03/12/2026 (16:20) · El Prof. Eduardo Kantún Martínez registrará este préstamo a mano en el Tendedero (con el motivo del alumno). Si el aparato ya lo tenía registrado desde el plan, se deshace una sola vez y el libro queda en la caja del grupo."
+  },
+  {
+   "clave": "deshacer-prestamos-6A-2026-12-03",
+   "tipo": "deshacer",
    "grupo": "6.° A",
    "prestamos": [
     {
      "alumno": "González Huerta Axel",
      "id": "BV-0897",
-     "fp": "3/12/26, 16:10",
-     "porque": "El motivo está en el Registro del acervo"
+     "fp": "3/12/26, 16:10"
     }
    ],
-   "nota": "03/12/2026 (16:10) · «Geronimo Stilton: la carrera más loca del mundo» (BV-0897, 1 ejemplar, A4·E3 N.º 15) lo eligió el alumno de 6.° A González Huerta Axel: pasa del lote de 3.° A (hoja 1) al de 6.° A, hoja 2."
+   "nota": "03/12/2026 (16:20) · El Prof. Eduardo Kantún Martínez registrará este préstamo a mano en el Tendedero (con el motivo del alumno). Si el aparato ya lo tenía registrado desde el plan, se deshace una sola vez y el libro queda en la caja del grupo."
   },
   {
-   "clave": "prestamos-3A-2026-12-03-b",
-   "tipo": "prestamo",
+   "clave": "deshacer-prestamos-3A-2026-12-03-b",
+   "tipo": "deshacer",
    "grupo": "3.° A",
    "prestamos": [
     {
      "alumno": "Moreno Hidalgo Ian Manuel",
      "id": "BV-0845",
-     "fp": "3/12/26, 16:10",
-     "porque": "El motivo está en el Registro del acervo"
+     "fp": "3/12/26, 16:10"
     }
    ],
-   "nota": "03/12/2026 (16:10) · «Plan para desenmascarar brujas» (BV-0845, A4·E2 N.º 35, ya en el lote de 3.° A, hoja 1) lo eligió el alumno de 3.° A Moreno Hidalgo Ian Manuel."
+   "nota": "03/12/2026 (16:20) · El Prof. Eduardo Kantún Martínez registrará este préstamo a mano en el Tendedero (con el motivo del alumno). Si el aparato ya lo tenía registrado desde el plan, se deshace una sola vez y el libro queda en la caja del grupo."
   }
  ]
 }
