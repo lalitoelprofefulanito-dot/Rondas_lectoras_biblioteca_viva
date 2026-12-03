@@ -127,7 +127,8 @@
     "BV-1348",
     "BV-2220",
     "BV-1324",
-    "BV-0794"
+    "BV-0794",
+    "BV-0115"
    ],
    "gusto": {
     "BV-0001": "Adivinanzas",
@@ -1026,6 +1027,31 @@
     }
    ],
    "nota": "03/12/2026 (14:50) · Préstamo de la alumna del turno 7, con el folio BV-2331 recién dado de alta."
+  },
+  {
+   "clave": "0115-2A-h2-2026-12-03",
+   "grupo": "2.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-0115"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (15:50) · El Prof. Eduardo Kantún Martínez indicó que «El azúcar» (BV-0115, A1·E2 N.º 46) le tocó a la alumna de 2.° A Mora Gutiérrez Shirley: entra al lote de 2.° A, hoja 2, y queda prestado."
+  },
+  {
+   "clave": "prestamos-2A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "2.° A",
+   "prestamos": [
+    {
+     "alumno": "Mora Gutiérrez Shirley",
+     "id": "BV-0115",
+     "fp": "3/12/26, 15:50",
+     "porque": "El motivo está en el Registro del acervo"
+    }
+   ],
+   "nota": "03/12/2026 (15:50) · El Prof. Eduardo Kantún Martínez indicó que «El azúcar» (BV-0115, A1·E2 N.º 46) le tocó a la alumna de 2.° A Mora Gutiérrez Shirley: entra al lote de 2.° A, hoja 2, y queda prestado."
   }
  ]
 }
