@@ -21,7 +21,8 @@
   "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia).",
   "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620).",
   "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro.",
-  "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar y se queda solo en 5.° A."
+  "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar y se queda solo en 5.° A.",
+  "Ajuste del 03/12/2026 (12:40): el lote de 1.° A quedó igual a la lista que dictó el Prof. Eduardo (26 libros). «Sr. Minino» y «Cuentos de engaños» tienen un solo ejemplar: salieron de 6.° A y 5.° A. Lotes vigentes: 256 libros."
  ],
  "lotes": {
   "1.° A": {
@@ -29,7 +30,7 @@
     "BV-0004",
     "BV-0008",
     "BV-0072",
-    "BV-0077",
+    "BV-1466",
     "BV-0152",
     "BV-0761",
     "BV-0788",
@@ -38,7 +39,7 @@
     "BV-1565",
     "BV-1646",
     "BV-0512",
-    "BV-1249"
+    "BV-1349"
    ],
    "h2": [
     "BV-1559",
@@ -51,7 +52,7 @@
     "BV-0273",
     "BV-0664",
     "BV-0776",
-    "BV-0781",
+    "BV-1563",
     "BV-2160",
     "BV-0805"
    ],
@@ -64,7 +65,6 @@
     "BV-0273": "Ciencia",
     "BV-2160": "Familia y amistad",
     "BV-0805": "Aventuras",
-    "BV-0781": "Animales",
     "BV-0146": "Ciencia"
    }
   },
@@ -306,7 +306,6 @@
     "BV-0867",
     "BV-0892",
     "BV-0946",
-    "BV-1349",
     "BV-1573",
     "BV-0807",
     "BV-0823",
@@ -376,7 +375,6 @@
     "BV-0844",
     "BV-0859",
     "BV-1413",
-    "BV-1466",
     "BV-1574",
     "BV-0082",
     "BV-0121",
@@ -734,7 +732,6 @@
    "grupo": "1.° A",
    "hoja": 2,
    "sale": [
-    "BV-1563",
     "BV-0271"
    ],
    "entra": [
@@ -742,7 +739,7 @@
     "BV-0773"
    ],
    "siempre": true,
-   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: en 1.° A (hoja 2) salen «Adivinanzas en mixteco» (BV-1563) y «La Tierra» (BV-0271); entran «Las señales del cuerpo» (BV-0146; hay un segundo ejemplar fuera de la Biblioteca de Aula) y «No sólo las alas sirven para volar» (BV-0773; ya devuelto de la ronda 1)."
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: en 1.° A (hoja 2) salen «Adivinanzas en mixteco» (BV-1563) y «La Tierra» (BV-0271); entran «Las señales del cuerpo» (BV-0146; hay un segundo ejemplar fuera de la Biblioteca de Aula) y «No sólo las alas sirven para volar» (BV-0773; ya devuelto de la ronda 1). (12:40) Ya no saca BV-1563: el Prof. lo dispuso de nuevo para 1.° A."
   },
   {
    "clave": "2A-h2-metal-2026-12-03",
@@ -871,6 +868,56 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 (09:50) · Indicación del Prof. Eduardo Kantún Martínez: los papás de una niña de 2.° A le dijeron que «El lobo mexicano: un amigo en peligro» (BV-0155) fue muy complejo para su edad; no se ofrece a 1.° A y se trabaja con 6.° A. En 6.° A, hoja 2, entra BV-0155 (6.° A no lo leyó en las rondas 1 y 2; tiene un solo ejemplar)."
+  },
+  {
+   "clave": "lista-1A-h1-2026-12-03",
+   "grupo": "1.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0077",
+    "BV-1249"
+   ],
+   "entra": [
+    "BV-1466",
+    "BV-1349"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (12:40) · Lista que el Prof. Eduardo Kantún Martínez dispuso para el tendedero de 1.° A (26 libros). Salen «Matemáticas ocultas en la arquitectura» y «La confesión»; entran «Sr. Minino» y «Cuentos de engaños, para hacer reír y fantásticos»."
+  },
+  {
+   "clave": "lista-1A-h2-2026-12-03",
+   "grupo": "1.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0781"
+   ],
+   "entra": [
+    "BV-1563"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (12:40) · Lista que el Prof. Eduardo Kantún Martínez dispuso para el tendedero de 1.° A (26 libros). Sale «El duende del mar»; entra «Adivinanzas en mixteco» (BV-1563, 2 ejemplares: el otro sigue en 2.° A)."
+  },
+  {
+   "clave": "lista-1A-5A-h1-2026-12-03",
+   "grupo": "5.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-1349"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (12:40) · Lista que el Prof. Eduardo Kantún Martínez dispuso para el tendedero de 1.° A (26 libros). «Cuentos de engaños» (1 ejemplar) pasa a 1.° A; sale del lote de 5.° A."
+  },
+  {
+   "clave": "lista-1A-6A-h1-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-1466"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (12:40) · Lista que el Prof. Eduardo Kantún Martínez dispuso para el tendedero de 1.° A (26 libros). «Sr. Minino» (1 ejemplar) pasa a 1.° A; sale del lote de 6.° A."
   }
  ]
 }
