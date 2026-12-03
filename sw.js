@@ -1,5 +1,5 @@
 // Rondas Lectoras · Biblioteca Viva — funciona sin internet.
-const CACHE = 'rondas-c708fbcb';
+const CACHE = 'rondas-11c66bb8';
 const BASE = ['./', './index.html', './datos.js', './manifest.webmanifest', './icons/192.png', './icons/512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith('rondas-portadas')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

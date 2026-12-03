@@ -23,7 +23,8 @@
   "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro.",
   "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar y se queda solo en 5.° A.",
   "Ajuste del 03/12/2026 (12:40): el lote de 1.° A quedó igual a la lista que dictó el Prof. Eduardo (26 libros). «Sr. Minino» y «Cuentos de engaños» tienen un solo ejemplar: salieron de 6.° A y 5.° A. Lotes vigentes: 256 libros.",
-  "Libros comodín (03/12/2026, 12:50): cuarta mesa por grupo con libros a la medida del nivel de comprensión lectora y de acercamiento a los libros (1.° y 2.°: Al sol solito y Pasos de luna). 1.° A: 8 libros; faltan por identificar «La rotación» y «Sentidos»."
+  "Libros comodín (03/12/2026, 12:50): cuarta mesa por grupo con libros a la medida del nivel de comprensión lectora y de acercamiento a los libros (1.° y 2.°: Al sol solito y Pasos de luna). 1.° A: 8 libros; faltan por identificar «La rotación» y «Sentidos».",
+  "Tendedero de 1.° A (03/12/2026): eligieron 7 de 9 alumnos (préstamos registrados en el Registro del acervo); 2 eligen el 04/12. «El ladrón de gallinas» pasó de 3.° A a 1.° A. «La rotación» (Al sol solito) aún no tiene folio."
  ],
  "lotes": {
   "1.° A": {
@@ -53,7 +54,8 @@
     "BV-0664",
     "BV-0776",
     "BV-2160",
-    "BV-0805"
+    "BV-0805",
+    "BV-0782"
    ],
    "gusto": {
     "BV-1559": "Aventuras",
@@ -186,7 +188,6 @@
     "BV-1400",
     "BV-1638",
     "BV-0208",
-    "BV-0782",
     "BV-0238",
     "BV-1003",
     "BV-0446",
@@ -206,7 +207,6 @@
     "BV-0822": "Historia",
     "BV-1501": "Historia",
     "BV-1400": "Humor",
-    "BV-0782": "Humor",
     "BV-0446": "Historia",
     "BV-1642": "Historia",
     "BV-0882": "Historia",
@@ -944,6 +944,28 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 (12:50) · Libros comodín de 1.° A que el Prof. Eduardo Kantún Martínez dejó en la cuarta mesa: a la medida del nivel de comprensión lectora y de acercamiento a los libros del grupo, para elegir si ningún libro va con su gusto. «No sólo las alas sirven para volar» y «Adivinanzas en mixteco» pasan de la hoja 2 a comodín."
+  },
+  {
+   "clave": "0782-3A-h2-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0782"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "03/12/2026 (13:00) · «El ladrón de gallinas» (BV-0782, 1 ejemplar) estaba en la mesa de 1.° A y lo eligió un alumno de 1.° A: pasa del lote de 3.° A al de 1.° A, hoja 2. Sin reemplazo en 3.° A por ahora."
+  },
+  {
+   "clave": "0782-1A-h2-2026-12-03",
+   "grupo": "1.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-0782"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (13:00) · «El ladrón de gallinas» (BV-0782, 1 ejemplar) estaba en la mesa de 1.° A y lo eligió un alumno de 1.° A: pasa del lote de 3.° A al de 1.° A, hoja 2. Sin reemplazo en 3.° A por ahora."
   }
  ]
 }
