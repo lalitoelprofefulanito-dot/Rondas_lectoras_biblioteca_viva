@@ -21,7 +21,7 @@
   "Ajuste del 01/12/2026 (tarde): se corrigieron los libros con menos ejemplares que grupos y se cambiaron 19 propuestas poco atractivas por libros acordes a los gustos de cada grupo, solo del Anaquel 2 / Entrepaño 3 en adelante (lo ya recogido no cambia).",
   "Ajuste del 01/12/2026: «Yo miro, miro todo el tiempo: Rufino Tamayo» (BV-0621) tiene un solo ejemplar; se queda en 5.° A y a 6.° A le entra «Esto que brilla en el aire» (BV-1620).",
   "Ajuste del 01/12/2026: «Plan para desenmascarar brujas» (BV-0845), «Axólotl» (BV-1133), «Subida al cielo» (BV-1139) y «El increíble viaje del Chapulín» (BV-1202) tienen un solo ejemplar; cada uno queda en un grupo y al otro se le repone un libro.",
-  "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) se queda solo en 5.° A: según el profesor, uno de sus 2 ejemplares está en una Biblioteca de Aula."
+  "Ajuste del 03/12/2026 (09:38): el Prof. Eduardo tachó 12 libros en las capturas de la app (2.° A: 3; 3.° A: 1; 4.° A: 1; 5.° A: 2; 6.° A: 5) y se cambiaron por otros disponibles. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar y se queda solo en 5.° A."
  ],
  "lotes": {
   "1.° A": {
@@ -844,7 +844,7 @@
     "BV-0943"
    ],
    "siempre": true,
-   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1428, entra BV-0610; sale BV-1435, entra BV-0375; sale BV-1450, entra BV-0860; sale BV-1575, entra BV-1580; sale BV-1602, entra BV-0943. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel."
+   "nota": "03/12/2026 (09:38) · Indicación del Prof. Eduardo Kantún Martínez (libros tachados en sus capturas de la app): sale BV-1428, entra BV-0610; sale BV-1435, entra BV-0375; sale BV-1450, entra BV-0860; sale BV-1575, entra BV-1580; sale BV-1602, entra BV-0943. Los que entran son de la subserie del grado o acordes a la edad y a los gustos del grupo, están en anaquel, no están en otro lote ni en Biblioteca de Aula, y el grupo no los leyó en las rondas 1 y 2. Si alguno de los que salen ya estaba en la caja, la app avisa para regresarlo a su anaquel. «La Muerte pies ligeros» (BV-1575) tiene un solo ejemplar (en la biblioteca escolar) y se queda en 5.° A."
   }
  ]
 }
