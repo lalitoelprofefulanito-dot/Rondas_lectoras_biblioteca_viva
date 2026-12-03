@@ -426,7 +426,8 @@
     "BV-0155",
     "BV-0897",
     "BV-0592",
-    "BV-1614"
+    "BV-1614",
+    "BV-1408"
    ],
    "gusto": {
     "BV-0841": "Ciencia",
@@ -1200,6 +1201,17 @@
    ],
    "siempre": true,
    "nota": "03/12/2026 (16:40) · Indicación del Prof. Eduardo Kantún Martínez: «Las palabras que se lleva el viento» (BV-1614, 1 ejemplar, A7·E2 N.º 17) se ofrece a 6.° A y no a 5.° A. Sin reemplazo en 5.° A por ahora."
+  },
+  {
+   "clave": "1408-6A-h2-2026-12-03",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-1408"
+   ],
+   "siempre": true,
+   "nota": "03/12/2026 (16:55) · Indicación del Prof. Eduardo Kantún Martínez: «El extraño caso del Dr. Jekyll y Mr. Hyde» (BV-1408, 2 ejemplares, A6·E3 N.º 3) queda disponible para 6.° A."
   }
  ]
 }
