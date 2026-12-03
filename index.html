@@ -157,10 +157,10 @@ aplicarAjustes();
 // Solo se quitan libros que siguen en el anaquel o en la caja; uno ya prestado se conserva.
 function aplicarAjustes() {
   const P = D.rondaInicial; if (!P || !P.plan || !P.ajustes) return;
-  let cambio = false;
-  // Se aplica a la ronda del plan y a cualquier otra «Ronda 3» que siga abierta en este aparato.
+  let cambio = false; const regresar = [];
+  // Se aplica a la ronda del plan y a otra «Ronda 3» abierta (p. ej. «Ronda 3 · copia»), nunca a «Ronda 30» (regla R3).
   for (const [nombre, r] of Object.entries(E.rondas)) {
-    if (r.plan !== P.plan && (r.cerrada || !nombre.startsWith(P.nombre))) continue;
+    if (r.plan !== P.plan && (r.cerrada || !(nombre === P.nombre || nombre.startsWith(P.nombre + ' ')))) continue;
     r.ajustes = r.ajustes || [];
     for (const a of P.ajustes) {
       if (r.ajustes.includes(a.clave)) continue;
@@ -177,7 +177,7 @@ function aplicarAjustes() {
         r.ajustes.push(a.clave); cambio = true; continue;
       }
       for (const id of a.sale) for (const [k, x] of Object.entries(r.items))
-        if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (a.solo || ['anaquel', 'caja']).includes(x.st)) delete r.items[k];
+        if ((a.grupo === '*' || x.g === a.grupo) && x.id === id && (a.solo || ['anaquel', 'caja']).includes(x.st)) { if (x.st === 'caja') regresar.push(`${id} · ${tit(id)} (caja de ${x.g})`); delete r.items[k]; }
       if (a.grupo !== '*' && !Object.values(r.items).some(x => x.g === a.grupo)) { r.ajustes.push(a.clave); cambio = true; continue; }
       for (const id of a.entra) if (!Object.values(r.items).some(x => x.g === a.grupo && x.id === id))
         r.items[`${a.grupo}|${id}|1`] = {id, g: a.grupo, hoja: a.hoja, st: 'anaquel'};
@@ -185,6 +185,8 @@ function aplicarAjustes() {
     }
   }
   if (cambio) guardar();
+  // Si un libro que salió del plan ya estaba en una caja, se avisa para regresarlo a su anaquel.
+  if (regresar.length) setTimeout(() => alert('Cambios en el plan de la Ronda 3. Regrese estos libros de la caja a su anaquel:\n\n' + [...new Set(regresar)].map(t => '• ' + t + ' → ' + ubic(t.split(' · ')[0])).join('\n')), 400);
 }
 // La ronda planificada (Ronda 3) siempre debe estar en el aparato, con su plan visible.
 function asegurarPlan() {

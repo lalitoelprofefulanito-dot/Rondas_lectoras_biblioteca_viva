@@ -99,7 +99,7 @@
     "BV-1563",
     "BV-0787",
     "BV-0779",
-    "BV-0066",
+    "BV-1447",
     "BV-0777",
     "BV-0784",
     "BV-1561",
@@ -123,7 +123,6 @@
     "BV-1563": "Adivinanzas",
     "BV-0787": "Juegos",
     "BV-0779": "Emociones",
-    "BV-0066": "Adivinanzas",
     "BV-0777": "Humor",
     "BV-0784": "Humor",
     "BV-1561": "Adivinanzas",
@@ -133,7 +132,8 @@
     "BV-2227": "Música y arte",
     "BV-1324": "Humor",
     "BV-0069": "Ciencia",
-    "BV-1313": "Animales"
+    "BV-1313": "Animales",
+    "BV-1447": "Humor"
    }
   },
   "3.° A": {
@@ -159,7 +159,7 @@
     "BV-0899",
     "BV-0903",
     "BV-0907",
-    "BV-0088",
+    "BV-0849",
     "BV-0285"
    ],
    "h2": [
@@ -699,6 +699,30 @@
    "sale": [],
    "entra": [],
    "nota": "01/12/2026 · El Prof. Eduardo confirma que BV-1202 tiene un solo ejemplar: se queda en el grupo que ya lo tenga en su caja o, si nadie lo ha recogido, en 4.° A; al otro grupo se le repone un libro."
+  },
+  {
+   "clave": "rincon-3A-h1-2026-12-03",
+   "grupo": "3.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-0088"
+   ],
+   "entra": [
+    "BV-0849"
+   ],
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: se cambia «Matemática mente» (BV-0088) por otro Libro del Rincón ya acomodado: «El diablo de los números» (BV-0849, Astrolabio, mismo tema de matemáticas, Anaquel 4 / Entrepaño 2). Subserie del grado, el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en préstamo."
+  },
+  {
+   "clave": "rincon-2A-h2-2026-12-03",
+   "grupo": "2.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0066"
+   ],
+   "entra": [
+    "BV-1447"
+   ],
+   "nota": "03/12/2026 · Indicación del Prof. Eduardo Kantún Martínez: se cambia «Juguemos a contar» (BV-0066) por otro Libro del Rincón ya acomodado: «De cómo Fabián acabó con la guerra» (BV-1447, Pasos de luna, Anaquel 6 / Entrepaño 3). Subserie del grado, el grupo no lo leyó en las rondas 1 y 2 y no está en otro lote, en Biblioteca de Aula ni en préstamo."
   }
  ]
 }
