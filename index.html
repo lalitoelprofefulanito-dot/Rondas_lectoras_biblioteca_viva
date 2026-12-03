@@ -151,7 +151,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 09:50 · «El lobo mexicano» pasa de 1.° A a 6.° A; entra «Bosques y praderas» en 1.° A';
+const VERSION_APP = '03/12/2026 · 10:40 · El micrófono y la búsqueda ya encuentran el libro por título';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -237,17 +237,25 @@ function folioDeTexto(t) {
   const d = s.replace(/[^0-9]/g, '');
   return d.length >= 1 && d.length <= 4 ? 'BV-' + d.padStart(4, '0') : null;
 }
-function buscar(q, max = 60) {
+// Búsqueda por folio o por palabras del título/autor. El filtro (p. ej. «por recoger») se aplica ANTES de cortar la lista,
+// para que nunca se pierdan coincidencias; se ignoran signos (el dictado agrega «.») y palabras cortas como «de», «la», «el».
+const VACIAS = new Set(['a','al','de','del','el','la','las','lo','los','en','y','e','o','u','un','una','unos','unas','con','por','para','libro','folio']);
+const limpio = t => sinAc(t).replace(/[^a-z0-9ñ\s]/g, ' ').replace(/\s+/g, ' ').trim();
+function buscar(q, filtro = () => true) {
   const f = folioDeTexto(q); const out = [];
-  if (f && L[f]) out.push(f);
-  const t = sinAc(q).trim(); if (t.length < 2) return out;
-  const pal = t.split(/\s+/);
+  if (f && L[f] && filtro(f)) out.push(f);
+  const t = limpio(q); if (t.length < 2) return out;
+  const pal = t.split(' ').filter(p => p.length > 1 && !VACIAS.has(p));
+  if (!pal.length) return out;
+  const parcial = [];
   for (const id in L) {
-    if (id === f) continue;
-    const h = sinAc(L[id][0] + ' ' + L[id][1] + ' ' + id);
-    if (pal.every(p => h.includes(p))) { out.push(id); if (out.length >= max) break; }
+    if (id === f || !filtro(id)) continue;
+    const h = limpio(L[id][0] + ' ' + L[id][1] + ' ' + id);
+    const n = pal.filter(p => h.includes(p)).length;
+    if (n === pal.length) out.push(id); else if (pal.length >= 3 && n >= pal.length - 1) parcial.push(id);
   }
-  return out;
+  // Si el dictado cambió una palabra («de» por «en», etc.), se muestran también los que coinciden en casi todas.
+  return out.length ? out : parcial;
 }
 let rec = null;
 function escuchar(boton, alTexto) {
@@ -268,16 +276,17 @@ function campoFolio(idCampo, alElegir, filtro = () => true, ayuda = 'Escriba o d
     activar() {
       const inp = $('#' + idCampo), sug = $('#' + idCampo + 'Sug');
       const pinta = () => {
-        const r = buscar(inp.value).filter(filtro);
-        sug.hidden = !r.length;
-        sug.innerHTML = r.map(id => `<div data-id="${id}"><img class="mini" src="${portada(id)}" onerror="this.style.visibility='hidden'"><span><b>${id}</b> · ${esc(tit(id))}<br><small>${ubic(id)} ${ordenTxt(id)}</small></span></div>`).join('');
+        const r = buscar(inp.value, filtro);
+        sug.hidden = !inp.value.trim();
+        sug.innerHTML = !r.length ? `<div><span>No hay libros pendientes aquí que coincidan con «${esc(inp.value.trim())}». Revise el folio o diga otra palabra del título.</span></div>` : r.map(id => `<div data-id="${id}"><img class="mini" src="${portada(id)}" onerror="this.style.visibility='hidden'"><span><b>${id}</b> · ${esc(tit(id))}<br><small>${ubic(id)} ${ordenTxt(id)}</small></span></div>`).join('');
       };
       inp.addEventListener('input', pinta);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = buscar(inp.value).filter(filtro); if (r.length === 1 || (r[0] && folioDeTexto(inp.value) === r[0])) { alElegir(r[0]); inp.value = ''; sug.hidden = true; } } });
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const r = buscar(inp.value, filtro); if (r.length === 1 || (r[0] && folioDeTexto(inp.value) === r[0])) { alElegir(r[0]); inp.value = ''; sug.hidden = true; } } });
       sug.addEventListener('click', e => { const d = e.target.closest('[data-id]'); if (d) { alElegir(d.dataset.id); inp.value = ''; sug.hidden = true; } });
       $('#' + idCampo + 'Mic').onclick = ev => escuchar(ev.currentTarget, t => {
-        inp.value = t; const f = folioDeTexto(t);
-        if (f && L[f] && filtro(f)) { alElegir(f); inp.value = ''; sug.hidden = true; } else pinta();
+        inp.value = t.replace(/[.,;:!?¡¿]+$/g, '').trim(); const f = folioDeTexto(t);
+        if (f && L[f] && filtro(f)) { alElegir(f); inp.value = ''; sug.hidden = true; return; }
+        pinta();  // por título se muestra la lista y usted toca el libro; por folio se elige directo
       });
       inp.focus();
     }};
