@@ -341,7 +341,9 @@
     "BV-1662",
     "BV-1177",
     "BV-1438",
-    "BV-0896"
+    "BV-0896",
+    "BV-2161",
+    "BV-0912"
    ],
    "gusto": {
     "BV-0914": "Aventuras",
@@ -368,7 +370,9 @@
     "BV-0994": "Misterio",
     "BV-1303": "Misterio",
     "BV-1438": "Misterio",
-    "BV-0896": "Misterio"
+    "BV-0896": "Misterio",
+    "BV-2161": "Juegos",
+    "BV-0912": "Aventuras"
    }
   },
   "6.° A": {
@@ -419,9 +423,7 @@
     "BV-1614",
     "BV-1408",
     "BV-0365",
-    "BV-0089",
-    "BV-2161",
-    "BV-0912"
+    "BV-0089"
    ],
    "gusto": {
     "BV-0914": "Misterio",
@@ -441,9 +443,7 @@
     "BV-1620": "Música y arte",
     "BV-0375": "Ciencia",
     "BV-1580": "Música y arte",
-    "BV-0155": "Animales",
-    "BV-2161": "Juegos",
-    "BV-0912": "Aventuras"
+    "BV-0155": "Animales"
    }
   }
  },
@@ -1264,7 +1264,7 @@
   },
   {
    "clave": "2161-0912-6A-h2-2026-12-04",
-   "grupo": "6.° A",
+   "grupo": "5.° A",
    "hoja": 2,
    "sale": [],
    "entra": [
@@ -1272,7 +1272,19 @@
     "BV-0912"
    ],
    "siempre": true,
-   "nota": "04/12/2026 (09:32) · Indicación del Prof. Eduardo Kantún Martínez: «Juegos y manualidades para niños de 6 a 9 años» (BV-2161, 1 ejemplar, A1·E1 N.º 68; no es de Libros del Rincón) y «En el reino de los dragones» (BV-0912, 1 ejemplar, Astrolabio, A4·E3 N.º 30) quedan disponibles para elegirse en 6.° A. Aviso: BV-0912 ya lo leyó alguien de 6.° A en las rondas 1 o 2."
+   "nota": "04/12/2026 (10:05) · Indicación del Prof. Eduardo Kantún Martínez: «Juegos y manualidades para niños de 6 a 9 años» (BV-2161, A1·E1 N.º 68) y «En el reino de los dragones» (BV-0912, A4·E3 N.º 30) son para DOS ALUMNOS DE 5.° A que los vieron en el tendedero y les gustaron; el profesor les dijo que serían para esta ronda. Antes (09:32) se habían puesto en 6.° A. 1 ejemplar de cada uno; 5.° A no los leyó en las rondas 1 y 2."
+  },
+  {
+   "clave": "2161-0912-sale-6A-2026-12-04",
+   "grupo": "6.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-2161",
+    "BV-0912"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "04/12/2026 (10:05) · BV-2161 y BV-0912 salen de 6.° A porque pasan a 5.° A (ver ajuste 2161-0912-6A-h2-2026-12-04). Si ya estaban en la caja de 6.° A, la app avisa para pasarlos; si un alumno de 6.° A ya lo tiene prestado, se respeta."
   }
  ]
 }
