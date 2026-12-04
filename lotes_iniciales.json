@@ -1472,6 +1472,318 @@
     }
    ],
    "nota": "04/12/2026 · Préstamos de 5.° A registrados en el aparato del Prof. Eduardo Kantún Martínez (exportación de las 10:43). Se copian aquí para que otros aparatos los vean; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
+  },
+  {
+   "clave": "prestamos-2A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "2.° A",
+   "prestamos": [
+    {
+     "alumno": "Albarrán Rodríguez Lía Danae",
+     "id": "BV-0794",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Alvarado Rico Lía Goretti",
+     "id": "BV-1562",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Carreón Espinoza Ximena Sarahí",
+     "id": "BV-1560",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Chávez Octaviano Leonardo",
+     "id": "BV-0793",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "García Licea Santiago Francisco",
+     "id": "BV-1251",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Hernández Cárdenas Ángel Emanuel",
+     "id": "BV-1561",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Hernández Puga Joshua Abraham",
+     "id": "BV-0784",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Jiménez Hernández Daniel",
+     "id": "BV-0789",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Maceda Ramírez Sebastián",
+     "id": "BV-0791",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Mérida Martínez Santiago",
+     "id": "BV-0779",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Morales Hernández Santiago",
+     "id": "BV-2315",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Rodríguez Martínez Yasny Angélica",
+     "id": "BV-1313",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Solís García Bonnie Lizeth",
+     "id": "BV-1664",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Torres Marín Marlom Emiliano",
+     "id": "BV-2218",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Valverde Apolonio Dante",
+     "id": "BV-0002",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Vilchis Rodríguez Ángel Gabriel",
+     "id": "BV-0777",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 · Préstamos del tendedero de 2.° A (03/12/2026) que estaban solo en el aparato del Prof. Eduardo Kantún Martínez. Se copian aquí para que la app pública los muestre como elegidos; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
+  },
+  {
+   "clave": "prestamos-3A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "3.° A",
+   "prestamos": [
+    {
+     "alumno": "Cid Miranda Andersson Javier",
+     "id": "BV-0285",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "García García Ángel Maximiliano",
+     "id": "BV-2216",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "García Rodríguez Antonella Quimey",
+     "id": "BV-0238",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Godínez Montiel Jesús Abraham",
+     "id": "BV-0886",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Gómez Salazar Jennifer Araceli",
+     "id": "BV-2185",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Inés Téllez Valentina",
+     "id": "BV-0090",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "López Delgado Aniel Naim",
+     "id": "BV-0882",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Castro Matías Alexander",
+     "id": "BV-1278",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Moreno Hidalgo Ian Manuel",
+     "id": "BV-0845",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Ochoa Texco Cristian Israel",
+     "id": "BV-2213",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Ortiz Hernández Altair",
+     "id": "BV-2165",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Ortiz Solís Fernando",
+     "id": "BV-0208",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Sánchez Gutiérrez Jhonatan Arath",
+     "id": "BV-0295",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Velázquez González Camila",
+     "id": "BV-1581",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Zamudio Camacho Samuel",
+     "id": "BV-0247",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 · Préstamos del tendedero de 3.° A (03/12/2026) que estaban solo en el aparato del Prof. Eduardo Kantún Martínez. Se copian aquí para que la app pública los muestre como elegidos; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
+  },
+  {
+   "clave": "prestamos-6A-2026-12-03",
+   "tipo": "prestamo",
+   "grupo": "6.° A",
+   "prestamos": [
+    {
+     "alumno": "Arévalo Villaseñor Luis Julián",
+     "id": "BV-1408",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Barquera García María José",
+     "id": "BV-0859",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Batres Díaz Maya Irán",
+     "id": "BV-0155",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Cervantes Bolaños Alyson Nicole",
+     "id": "BV-1246",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "González Huerta Axel",
+     "id": "BV-0897",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Hernández Martínez Alexander",
+     "id": "BV-1574",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "López Grados Iker Alexander",
+     "id": "BV-0825",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Granados Matías Zaid",
+     "id": "BV-1291",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Vázquez Valentina",
+     "id": "BV-0089",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Mendoza Sánchez Luis Mauricio",
+     "id": "BV-0191",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Paisano Rodríguez Esmeralda Lizbeth",
+     "id": "BV-0806",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Ponce Romero Mateo Dominic",
+     "id": "BV-0904",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Rodríguez Resillas José Aarón",
+     "id": "BV-0365",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Romero Molina Vania Odette",
+     "id": "BV-0592",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Sánchez Romero Matías",
+     "id": "BV-1617",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Torres Hernández Osvaldo Eduardo",
+     "id": "BV-1614",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Werner Mendoza Iker Kael",
+     "id": "BV-0384",
+     "fp": "3/12/26",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 · Préstamos del tendedero de 6.° A (03/12/2026) que estaban solo en el aparato del Prof. Eduardo Kantún Martínez. Se copian aquí para que la app pública los muestre como elegidos; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
   }
  ]
 }
