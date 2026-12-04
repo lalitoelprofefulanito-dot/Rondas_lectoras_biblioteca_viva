@@ -1,6 +1,6 @@
 # Rondas Lectoras · Biblioteca Viva
 
-App instalable (funciona sin internet) de la Biblioteca Viva de la Esc. Prim. Molino de Rosas para organizar las rondas lectoras con **selección autónoma de lectura**: cada grupo elige sus libros en un tendedero, y los libros **no regresan al anaquel hasta que se cierra la ronda**.
+App instalable (funciona sin internet) de la Biblioteca Viva para organizar las rondas lectoras con **selección autónoma de lectura**: cada grupo elige sus libros en un tendedero, y los libros **no regresan al anaquel hasta que se cierra la ronda**.
 
 NIP de ingreso (4 dígitos): **0000** de fábrica. Se cambia en la pestaña «Respaldo»; si se olvida, en la pantalla de entrada «¿Olvidó su NIP?» lo regresa a 0000 sin borrar datos.
 
