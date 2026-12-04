@@ -41,3 +41,4 @@
 - Qué NO tocar: datos.js a mano.
 - Pruebas: ESLint 0 errores; aparato con la ronda guardada recibe el cambio (BV-0088 en caja → aviso para regresarlo; BV-0066 prestado → se conserva); «Ronda 30» intacta.
 - 04/12/2026 10:10: BV-2161 y BV-0912 pasan de 6.° A a 5.° A (hoja 2), para dos alumnos de 5.° A que los eligieron en el tendedero. Se cambió el grupo del ajuste «2161-0912-6A-h2-2026-12-04» a 5.° A y se agregó «2161-0912-sale-6A-2026-12-04» (sale de 6.° A, siempre). Pendiente: reflejarlo en la hoja «Ronda 3 · Tendedero» del Registro.
+- 04/12/2026 10:30: el profesor reportó que BV-2161/BV-0912 no le salían (la lógica de ajustes sí funciona: simulado con node). Se agregó revisarVersion() al final de index.html: compara VERSION_APP publicada y recarga sola (al abrir, al volver a la app y cada 2 min; una vez por versión; nunca con modal abierto). Siempre cambiar VERSION_APP en cada publicación.

@@ -160,7 +160,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '04/12/2026 · 10:10 · BV-2161 y BV-0912 pasan de 6.° A a 5.° A';
+const VERSION_APP = '04/12/2026 · 10:30 · BV-2161 y BV-0912 en 5.° A · se actualiza sola';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
@@ -852,6 +852,19 @@ async function instalar() {
 $('#bInstalar').onclick = instalar; pintarInstalar();
 pintarRondas(); ir(planDe() ? 'plan' : 'inicio');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+// Si se publicó una versión nueva mientras la app estaba abierta (o instalada en segundo plano), se recarga sola
+// para no trabajar con lotes viejos. Revisa al abrir, al volver a la app y cada 2 minutos; nunca con una ventana abierta.
+async function revisarVersion() {
+  if (location.protocol === 'file:' || document.hidden || !navigator.onLine) return;
+  try {
+    const t = await (await fetch('index.html?v=' + Date.now(), {cache: 'no-store'})).text();
+    const m = t.match(/const VERSION_APP = '([^']*)'/);
+    if (!m || m[1] === VERSION_APP || document.querySelector('.modal')) return;
+    if (sessionStorage.getItem('rondasBV.recarga') === m[1]) return;   // una sola recarga por versión (evita ciclos)
+    sessionStorage.setItem('rondasBV.recarga', m[1]); location.reload();
+  } catch (e) {}
+}
+revisarVersion(); setInterval(revisarVersion, 120000); document.addEventListener('visibilitychange', revisarVersion);
 </script>
 </body>
 </html>
