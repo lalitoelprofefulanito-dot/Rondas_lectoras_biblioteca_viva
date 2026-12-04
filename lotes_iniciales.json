@@ -192,7 +192,6 @@
     "BV-1642",
     "BV-0882",
     "BV-0090",
-    "BV-0887",
     "BV-1581"
    ],
    "gusto": {
@@ -214,8 +213,7 @@
     "BV-0208": "Aventuras",
     "BV-1003": "Humor",
     "BV-2185": "Humor",
-    "BV-1638": "Juegos",
-    "BV-0887": "Humor"
+    "BV-1638": "Juegos"
    }
   },
   "4.° A": {
@@ -264,7 +262,11 @@
     "BV-0022",
     "BV-0095",
     "BV-1601",
-    "BV-1375"
+    "BV-1375",
+    "BV-1036",
+    "BV-2181",
+    "BV-0885",
+    "BV-0887"
    ],
    "gusto": {
     "BV-1619": "Animales",
@@ -1285,6 +1287,117 @@
    "entra": [],
    "siempre": true,
    "nota": "04/12/2026 (10:05) · BV-2161 y BV-0912 salen de 6.° A porque pasan a 5.° A (ver ajuste 2161-0912-6A-h2-2026-12-04). Si ya estaban en la caja de 6.° A, la app avisa para pasarlos; si un alumno de 6.° A ya lo tiene prestado, se respeta."
+  },
+  {
+   "clave": "0887-3A-sale-2026-12-04",
+   "grupo": "3.° A",
+   "hoja": 2,
+   "sale": [
+    "BV-0887"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "04/12/2026 (11:10) · Indicación del Prof. Eduardo Kantún Martínez (dictado del tendedero de 4.° A): «Cuando se volteó al revés el mundo» (BV-0887, 1 ejemplar) sale de 3.° A porque lo eligió una alumna de 4.° A."
+  },
+  {
+   "clave": "4A-h2-elegidos-2026-12-04",
+   "grupo": "4.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-1036",
+    "BV-2181",
+    "BV-0885",
+    "BV-0887"
+   ],
+   "siempre": true,
+   "nota": "04/12/2026 (11:10) · Indicación del Prof. Eduardo Kantún Martínez (dictado del tendedero de 4.° A): entran a 4.° A los libros que eligieron alumnos del grupo y no estaban en su lote: BV-1036, BV-2181, BV-0885 y BV-0887."
+  },
+  {
+   "clave": "prestamos-4A-2026-12-04",
+   "tipo": "prestamo",
+   "grupo": "4.° A",
+   "prestamos": [
+    {
+     "alumno": "Ortiz Hernández Luis Antonio",
+     "id": "BV-1067",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 1 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Calleja Zaragoza Diego Alexis",
+     "id": "BV-0377",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 2 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Santiago Ian Emiliano",
+     "id": "BV-2167",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 3 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Gómez Salcedo Patricio Daniel",
+     "id": "BV-1036",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 4 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "López Mancilla Adrián Tadeo",
+     "id": "BV-0297",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 5 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Figueroa García Camila",
+     "id": "BV-2181",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 6 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Torres Hernández Mateo Alejandro",
+     "id": "BV-0013",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 7 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Heredia Cruz Vannia",
+     "id": "BV-0872",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 8 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Torres Santana Diego",
+     "id": "BV-2159",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 9 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Trejo Zamorano Neithan",
+     "id": "BV-0095",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 10 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Zamudio Camacho Odette",
+     "id": "BV-0379",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 11 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Chávez Concepción Sofía",
+     "id": "BV-0887",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 12 de 13 (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Cabrales Morín Leonardo Jafett",
+     "id": "BV-0885",
+     "fp": "4/12/26, 11:10",
+     "porque": "Turno 13 de 13 (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 (11:10) · Indicación del Prof. Eduardo Kantún Martínez (dictado del tendedero de 4.° A): 13 préstamos en el orden en que eligieron. Los motivos de los niños están en el Registro, no en este repositorio público."
   }
  ]
 }
