@@ -224,7 +224,6 @@
     "BV-0377",
     "BV-0821",
     "BV-0840",
-    "BV-1089",
     "BV-1310",
     "BV-0010",
     "BV-0011",
@@ -345,7 +344,8 @@
     "BV-1438",
     "BV-0896",
     "BV-2161",
-    "BV-0912"
+    "BV-0912",
+    "BV-1089"
    ],
    "gusto": {
     "BV-0914": "Aventuras",
@@ -374,7 +374,8 @@
     "BV-1438": "Misterio",
     "BV-0896": "Misterio",
     "BV-2161": "Juegos",
-    "BV-0912": "Aventuras"
+    "BV-0912": "Aventuras",
+    "BV-1089": "Animales"
    }
   },
   "6.° A": {
@@ -1784,6 +1785,28 @@
     }
    ],
    "nota": "04/12/2026 · Préstamos del tendedero de 6.° A (03/12/2026) que estaban solo en el aparato del Prof. Eduardo Kantún Martínez. Se copian aquí para que la app pública los muestre como elegidos; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
+  },
+  {
+   "clave": "1089-4A-sale-2026-12-04",
+   "grupo": "4.° A",
+   "hoja": 1,
+   "sale": [
+    "BV-1089"
+   ],
+   "entra": [],
+   "siempre": true,
+   "nota": "04/12/2026 (12:39) · Indicación del Prof. Eduardo Kantún Martínez: «La mejor mascota» (BV-1089, David LaRochelle, 1 ejemplar, A5·E2 N.º 5) pasa a 5.° A, hoja 2. Estaba en 4.° A, hoja 1, y nadie de 4.° A lo eligió en el tendedero del 04/12. Sale de 4.° A; si ya estaba en su caja, la app avisa."
+  },
+  {
+   "clave": "1089-5A-h2-2026-12-04",
+   "grupo": "5.° A",
+   "hoja": 2,
+   "sale": [],
+   "entra": [
+    "BV-1089"
+   ],
+   "siempre": true,
+   "nota": "04/12/2026 (12:39) · Indicación del Prof. Eduardo Kantún Martínez: «La mejor mascota» (BV-1089, David LaRochelle, 1 ejemplar, A5·E2 N.º 5) pasa a 5.° A, hoja 2. Estaba en 4.° A, hoja 1, y nadie de 4.° A lo eligió en el tendedero del 04/12."
   }
  ]
 }
