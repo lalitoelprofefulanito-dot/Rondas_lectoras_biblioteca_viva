@@ -1398,6 +1398,80 @@
     }
    ],
    "nota": "04/12/2026 (11:10) · Indicación del Prof. Eduardo Kantún Martínez (dictado del tendedero de 4.° A): 13 préstamos en el orden en que eligieron. Los motivos de los niños están en el Registro, no en este repositorio público."
+  },
+  {
+   "clave": "prestamos-5A-2026-12-04",
+   "tipo": "prestamo",
+   "grupo": "5.° A",
+   "prestamos": [
+    {
+     "alumno": "Chávez Octaviano Alison",
+     "id": "BV-1632",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Delgado Flores Fabiola Sofía",
+     "id": "BV-0182",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Figueroa García Emiliano",
+     "id": "BV-1133",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Inés Téllez María José",
+     "id": "BV-0894",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Madero Pérez Héctor Leonel",
+     "id": "BV-0912",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Bartolo Iker Mateo",
+     "id": "BV-0868",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Martínez Bustamante Jaqueline Alejandra",
+     "id": "BV-0113",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Rivera Cornejo María Romina",
+     "id": "BV-1080",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Roldán Salcedo Alonso",
+     "id": "BV-0867",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Roque Reyes Caleb Jonatan",
+     "id": "BV-2229",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    },
+    {
+     "alumno": "Ruiz Cuenca Ian Eduardo",
+     "id": "BV-2161",
+     "fp": "4/12/26, 10:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 · Préstamos de 5.° A registrados en el aparato del Prof. Eduardo Kantún Martínez (exportación de las 10:43). Se copian aquí para que otros aparatos los vean; en un aparato donde el alumno ya tiene libro no se vuelven a registrar."
   }
  ]
 }
