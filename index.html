@@ -160,7 +160,7 @@ const ESTADOS = {anaquel:'En anaquel (por recoger)', caja:'En la caja del grupo'
 
 /* ---------- Estado ---------- */
 // E = {activa, rondas:{nombre:{creada, opciones, lotes:{g:{id:[...hojas]}}, items:{clave:{id,g,hoja,st,alumno,porque,fp,fd}}}}}
-const VERSION_APP = '03/12/2026 · 17:15 · «Dentro del cubo» (BV-0089) disponible para 6.° A';
+const VERSION_APP = '04/12/2026 · Ronda 3: reportes del 14 al 17 de diciembre';
 let E;
 try { E = JSON.parse(localStorage.getItem(CLAVE_ESTADO)) } catch (e) { E = null }
 if (!E || !E.rondas) E = {activa: null, rondas: {}};
