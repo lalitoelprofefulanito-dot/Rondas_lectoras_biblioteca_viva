@@ -1807,6 +1807,20 @@
    ],
    "siempre": true,
    "nota": "04/12/2026 (12:39) · Indicación del Prof. Eduardo Kantún Martínez: «La mejor mascota» (BV-1089, David LaRochelle, 1 ejemplar, A5·E2 N.º 5) pasa a 5.° A, hoja 2. Estaba en 4.° A, hoja 1, y nadie de 4.° A lo eligió en el tendedero del 04/12."
+  },
+  {
+   "clave": "prestamos-5A-2026-12-04-b",
+   "tipo": "prestamo",
+   "grupo": "5.° A",
+   "prestamos": [
+    {
+     "alumno": "Cervantes Bolaños Derek Mauricio",
+     "id": "BV-1089",
+     "fp": "4/12/26, 12:43",
+     "porque": "Elegido en el tendedero (el motivo está en el Registro del acervo)"
+    }
+   ],
+   "nota": "04/12/2026 · Préstamo de 5.° A registrado en el aparato del Prof. Eduardo Kantún Martínez (exportación de las 12:43)."
   }
  ]
 }
